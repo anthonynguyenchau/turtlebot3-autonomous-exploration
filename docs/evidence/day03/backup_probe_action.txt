@@ -1,0 +1,379 @@
+Waiting for an action server to become available...
+Sending goal:
+     target:
+  x: 0.15
+  y: 0.0
+  z: 0.0
+speed: 0.05
+time_allowance:
+  sec: 12
+  nanosec: 0
+
+Goal accepted with ID: 64b2d667ad5048d3a807a0864520c190
+
+Feedback:
+    distance_traveled: 0.0
+
+Feedback:
+    distance_traveled: 8.58341227285564e-05
+
+Feedback:
+    distance_traveled: 0.00011210669617867097
+
+Feedback:
+    distance_traveled: 0.0014583440497517586
+
+Feedback:
+    distance_traveled: 0.0018988096853718162
+
+Feedback:
+    distance_traveled: 0.0024011870846152306
+
+Feedback:
+    distance_traveled: 0.0038662648294121027
+
+Feedback:
+    distance_traveled: 0.004769658204168081
+
+Feedback:
+    distance_traveled: 0.005701359361410141
+
+Feedback:
+    distance_traveled: 0.0070168254896998405
+
+Feedback:
+    distance_traveled: 0.008183580823242664
+
+Feedback:
+    distance_traveled: 0.0084281787276268
+
+Feedback:
+    distance_traveled: 0.00942129548639059
+
+Feedback:
+    distance_traveled: 0.008982405997812748
+
+Feedback:
+    distance_traveled: 0.008784402161836624
+
+Feedback:
+    distance_traveled: 0.010453592985868454
+
+Feedback:
+    distance_traveled: 0.012203071266412735
+
+Feedback:
+    distance_traveled: 0.012464316561818123
+
+Feedback:
+    distance_traveled: 0.012024595402181149
+
+Feedback:
+    distance_traveled: 0.011599528603255749
+
+Feedback:
+    distance_traveled: 0.011456801556050777
+
+Feedback:
+    distance_traveled: 0.011456801556050777
+
+Feedback:
+    distance_traveled: 0.011456801556050777
+
+Feedback:
+    distance_traveled: 0.011456801556050777
+
+Feedback:
+    distance_traveled: 0.011456801556050777
+
+Feedback:
+    distance_traveled: 0.011456801556050777
+
+Feedback:
+    distance_traveled: 0.011456801556050777
+
+Feedback:
+    distance_traveled: 0.013134890235960484
+
+Feedback:
+    distance_traveled: 0.013958679512143135
+
+Feedback:
+    distance_traveled: 0.013723512180149555
+
+Feedback:
+    distance_traveled: 0.013894317671656609
+
+Feedback:
+    distance_traveled: 0.013333117589354515
+
+Feedback:
+    distance_traveled: 0.013359024189412594
+
+Feedback:
+    distance_traveled: 0.014216968789696693
+
+Feedback:
+    distance_traveled: 0.013890237547457218
+
+Feedback:
+    distance_traveled: 0.014231450855731964
+
+Feedback:
+    distance_traveled: 0.015180320478975773
+
+Feedback:
+    distance_traveled: 0.014972057193517685
+
+Feedback:
+    distance_traveled: 0.0143771106377244
+
+Feedback:
+    distance_traveled: 0.013924355618655682
+
+Feedback:
+    distance_traveled: 0.013726371340453625
+
+Feedback:
+    distance_traveled: 0.013298976235091686
+
+Feedback:
+    distance_traveled: 0.013838578015565872
+
+Feedback:
+    distance_traveled: 0.014681095257401466
+
+Feedback:
+    distance_traveled: 0.0155471907928586
+
+Feedback:
+    distance_traveled: 0.016249332576990128
+
+Feedback:
+    distance_traveled: 0.016037382185459137
+
+Feedback:
+    distance_traveled: 0.016387037932872772
+
+Feedback:
+    distance_traveled: 0.015977617353200912
+
+Feedback:
+    distance_traveled: 0.015562017448246479
+
+Feedback:
+    distance_traveled: 0.015146221034228802
+
+Feedback:
+    distance_traveled: 0.014731607399880886
+
+Feedback:
+    distance_traveled: 0.015942437574267387
+
+Feedback:
+    distance_traveled: 0.016815364360809326
+
+Feedback:
+    distance_traveled: 0.016409076750278473
+
+Feedback:
+    distance_traveled: 0.016012413427233696
+
+Feedback:
+    distance_traveled: 0.015609534457325935
+
+Feedback:
+    distance_traveled: 0.016041694208979607
+
+Feedback:
+    distance_traveled: 0.01684732176363468
+
+Feedback:
+    distance_traveled: 0.017666667699813843
+
+Feedback:
+    distance_traveled: 0.017669957131147385
+
+Feedback:
+    distance_traveled: 0.01767365261912346
+
+Feedback:
+    distance_traveled: 0.01767868921160698
+
+Feedback:
+    distance_traveled: 0.017680881544947624
+
+Feedback:
+    distance_traveled: 0.018503662198781967
+
+Feedback:
+    distance_traveled: 0.019327038899064064
+
+Feedback:
+    distance_traveled: 0.02015243098139763
+
+Feedback:
+    distance_traveled: 0.02015308290719986
+
+Feedback:
+    distance_traveled: 0.020153891295194626
+
+Feedback:
+    distance_traveled: 0.020157158374786377
+
+Feedback:
+    distance_traveled: 0.020160771906375885
+
+Feedback:
+    distance_traveled: 0.020991958677768707
+
+Feedback:
+    distance_traveled: 0.021823987364768982
+
+Feedback:
+    distance_traveled: 0.022655053064227104
+
+Feedback:
+    distance_traveled: 0.02432280220091343
+
+Feedback:
+    distance_traveled: 0.025996467098593712
+
+Feedback:
+    distance_traveled: 0.028517289087176323
+
+Feedback:
+    distance_traveled: 0.03020191751420498
+
+Feedback:
+    distance_traveled: 0.031887464225292206
+
+Feedback:
+    distance_traveled: 0.033572692424058914
+
+Feedback:
+    distance_traveled: 0.035257574170827866
+
+Feedback:
+    distance_traveled: 0.035257574170827866
+
+Feedback:
+    distance_traveled: 0.035257574170827866
+
+Feedback:
+    distance_traveled: 0.035257574170827866
+
+Feedback:
+    distance_traveled: 0.035257574170827866
+
+Feedback:
+    distance_traveled: 0.035257574170827866
+
+Feedback:
+    distance_traveled: 0.035257574170827866
+
+Feedback:
+    distance_traveled: 0.036942917853593826
+
+Feedback:
+    distance_traveled: 0.03778615593910217
+
+Feedback:
+    distance_traveled: 0.0394742451608181
+
+Feedback:
+    distance_traveled: 0.0394742451608181
+
+Feedback:
+    distance_traveled: 0.04031921923160553
+
+Feedback:
+    distance_traveled: 0.04201081022620201
+
+Feedback:
+    distance_traveled: 0.04370392858982086
+
+Feedback:
+    distance_traveled: 0.04455072432756424
+
+Feedback:
+    distance_traveled: 0.04624415189027786
+
+Feedback:
+    distance_traveled: 0.047936949878931046
+
+Feedback:
+    distance_traveled: 0.04848027974367142
+
+Feedback:
+    distance_traveled: 0.048740167170763016
+
+Feedback:
+    distance_traveled: 0.04784834757447243
+
+Feedback:
+    distance_traveled: 0.04726249724626541
+
+Feedback:
+    distance_traveled: 0.04608825966715813
+
+Feedback:
+    distance_traveled: 0.046038951724767685
+
+Feedback:
+    distance_traveled: 0.046296846121549606
+
+Feedback:
+    distance_traveled: 0.04540601372718811
+
+Feedback:
+    distance_traveled: 0.04536440595984459
+
+Feedback:
+    distance_traveled: 0.04562593996524811
+
+Feedback:
+    distance_traveled: 0.046165961772203445
+
+Feedback:
+    distance_traveled: 0.04670685902237892
+
+Feedback:
+    distance_traveled: 0.04581577703356743
+
+Feedback:
+    distance_traveled: 0.04576946794986725
+
+Feedback:
+    distance_traveled: 0.04518262296915054
+
+Feedback:
+    distance_traveled: 0.04544198513031006
+
+Feedback:
+    distance_traveled: 0.044549308717250824
+
+Feedback:
+    distance_traveled: 0.04480871930718422
+
+Feedback:
+    distance_traveled: 0.04333093389868736
+
+Feedback:
+    distance_traveled: 0.04157089814543724
+
+Feedback:
+    distance_traveled: 0.040397047996520996
+
+Feedback:
+    distance_traveled: 0.04065307229757309
+
+Feedback:
+    distance_traveled: 0.03975909948348999
+
+Result:
+    total_elapsed_time:
+  sec: 12
+  nanosec: 181882
+
+Goal finished with status: ABORTED

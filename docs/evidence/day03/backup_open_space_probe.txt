@@ -1,0 +1,27 @@
+BLOCKED: raw=-0.050 out=+0.000 odom=+0.000
+BLOCKED: raw=-0.050 out=+0.000 odom=+0.000
+PASSED: raw=-0.050 out=-0.050 odom=-0.008
+PASSED: raw=-0.050 out=-0.050 odom=-0.001
+PASSED: raw=-0.050 out=-0.050 odom=-0.033
+PASSED: raw=-0.050 out=-0.050 odom=-0.049
+PASSED: raw=-0.050 out=-0.050 odom=-0.016
+PASSED: raw=-0.050 out=-0.050 odom=-0.000
+PASSED: raw=-0.050 out=-0.050 odom=-0.003
+PASSED: raw=-0.050 out=-0.050 odom=-0.002
+PASSED: raw=-0.050 out=-0.050 odom=-0.003
+PASSED: raw=-0.050 out=-0.050 odom=-0.003
+PASSED: raw=-0.050 out=-0.050 odom=+0.031
+PASSED: raw=-0.050 out=+0.046 odom=+0.031
+PASSED: raw=-0.050 out=-0.050 odom=+0.043
+PASSED: raw=-0.050 out=-0.050 odom=+0.023
+PASSED: raw=-0.050 out=-0.050 odom=+0.023
+PASSED: raw=-0.050 out=-0.050 odom=+0.108
+PASSED: raw=-0.050 out=-0.050 odom=+0.156
+
+=== BACKUP PIPELINE SUMMARY ===
+raw_negative_samples=19
+output_negative_samples=16
+odom_negative_samples=4
+blocked_samples=2
+slowed_samples=0
+passed_samples=17

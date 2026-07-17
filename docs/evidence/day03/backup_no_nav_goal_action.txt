@@ -1,0 +1,22 @@
+Waiting for an action server to become available...
+Sending goal:
+     target:
+  x: 0.1
+  y: 0.0
+  z: 0.0
+speed: 0.05
+time_allowance:
+  sec: 10
+  nanosec: 0
+
+Feedback:
+    distance_traveled: 0.0
+
+Goal accepted with ID: 6cb78e37746d4c4bbb57e59075b4b5aa
+
+Result:
+    total_elapsed_time:
+  sec: 0
+  nanosec: 134036
+
+Goal finished with status: ABORTED

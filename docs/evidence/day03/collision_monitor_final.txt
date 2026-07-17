@@ -1,0 +1,30 @@
+[INFO] [1784309797.036694886] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.111058086] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.184190104] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.208242174] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.215893216] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.309805024] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.326576380] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.407986788] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.444499899] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.509155860] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.536365948] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.608698179] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.626415926] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.710911545] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.718443432] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.808965475] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.812251444] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309797.908500788] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309797.947514410] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309798.009714392] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309798.050378881] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309798.113223140] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309798.130783605] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309798.208301467] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309798.225388613] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309798.317952882] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309798.322011347] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309798.409357906] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+[INFO] [1784309806.536837552] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784309811.645091975] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision

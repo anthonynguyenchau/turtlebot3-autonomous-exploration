@@ -1,0 +1,26 @@
+[INFO] [1784301074.373635788] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301077.645049638] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1784301211.191308027] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301211.370631237] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1784301212.479857275] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301213.969480292] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784301214.983547756] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301215.590322712] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784301215.673191085] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301216.183199175] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784301249.471548411] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301253.463579721] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1784301253.704055649] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301253.964351116] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1784301321.025720737] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301321.160188013] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1784301757.123805961] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301757.509176812] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1784301758.185407137] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301759.599435628] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784301760.491635892] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301760.766457596] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784301760.812741591] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301760.905021967] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784301761.950516179] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784301762.480940309] [collision_monitor]: Robot to continue normal operation

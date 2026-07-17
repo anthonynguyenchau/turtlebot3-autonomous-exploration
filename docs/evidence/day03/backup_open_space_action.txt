@@ -1,0 +1,145 @@
+Waiting for an action server to become available...
+Sending goal:
+     target:
+  x: 0.1
+  y: 0.0
+  z: 0.0
+speed: 0.05
+time_allowance:
+  sec: 10
+  nanosec: 0
+
+Goal accepted with ID: 48c11fc8d70e44a8a01b31e0d2f3058c
+
+Feedback:
+    distance_traveled: 0.0
+
+Feedback:
+    distance_traveled: 0.0005488612223416567
+
+Feedback:
+    distance_traveled: 0.0005512788775376976
+
+Feedback:
+    distance_traveled: 0.0005537399556487799
+
+Feedback:
+    distance_traveled: 0.0019123629899695516
+
+Feedback:
+    distance_traveled: 0.001941744820214808
+
+Feedback:
+    distance_traveled: 0.0020253562834113836
+
+Feedback:
+    distance_traveled: 0.0025161770172417164
+
+Feedback:
+    distance_traveled: 0.0032796189188957214
+
+Feedback:
+    distance_traveled: 0.003387194126844406
+
+Feedback:
+    distance_traveled: 0.003559618489816785
+
+Feedback:
+    distance_traveled: 0.0036224471405148506
+
+Feedback:
+    distance_traveled: 0.0037564926315099
+
+Feedback:
+    distance_traveled: 0.0039055601228028536
+
+Feedback:
+    distance_traveled: 0.003972270525991917
+
+Feedback:
+    distance_traveled: 0.004111555404961109
+
+Feedback:
+    distance_traveled: 0.00417817197740078
+
+Feedback:
+    distance_traveled: 0.004254675004631281
+
+Feedback:
+    distance_traveled: 0.003437988692894578
+
+Feedback:
+    distance_traveled: 0.003437988692894578
+
+Feedback:
+    distance_traveled: 0.003437988692894578
+
+Feedback:
+    distance_traveled: 0.003437988692894578
+
+Feedback:
+    distance_traveled: 0.003437988692894578
+
+Feedback:
+    distance_traveled: 0.003437988692894578
+
+Feedback:
+    distance_traveled: 0.0028549297712743282
+
+Feedback:
+    distance_traveled: 0.00257568946108222
+
+Feedback:
+    distance_traveled: 0.0040036942809820175
+
+Feedback:
+    distance_traveled: 0.007286539766937494
+
+Feedback:
+    distance_traveled: 0.010011371225118637
+
+Feedback:
+    distance_traveled: 0.011956197209656239
+
+Feedback:
+    distance_traveled: 0.01411974523216486
+
+Feedback:
+    distance_traveled: 0.01655515283346176
+
+Feedback:
+    distance_traveled: 0.018920036032795906
+
+Feedback:
+    distance_traveled: 0.02391768805682659
+
+Feedback:
+    distance_traveled: 0.030048564076423645
+
+Feedback:
+    distance_traveled: 0.03764398768544197
+
+Feedback:
+    distance_traveled: 0.046819716691970825
+
+Feedback:
+    distance_traveled: 0.064773790538311
+
+Feedback:
+    distance_traveled: 0.07795009762048721
+
+Feedback:
+    distance_traveled: 0.08916594088077545
+
+Feedback:
+    distance_traveled: 0.09522151201963425
+
+Feedback:
+    distance_traveled: 0.10863988101482391
+
+Result:
+    total_elapsed_time:
+  sec: 4
+  nanosec: 103124275
+
+Goal finished with status: SUCCEEDED

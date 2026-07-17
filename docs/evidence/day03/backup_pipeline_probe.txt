@@ -1,0 +1,38 @@
+SLOWED: raw=-0.050 out=-0.025 odom=+0.000
+BLOCKED: raw=-0.050 out=+0.000 odom=-0.012
+SLOWED: raw=-0.050 out=-0.025 odom=-0.016
+SLOWED: raw=-0.050 out=+0.017 odom=-0.013
+SLOWED: raw=-0.050 out=-0.025 odom=+0.006
+SLOWED: raw=-0.050 out=-0.025 odom=+0.006
+SLOWED: raw=-0.050 out=-0.025 odom=+0.003
+SLOWED: raw=-0.050 out=-0.025 odom=+0.006
+SLOWED: raw=-0.050 out=+0.006 odom=-0.018
+SLOWED: raw=-0.050 out=-0.025 odom=+0.005
+SLOWED: raw=-0.050 out=-0.025 odom=-0.016
+SLOWED: raw=-0.050 out=-0.025 odom=+0.006
+SLOWED: raw=-0.050 out=-0.025 odom=+0.000
+SLOWED: raw=-0.050 out=-0.025 odom=-0.000
+BLOCKED: raw=-0.050 out=+0.000 odom=-0.000
+SLOWED: raw=-0.050 out=-0.025 odom=-0.000
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=-0.025
+SLOWED: raw=-0.050 out=-0.025 odom=+0.017
+SLOWED: raw=-0.050 out=-0.025 odom=-0.024
+
+=== BACKUP PIPELINE SUMMARY ===
+raw_negative_samples=30
+output_negative_samples=26
+odom_negative_samples=18
+blocked_samples=2
+slowed_samples=28
+passed_samples=0
