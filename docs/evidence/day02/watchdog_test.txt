@@ -1,0 +1,7 @@
+[INFO] [1784298720.926022837] [cmd_watchdog]: Watching /cmd_vel_test, timeout=0.400s
+[INFO] [1784298724.696495340] [cmd_watchdog]: ACTIVE
+[ERROR] [1784298727.965862809] [cmd_watchdog]: TIMEOUT: command gap=0.429s
+[INFO] [1784298729.648723038] [cmd_watchdog]: RECOVERED
+[ERROR] [1784298730.487020586] [cmd_watchdog]: TIMEOUT: command gap=0.638s
+[INFO] [1784298730.507184280] [cmd_watchdog]: RECOVERED
+[INFO] [1784298732.642682828] [cmd_watchdog]: IDLE

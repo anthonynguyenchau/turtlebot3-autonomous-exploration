@@ -1,0 +1,6 @@
+
+=== CMD GAP SUMMARY ===
+messages_received=219
+average_interarrival_gap=0.100s
+max_interarrival_gap=0.133s
+max_active_silence=0.129s

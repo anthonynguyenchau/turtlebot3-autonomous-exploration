@@ -1,0 +1,4 @@
+[INFO] [1784299379.213489126] [cmd_watchdog]: Watching /cmd_vel_test, timeout=1.000s
+[INFO] [1784299385.162089885] [cmd_watchdog]: ACTIVE
+[ERROR] [1784299389.063780781] [cmd_watchdog]: TIMEOUT: command gap=1.000s
+[INFO] [1784299390.158605299] [cmd_watchdog]: RECOVERED

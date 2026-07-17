@@ -4,7 +4,7 @@
   <name>tb3_exploration</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="anthony@local">anthony</maintainer>
+  <maintainer email="anthony@example.com">anthony</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
