@@ -1,0 +1,7 @@
+===== BASELINE CHECK =====
+[FAIL] /scan không có dữ liệu
+[FAIL] /odom không có dữ liệu
+[FAIL] /map không có dữ liệu
+[PASS] TF map -> base_footprint
+[PASS] TF base_footprint -> base_scan
+[FAIL] Không có /navigate_to_pose
