@@ -1,7 +1,47 @@
+# ROS 2 build artifacts
 build/
 install/
 log/
+
+# Python
 __pycache__/
 *.pyc
+*.pyo
+
+# Temporary / backup files
 *.bak*
 *.broken*
+*~
+*.swp
+
+# Runtime state marker files
+EXPLORING
+FINISHED
+SAVE_MAP
+TIMEOUT
+
+# Archive copies / debug recordings
+*.tar.gz
+*.db3
+
+# IDE / editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Old local package backup
+src/tb3_auto_mapping_incomplete_20260717_141807/
+
+# Raw debug / experiment output
+*.log
+audit_evidence/
+docs/stuck_debug/
+
+# Local experiment configuration backup
+*.project2b_*
+
+# Local intermediate files
+*.before_*

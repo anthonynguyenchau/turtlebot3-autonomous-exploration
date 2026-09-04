@@ -1,0 +1,10 @@
+bool success
+float64 goal_x
+float64 goal_y
+float64 map_area_m2
+string reason
+---
+bool blacklist_goal
+bool escalate
+int32 consecutive_failures
+string message

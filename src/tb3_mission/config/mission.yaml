@@ -1,0 +1,19 @@
+mission_manager:
+  ros__parameters:
+    use_sim_time: true
+    mission_timeout_sec: 900.0
+    low_battery_threshold: 0.20
+    coverage_target: 0.0
+    coverage_hold_sec: 20.0
+    no_map_growth_completion_sec: 90.0
+    map_growth_epsilon_m2: 0.02
+    save_map: true
+    map_url: "maps/tb3_mission_map"
+    startup_timeout_sec: 30.0
+
+battery_simulator:
+  ros__parameters:
+    use_sim_time: true
+    initial_percentage: 1.0
+    drain_per_minute: 0.01
+    publish_frequency: 1.0

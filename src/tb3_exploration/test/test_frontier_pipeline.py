@@ -8,11 +8,11 @@ from tb3_exploration.frontier_scorer import score_frontiers
 def test_frontier_pipeline_selects_best_goal():
     grid = np.full((12, 18), 100, dtype=int)
 
-    # Frontier nhỏ, gần robot: 3 cells
+    # Small frontier near the robot: 3 cells.
     grid[2:5, 2:5] = 0
     grid[1, 2:5] = -1
 
-    # Frontier lớn, xa hơn: 5 cells
+    # Larger frontier farther from the robot: 5 cells.
     grid[7:10, 10:15] = 0
     grid[6, 10:15] = -1
 

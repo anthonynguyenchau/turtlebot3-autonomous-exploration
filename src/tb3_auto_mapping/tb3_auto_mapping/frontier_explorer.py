@@ -100,7 +100,7 @@ class FrontierExplorer(Node):
             for x in range(1, width - 1):
                 index = row + x
 
-                # Frontier = ô trống nằm cạnh vùng chưa biết.
+                # A frontier is a free cell adjacent to unknown space.
                 if data[index] != 0:
                     continue
 
@@ -130,7 +130,7 @@ class FrontierExplorer(Node):
                         queue.append(neighbor)
                         cluster.append(neighbor)
 
-            # Bỏ những frontier quá nhỏ hoặc nhiễu.
+            # Discard frontier clusters that are too small or noisy.
             if len(cluster) >= 8:
                 clusters.append(cluster)
 
@@ -166,7 +166,7 @@ class FrontierExplorer(Node):
             mean_x = sum(cell[0] for cell in cluster) / len(cluster)
             mean_y = sum(cell[1] for cell in cluster) / len(cluster)
 
-            # Chọn một ô frontier thật gần tâm cụm.
+            # Select the frontier cell nearest the cluster center.
             cell_x, cell_y = min(
                 cluster,
                 key=lambda cell: (
@@ -184,7 +184,7 @@ class FrontierExplorer(Node):
             if self.is_blacklisted(goal_x, goal_y):
                 continue
 
-            # Ưu tiên frontier gần nhưng cụm lớn.
+            # Prefer nearby frontiers while rewarding larger clusters.
             score = distance - 0.01 * len(cluster)
 
             candidates.append(

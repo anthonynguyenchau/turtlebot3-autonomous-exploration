@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'cmd_watchdog = tb3_safety.cmd_watchdog:main',
+            'cmd_vel_safety_filter = tb3_safety.cmd_vel_safety_filter:main',
             'watchdog_test_pub = tb3_safety.watchdog_test_pub:main',
         ],
     },

@@ -18,6 +18,12 @@ def generate_launch_description():
     nav2_params_file = LaunchConfiguration('nav2_params_file')
     slam_params_file = LaunchConfiguration('slam_params_file')
 
+    collision_params_file = os.path.join(
+        get_package_share_directory('tb3_auto_mapping'),
+        'config',
+        'collision_monitor_burger.yaml',
+    )
+
     gazebo_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
@@ -45,12 +51,16 @@ def generate_launch_description():
         }.items(),
     )
 
+    # Use the project's navigation launch so the custom behavior-tree
+    # filename is rewritten to an absolute installed path and the
+    # established velocity/safety pipeline remains identical in every
+    # simulation world.
     nav2_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
-                get_package_share_directory('nav2_bringup'),
+                get_package_share_directory('tb3_auto_mapping'),
                 'launch',
-                'navigation_launch.py',
+                'safe_navigation.launch.py',
             )
         ),
         launch_arguments={
@@ -59,6 +69,28 @@ def generate_launch_description():
             'autostart': 'true',
             'use_composition': 'False',
         }.items(),
+    )
+
+    collision_monitor_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(
+                get_package_share_directory('nav2_collision_monitor'),
+                'launch',
+                'collision_monitor_node.launch.py',
+            )
+        ),
+        launch_arguments={
+            'use_sim_time': use_sim_time,
+            'params_file': collision_params_file,
+        }.items(),
+    )
+
+    command_safety_filter = Node(
+        package='tb3_safety',
+        executable='cmd_vel_safety_filter',
+        name='cmd_vel_safety_filter',
+        output='screen',
+        parameters=[{'use_sim_time': use_sim_time}],
     )
 
     rviz_config = os.path.join(
@@ -77,6 +109,15 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        # Keep every process launched by tb3_world on the same ROS graph as
+        # day5_demo_600s.sh, regardless of the parent terminal's defaults.
+        SetEnvironmentVariable('ROS_DOMAIN_ID', '41'),
+        SetEnvironmentVariable('ROS_LOCALHOST_ONLY', '1'),
+        SetEnvironmentVariable('RMW_IMPLEMENTATION', 'rmw_fastrtps_cpp'),
+        SetEnvironmentVariable(
+            'FASTRTPS_DEFAULT_PROFILES_FILE',
+            os.path.expanduser('~/fastdds_unicast.xml'),
+        ),
         SetEnvironmentVariable('TURTLEBOT3_MODEL', 'burger'),
         SetEnvironmentVariable('LIBGL_ALWAYS_SOFTWARE', '1'),
         SetEnvironmentVariable('MESA_LOADER_DRIVER_OVERRIDE', 'llvmpipe'),
@@ -99,28 +140,36 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'slam_params_file',
             default_value=os.path.join(
-                get_package_share_directory('slam_toolbox'),
+                get_package_share_directory('tb3_auto_mapping'),
                 'config',
-                'mapper_params_online_sync.yaml',
+                'slam_toolbox_sim.yaml',
             ),
         ),
 
         gazebo_launch,
 
-        # Đợi Gazebo spawn Burger và tạo /odom, /scan, TF.
+        # Wait for Gazebo to spawn the Burger and create /odom, /scan, and TF.
         TimerAction(
             period=6.0,
             actions=[slam_launch],
         ),
 
-        # Đợi SLAM bắt đầu phát map -> odom.
+        # Wait for SLAM to begin publishing the map -> odom transform.
         TimerAction(
             period=10.0,
             actions=[nav2_launch],
         ),
 
+        # Complete the only permitted velocity path:
+        # Nav2 -> /cmd_vel_raw -> Collision Monitor
+        #      -> /cmd_vel_collision_checked -> Safety Filter -> /cmd_vel.
         TimerAction(
             period=12.0,
+            actions=[collision_monitor_launch, command_safety_filter],
+        ),
+
+        TimerAction(
+            period=14.0,
             actions=[rviz_node],
         ),
     ])
