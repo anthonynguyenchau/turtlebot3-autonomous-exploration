@@ -1,0 +1,46 @@
+ D src/tb3_auto_mapping/config/cyclonedds_sim.xml
+ D src/tb3_auto_mapping/config/legacy_slam_working.yaml
+ M src/tb3_auto_mapping/config/nav2_burger.yaml
+ D src/tb3_auto_mapping/config/nav2_burger_mppi_test.yaml
+ D src/tb3_auto_mapping/config/nav2_burger_rpp_baseline.yaml
+ D src/tb3_auto_mapping/launch/burger_house_checkpoint.launch.py
+ D src/tb3_auto_mapping/launch/burger_house_inside2.launch.py
+ D src/tb3_auto_mapping/launch/burger_house_inside_test.launch.py
+ D src/tb3_auto_mapping/launch/burger_safe_sim.launch.py
+ D src/tb3_auto_mapping/launch/burger_triple_house_sim.launch.py
+ D src/tb3_auto_mapping/launch/simulation_slam.launch.py
+ D src/tb3_auto_mapping/launch/slam_sim.launch.py
+ D src/tb3_auto_mapping/worlds/checkpoint_house.world
+ D src/tb3_auto_mapping/worlds/checkpoint_house_inside2.world
+ D src/tb3_auto_mapping/worlds/triple_house.world
+ D tb3_architecture.drawio
+ D tb3_bounded_recovery.drawio
+ D tb3_package_structure.drawio
+?? day5_package_and_diag_setup.sh
+?? docs/day5_endurance/
+?? docs/evidence/day04/
+?? docs/evidence/day05/20260718_230927/
+?? docs/evidence/day05/day05_gate_check.txt
+?? docs/evidence/day05/exploration_stuck_diagnosis.txt
+?? docs/evidence/day05/house_exploration_10min.txt
+?? docs/evidence/day05/house_nav2_slam_10min.txt
+?? docs/evidence/day05/house_preflight_exploration.txt
+?? docs/evidence/day05/house_preflight_nav2.txt
+?? docs/evidence/day05/map_area_stationary_noise.txt
+?? docs/evidence/day05/map_growth_exploration_run.txt
+?? docs/evidence/day05/map_growth_gap_measurement.txt
+?? docs/evidence/day05/map_growth_threshold.md
+?? docs/evidence/day05/perf_week1_raw.csv
+?? docs/evidence/day05/recovery_supervisor_service_test.txt
+?? docs/evidence/day05/simple_world_10min.txt
+?? docs/evidence/day05/supervisor_live_integration.txt
+?? docs/evidence/day05/tb3_interfaces_build_error.txt
+?? docs/evidence/day05/triple_house_test.txt
+?? docs/evidence/safety_architecture_source.txt
+?? docs/flip_safety_evidence.txt
+?? docs/perf_week1.md
+?? src/factory_sim/
+?? src/tb3_auto_mapping/launch/burger_factory_sim.launch.py
+?? src/tb3_auto_mapping/worlds/factory.world
+?? tb3_architecture.xml
+?? tb3_architecture_manifest.txt

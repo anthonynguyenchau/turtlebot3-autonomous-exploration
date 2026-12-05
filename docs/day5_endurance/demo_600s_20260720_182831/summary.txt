@@ -1,0 +1,12 @@
+===== DAY 5 EXPLORATION 600S SUMMARY =====
+run_dir=/home/anthony/tb3_auto_mapping_ws/docs/day5_endurance/demo_600s_20260720_182831
+launch_return_code=124
+runtime_sec=601.1
+attempts=16
+frontier_goals_succeeded=15
+terminal_state=RUNTIME_REACHED
+supervisor_escalated=False
+warn_error_in_launch_output=0
+bt_tick_rate_warnings_in_launch_output=0
+result=FUNCTIONAL_PASS
+note=GUI demo; CPU data is reference only

@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+TB3_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -f "$TB3_SCRIPT_DIR/real_robot_env.sh" ]]; then
+    source "$TB3_SCRIPT_DIR/real_robot_env.sh"
+else
+    source "$(ros2 pkg prefix --share tb3_auto_mapping)/scripts/real_robot_env.sh"
+fi
+set -u
+
+if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
+    echo "PRECONDITION_FAILED: no graphical DISPLAY or WAYLAND_DISPLAY is available." >&2
+    echo "Start this command from a graphical WSL/Ubuntu terminal." >&2
+    exit 2
+fi
+export LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+export GALLIUM_DRIVER=llvmpipe
+
+ROBOT_SSH_HOST="${ROBOT_SSH_HOST:-turtlebot-04@$ROBOT_IP}"
+CLOCK_WARN_MS="${CLOCK_WARN_MS:-100}"
+CLOCK_LIMIT_MS="${CLOCK_LIMIT_MS:-500}"
+echo "Non-moving preflight: checking clock against $ROBOT_SSH_HOST"
+
+# Authenticate before timing. Otherwise password-entry time corrupts the
+# midpoint calculation and looks like several seconds of clock skew.
+control_path="/tmp/tb3_clock_ssh_${UID}_%C"
+ssh_options=(-o ConnectTimeout=5 -o ControlMaster=auto
+             -o ControlPersist=20 -o ControlPath="$control_path")
+ssh "${ssh_options[@]}" "$ROBOT_SSH_HOST" true
+
+best_rtt_ms=999999
+offset_ms=999999
+for _sample in 1 2 3 4 5; do
+    before_ms="$(date +%s%3N)"
+    robot_ms="$(ssh "${ssh_options[@]}" "$ROBOT_SSH_HOST" 'date +%s%3N')"
+    after_ms="$(date +%s%3N)"
+    rtt_ms=$((after_ms - before_ms))
+    if ((rtt_ms < best_rtt_ms)); then
+        best_rtt_ms=$rtt_ms
+        midpoint_ms=$(((before_ms + after_ms) / 2))
+        offset_ms=$((robot_ms - midpoint_ms))
+    fi
+done
+ssh "${ssh_options[@]}" -O exit "$ROBOT_SSH_HOST" >/dev/null 2>&1 || true
+absolute_ms=${offset_ms#-}
+# A midpoint estimate cannot distinguish clock skew from asymmetric network
+# delay. Subtract half the best RTT before enforcing the hard skew limit.
+uncertainty_ms=$(((best_rtt_ms + 1) / 2))
+certain_skew_ms=$((absolute_ms - uncertainty_ms))
+if ((certain_skew_ms < 0)); then
+    certain_skew_ms=0
+fi
+echo "Robot minus laptop estimated offset: ${offset_ms} ms (best RTT ${best_rtt_ms} ms)"
+echo "Conservative clock-skew lower bound: ${certain_skew_ms} ms"
+if ((certain_skew_ms > CLOCK_WARN_MS)); then
+    echo "WARNING: clock skew exceeds ${CLOCK_WARN_MS} ms; scan-time TF readiness will be checked before SLAM."
+fi
+if ((certain_skew_ms > CLOCK_LIMIT_MS)); then
+    echo "PRECONDITION_FAILED: certain clock skew exceeds ${CLOCK_LIMIT_MS} ms" >&2
+    echo "Synchronize both machines with NTP/Chrony; clocks are never changed automatically." >&2
+    exit 2
+fi
+
+echo "Clock preflight passed. No movement command was sent."
+local_slam="false"
+if [[ "${SLAM_ON_LAPTOP:-0}" == "1" ]]; then
+    local_slam="true"
+fi
+exploration="true"
+if [[ "${EXPLORATION:-1}" == "0" ]]; then
+    exploration="false"
+fi
+exec ros2 launch tb3_auto_mapping real_project.launch.py \
+    rviz:=true local_slam:="$local_slam" exploration:="$exploration"

@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "/opt/ros/humble/bin/ros2", line 33, in <module>
+    sys.exit(load_entry_point('ros2cli==0.18.18', 'console_scripts', 'ros2')())
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/cli.py", line 52, in main
+    add_subparsers_on_demand(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 250, in add_subparsers_on_demand
+    extension.add_arguments(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2node/command/node.py", line 25, in add_arguments
+    add_subparsers_on_demand(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 235, in add_subparsers_on_demand
+    command_extensions = get_command_extensions(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 57, in get_command_extensions
+    extensions = instantiate_extensions(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/plugin_system.py", line 40, in instantiate_extensions
+    extension_types = load_entry_points(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/entry_points.py", line 91, in load_entry_points
+    extension_type = entry_point.load()
+  File "/usr/lib/python3.10/importlib/metadata/__init__.py", line 171, in load
+    module = import_module(match.group('module'))
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2node/verb/list.py", line 17, in <module>
+    from ros2cli.node.strategy import add_arguments
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/node/__init__.py", line 14, in <module>
+    from rclpy.node import HIDDEN_NODE_PREFIX
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 75, in <module>
+    from rclpy.time_source import TimeSource
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/time_source.py", line 24, in <module>
+    import rosgraph_msgs.msg
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosgraph_msgs/msg/__init__.py", line 9, in <module>
+    from rosgraph_msgs.msg._type_hash import TypeHash  # noqa: F401
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosgraph_msgs/msg/_type_hash.py", line 11, in <module>
+    import numpy  # noqa: E402, I100
+  File "/usr/lib/python3/dist-packages/numpy/__init__.py", line 150, in <module>
+    from . import core
+  File "/usr/lib/python3/dist-packages/numpy/core/__init__.py", line 72, in <module>
+    from . import numeric
+  File "/usr/lib/python3/dist-packages/numpy/core/numeric.py", line 30, in <module>
+    from ._ufunc_config import errstate
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 879, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 975, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_data
+KeyboardInterrupt

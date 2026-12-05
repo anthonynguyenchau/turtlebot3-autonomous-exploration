@@ -1,0 +1,40 @@
+===== TB3 STUTTER AUDIT =====
+Recording active stuck state for 12.0 seconds...
+
+--- /cmd_vel_nav ---
+messages=0
+RESULT=NO_DATA
+
+--- /cmd_vel_raw ---
+messages=0
+RESULT=NO_DATA
+
+--- /cmd_vel_collision_checked ---
+messages=0
+RESULT=NO_DATA
+
+--- /cmd_vel ---
+messages=123
+frequency_hz=10.31
+moving_ratio=0.000
+linear_range=[+0.0000, +0.0000]
+angular_range=[+0.0000, +0.0000]
+forward_messages=0
+reverse_messages=0
+zero_linear_messages=123
+linear_sign_changes=0
+angular_sign_changes=0
+
+===== ODOM MOVEMENT =====
+messages=191
+travelled_distance_m=0.00000
+net_displacement_m=0.00000
+
+===== NEAREST SCAN BY SECTOR =====
+front=1.8092 m
+left=2.0018 m
+right=1.7953 m
+rear=1.9153 m
+
+===== EVIDENCE-BASED STAGE RESULT =====
+FIRST_BLOCKER=CONTROLLER_OR_UPSTREAM

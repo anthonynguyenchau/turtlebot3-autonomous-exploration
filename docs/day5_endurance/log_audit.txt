@@ -1,0 +1,112 @@
+===== DAY 5 LOG AUDIT WINDOW =====
+start=2026-07-19T23:16:42+07:00
+end=2026-07-19T23:27:35+07:00
+all_warn_error=983
+serious_events=1
+expected_navigation_events=17
+other_events=965
+
+===== SERIOUS EVENTS =====
+[WARN] python3_16361_1784469854627.log:46 [WARN] [1784478131.408821371] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.086s, publishing stop
+
+===== OTHER WARN/ERROR EVENTS =====
+[WARN] bt_navigator_19276_1784477734112.log:876 [WARN] [1784478090.668092356] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:877 [WARN] [1784478090.705851627] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:878 [WARN] [1784478090.782248530] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:881 [WARN] [1784478095.161229718] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:882 [WARN] [1784478095.993518868] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:883 [WARN] [1784478096.083587730] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:884 [WARN] [1784478096.198241844] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:885 [WARN] [1784478096.206285028] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:886 [WARN] [1784478096.243599155] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:887 [WARN] [1784478096.435144678] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:888 [WARN] [1784478096.499275899] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:889 [WARN] [1784478096.516481627] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:890 [WARN] [1784478096.549768484] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:891 [WARN] [1784478096.578731578] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:892 [WARN] [1784478096.584327539] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:893 [WARN] [1784478096.607597280] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:894 [WARN] [1784478097.275220400] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:895 [WARN] [1784478097.764281402] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:896 [WARN] [1784478098.394487095] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:897 [WARN] [1784478100.304834641] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:898 [WARN] [1784478100.335474793] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:899 [WARN] [1784478101.247601927] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:900 [WARN] [1784478101.254666390] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:901 [WARN] [1784478101.345820650] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:902 [WARN] [1784478101.408192524] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:903 [WARN] [1784478103.559230333] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:904 [WARN] [1784478104.393216727] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:905 [WARN] [1784478104.448941548] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:906 [WARN] [1784478105.611662261] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:907 [WARN] [1784478105.658318977] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:908 [WARN] [1784478106.030949569] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:909 [WARN] [1784478106.419347912] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:910 [WARN] [1784478106.735408466] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:911 [WARN] [1784478107.922200237] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:912 [WARN] [1784478108.043383481] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:913 [WARN] [1784478108.213468332] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:914 [WARN] [1784478110.101412937] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:915 [WARN] [1784478110.437021503] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:916 [WARN] [1784478110.833406069] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:917 [WARN] [1784478110.851684697] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:918 [WARN] [1784478110.902773963] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:919 [WARN] [1784478111.178496130] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:920 [WARN] [1784478112.353563852] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:921 [WARN] [1784478112.678783630] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:922 [WARN] [1784478114.289396101] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:923 [WARN] [1784478115.280977080] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:924 [WARN] [1784478115.393649651] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:925 [WARN] [1784478115.483804543] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:926 [WARN] [1784478115.686191891] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:927 [WARN] [1784478116.117175343] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:928 [WARN] [1784478116.434393918] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:929 [WARN] [1784478117.074302375] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:930 [WARN] [1784478117.129016184] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:931 [WARN] [1784478117.210582273] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:932 [WARN] [1784478117.410910461] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:933 [WARN] [1784478117.505058865] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:934 [WARN] [1784478117.832538658] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:935 [WARN] [1784478117.849452653] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:936 [WARN] [1784478117.852487494] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:937 [WARN] [1784478117.873429581] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:938 [WARN] [1784478117.883878306] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:939 [WARN] [1784478117.939284371] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:940 [WARN] [1784478118.311620581] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:941 [WARN] [1784478118.761422959] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:942 [WARN] [1784478118.881511361] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:943 [WARN] [1784478118.931942566] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:944 [WARN] [1784478119.000602918] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:945 [WARN] [1784478119.135883130] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:946 [WARN] [1784478119.512753718] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:947 [WARN] [1784478119.561352746] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:948 [WARN] [1784478119.672685620] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:949 [WARN] [1784478119.761594749] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:950 [WARN] [1784478120.198093543] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:951 [WARN] [1784478122.165429379] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:952 [WARN] [1784478122.563275352] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:953 [WARN] [1784478122.692177538] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:954 [WARN] [1784478123.173765567] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:955 [WARN] [1784478123.199649600] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:956 [WARN] [1784478123.712211117] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:957 [WARN] [1784478124.062974439] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:958 [WARN] [1784478124.825152735] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:959 [WARN] [1784478124.904103326] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:960 [WARN] [1784478125.185565489] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:961 [WARN] [1784478125.913586508] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:962 [WARN] [1784478125.993654679] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:963 [WARN] [1784478126.034290678] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:964 [WARN] [1784478126.105197750] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:965 [WARN] [1784478126.287448885] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:966 [WARN] [1784478126.505482928] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:967 [WARN] [1784478126.719606823] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:968 [WARN] [1784478127.327750594] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:969 [WARN] [1784478127.438639193] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:970 [WARN] [1784478127.600705085] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:971 [WARN] [1784478127.610697288] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:972 [WARN] [1784478127.659177481] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:973 [WARN] [1784478127.877606248] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:974 [WARN] [1784478127.999198780] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:975 [WARN] [1784478128.067915395] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:976 [WARN] [1784478128.148022740] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] bt_navigator_19276_1784477734112.log:977 [WARN] [1784478128.209877120] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!

@@ -1,0 +1,62 @@
+ M src/tb3_auto_mapping/config/collision_monitor_burger.yaml
+ M src/tb3_auto_mapping/config/nav2_burger.yaml
+ M src/tb3_auto_mapping/launch/burger_auto_sim.launch.py
+ M src/tb3_auto_mapping/setup.py
+ M src/tb3_exploration/package.xml
+ M src/tb3_exploration/setup.py
+ M src/tb3_exploration/tb3_exploration/exploration_manager.py
+ M src/tb3_safety/setup.py
+?? EXPLORING
+?? FINISHED
+?? SAVE_MAP
+?? TIMEOUT
+?? audit_evidence/
+?? day5_package_and_diag_setup.sh
+?? docs/day5_checkpoint_20260719_234315.tar.gz
+?? docs/day5_endurance/
+?? docs/engineering_days6_10/
+?? docs/evidence/day04/
+?? docs/evidence/day05/20260718_230927/
+?? docs/evidence/day05/collision_monitor.log
+?? docs/evidence/day05/day05_gate_check.txt
+?? docs/evidence/day05/exploration.log
+?? docs/evidence/day05/exploration_stuck_diagnosis.txt
+?? docs/evidence/day05/house_exploration_10min.txt
+?? docs/evidence/day05/house_nav2_slam_10min.txt
+?? docs/evidence/day05/house_preflight_exploration.txt
+?? docs/evidence/day05/house_preflight_nav2.txt
+?? docs/evidence/day05/map_area_stationary_noise.txt
+?? docs/evidence/day05/map_growth_exploration_run.txt
+?? docs/evidence/day05/map_growth_gap_measurement.txt
+?? docs/evidence/day05/map_growth_threshold.md
+?? docs/evidence/day05/nav2_slam_gazebo.log
+?? docs/evidence/day05/perf_week1_raw.csv
+?? docs/evidence/day05/performance_console.log
+?? docs/evidence/day05/recovery_supervisor.log
+?? docs/evidence/day05/recovery_supervisor_service_test.txt
+?? docs/evidence/day05/safety_filter.log
+?? docs/evidence/day05/simple_world_10min.txt
+?? docs/evidence/day05/supervisor_live_integration.txt
+?? docs/evidence/day05/tb3_interfaces_build_error.txt
+?? docs/evidence/day05/triple_house_test.txt
+?? docs/evidence/safety_architecture_source.txt
+?? docs/flip_safety_evidence.txt
+?? docs/perf_week1.md
+?? docs/stuck_debug/
+?? maps/
+?? scripts/
+?? src/tb3_auto_mapping/behavior_trees/
+?? src/tb3_auto_mapping/launch/burger_house_checkpoint.launch.py
+?? src/tb3_auto_mapping/launch/burger_house_inside_test.launch.py
+?? src/tb3_auto_mapping/launch/burger_safe_sim.launch.py
+?? src/tb3_auto_mapping/launch/burger_triple_house_sim.launch.py
+?? src/tb3_auto_mapping/launch/safe_navigation.launch.py
+?? src/tb3_auto_mapping/worlds/
+?? src/tb3_exploration/launch/
+?? src/tb3_exploration/tb3_exploration/recovery_supervisor.py
+?? src/tb3_interfaces/
+?? src/tb3_mission/
+?? src/tb3_safety/tb3_safety/cmd_vel_safety_filter.py
+?? tb3_architecture_bundle.tar.gz
+?? tb3_architecture_manifest.txt
+?? tb3_full_source_bundle.tar.gz

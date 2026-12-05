@@ -1,0 +1,90 @@
+Đang chờ NavigateToPose server...
+Đang chờ /map...
+Frontier: cells=443, clusters=3, candidates=2
+
+FRONTIER GOAL 1: x=-0.64, y=-0.24, distance=1.38 m, gain=5, score=7.276
+FRONTIER GOAL 1: ACCEPTED
+  distance_remaining=0.00 m
+  distance_remaining=0.00 m
+  distance_remaining=0.00 m
+  distance_remaining=0.00 m
+  distance_remaining=0.00 m
+  distance_remaining=0.00 m
+  distance_remaining=1.47 m
+  distance_remaining=1.43 m
+  distance_remaining=1.30 m
+  distance_remaining=1.62 m
+  distance_remaining=0.89 m
+  distance_remaining=0.72 m
+  distance_remaining=0.63 m
+  distance_remaining=0.55 m
+  distance_remaining=0.49 m
+  distance_remaining=0.39 m
+  distance_remaining=0.34 m
+FRONTIER GOAL 1: SUCCEEDED
+Đã hoàn thành 1/3 frontier.
+Frontier: cells=650, clusters=20, candidates=20
+
+FRONTIER GOAL 2: x=-0.20, y=1.53, distance=1.97 m, gain=121, score=237.910
+FRONTIER GOAL 2: ACCEPTED
+  distance_remaining=0.27 m
+  distance_remaining=2.09 m
+  distance_remaining=1.96 m
+  distance_remaining=1.81 m
+  distance_remaining=1.67 m
+  distance_remaining=1.47 m
+  distance_remaining=1.29 m
+  distance_remaining=1.14 m
+  distance_remaining=1.02 m
+  distance_remaining=0.87 m
+  distance_remaining=0.69 m
+  distance_remaining=0.54 m
+  distance_remaining=0.34 m
+  distance_remaining=0.19 m
+  distance_remaining=0.12 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+FRONTIER GOAL 2: SUCCEEDED
+Đã hoàn thành 2/3 frontier.
+Frontier: cells=188, clusters=16, candidates=8
+
+FRONTIER GOAL 3: x=1.52, y=-0.01, distance=2.31 m, gain=29, score=57.190
+  distance_remaining=0.07 m
+FRONTIER GOAL 3: ACCEPTED
+  distance_remaining=3.60 m
+  distance_remaining=3.45 m
+  distance_remaining=3.05 m
+  distance_remaining=2.88 m
+  distance_remaining=2.75 m
+  distance_remaining=2.57 m
+  distance_remaining=2.43 m
+  distance_remaining=2.27 m
+  distance_remaining=2.07 m
+  distance_remaining=1.92 m
+  distance_remaining=1.75 m
+  distance_remaining=1.57 m
+  distance_remaining=1.40 m
+  distance_remaining=1.20 m
+  distance_remaining=1.03 m
+  distance_remaining=0.90 m
+  distance_remaining=0.73 m
+  distance_remaining=0.55 m
+  distance_remaining=0.38 m
+  distance_remaining=0.23 m
+  distance_remaining=0.13 m
+  distance_remaining=0.08 m
+  distance_remaining=0.05 m
+  distance_remaining=0.05 m
+  distance_remaining=0.05 m
+  distance_remaining=0.05 m
+  distance_remaining=0.05 m
+  distance_remaining=0.05 m
+FRONTIER GOAL 3: SUCCEEDED
+Đã hoàn thành 3/3 frontier.
+
+=== LIVE FRONTIER EXPLORATION SUMMARY ===
+attempts=3
+frontier_goals_succeeded=3/3
+PASS: Robot tự chọn và hoàn thành 3 frontier goal.

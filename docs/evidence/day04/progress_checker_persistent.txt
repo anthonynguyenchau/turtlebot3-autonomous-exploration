@@ -1,0 +1,3 @@
+progress_checker.required_movement_radius = 0.1
+progress_checker.movement_time_allowance = 20.0
+PASS: progress checker persisted after restart.

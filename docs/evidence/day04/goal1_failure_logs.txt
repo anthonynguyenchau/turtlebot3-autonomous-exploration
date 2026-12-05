@@ -1,0 +1,100 @@
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:381:[INFO] [1784309824.048348686] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:382:[INFO] [1784309989.478453183] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:383:[INFO] [1784309997.962074202] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:384:[INFO] [1784309998.280759680] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:385:[INFO] [1784309999.460528070] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:386:[INFO] [1784309999.520180167] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:387:[INFO] [1784310000.158421895] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:388:[INFO] [1784310000.931898362] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:389:[INFO] [1784310001.919033035] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:390:[INFO] [1784310007.054059173] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:391:[INFO] [1784310009.505977951] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:392:[INFO] [1784310009.656872532] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:393:[INFO] [1784310010.276923376] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:394:[INFO] [1784310010.574068719] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:395:[INFO] [1784310010.574260185] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:396:[INFO] [1784310010.589945423] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:397:[INFO] [1784310010.761005862] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:398:[INFO] [1784310010.786436882] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:399:[INFO] [1784310011.733679552] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:400:[INFO] [1784310012.770976876] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:401:[INFO] [1784310013.159913058] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:402:[INFO] [1784310013.169347122] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:403:[INFO] [1784310013.302648915] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:404:[INFO] [1784310013.451817382] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:405:[INFO] [1784310013.637688566] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:406:[INFO] [1784310013.778171588] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:407:[INFO] [1784310014.857300494] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:408:[INFO] [1784310015.040653786] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:409:[INFO] [1784310024.571179698] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:410:[INFO] [1784310024.583511473] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:411:[INFO] [1784310024.667574206] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:412:[INFO] [1784310024.676295939] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:413:[INFO] [1784310024.833418257] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:414:[INFO] [1784310024.867992762] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:415:[INFO] [1784310024.912253410] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:416:[INFO] [1784310024.967223234] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:417:[INFO] [1784310024.998367462] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:418:[INFO] [1784310025.067807909] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:419:[INFO] [1784310025.125797665] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:420:[INFO] [1784310025.167839370] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:421:[INFO] [1784310025.187080120] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:422:[INFO] [1784310025.271035732] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:423:[INFO] [1784310025.274067497] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:424:[INFO] [1784310025.391630637] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:425:[INFO] [1784310025.412621471] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:426:[INFO] [1784310025.467303784] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:427:[INFO] [1784310025.521354414] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:428:[INFO] [1784310025.576519895] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:429:[INFO] [1784310025.600742641] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:430:[INFO] [1784310025.669808636] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:431:[INFO] [1784310025.691585414] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:432:[INFO] [1784310025.788228579] [collision_monitor]: Robot to approach for 1.000000 seconds away from collision
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:433:[INFO] [1784310026.204749449] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:434:[INFO] [1784310034.089026575] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:435:[INFO] [1784310034.878045803] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:436:[INFO] [1784310041.206818475] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:437:[INFO] [1784310041.210883335] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+/home/anthony/.ros/log/collision_monitor_8587_1784308780076.log:438:[INFO] [1784310044.301616613] [collision_monitor]: Robot to continue normal operation
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:85:[ERROR] [1784308895.540862314] [controller_server]: Failed to make progress
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:86:[WARN] [1784308895.540993369] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:300:[ERROR] [1784309644.092897762] [controller_server]: Failed to make progress
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:301:[WARN] [1784309644.094858407] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:318:[ERROR] [1784309658.520572856] [controller_server]: Failed to make progress
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:319:[WARN] [1784309658.520787059] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:333:[WARN] [1784309672.468833727] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:344:[ERROR] [1784309676.288472035] [controller_server]: Failed to make progress
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:345:[WARN] [1784309676.288623577] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:388:[ERROR] [1784309737.454207360] [controller_server]: Failed to make progress
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:389:[WARN] [1784309737.462820455] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:429:[ERROR] [1784309780.607362831] [controller_server]: Failed to make progress
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:430:[WARN] [1784309780.607658135] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:486:[ERROR] [1784310024.362045560] [controller_server]: Failed to make progress
+/home/anthony/.ros/log/controller_server_8430_1784308772765.log:487:[WARN] [1784310024.365699926] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:159:[ERROR] [1784309260.083433644] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:160:[ERROR] [1784309260.109122540] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:169:[WARN] [1784309260.621467890] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:170:[ERROR] [1784309260.623143498] [bt_navigator]: Goal failed
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:244:[WARN] [1784309449.342305940] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:245:[ERROR] [1784309449.344395755] [bt_navigator]: Goal failed
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:476:[ERROR] [1784309543.603784125] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:477:[ERROR] [1784309543.633476019] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:485:[WARN] [1784309543.882930017] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:486:[ERROR] [1784309543.883165296] [bt_navigator]: Goal failed
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:723:[ERROR] [1784309709.913953594] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:850:[ERROR] [1784309748.654726730] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:993:[ERROR] [1784309796.483346507] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:994:[ERROR] [1784309796.503749648] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1110:[ERROR] [1784309823.033058617] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1112:[WARN] [1784309823.114844744] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1113:[ERROR] [1784309823.129256368] [bt_navigator]: Goal failed
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1282:[WARN] [1784310041.216757566] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1283:[ERROR] [1784310041.218364124] [bt_navigator]: Goal failed
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1361:[ERROR] [1784310095.538372956] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1478:[WARN] [1784310565.479943842] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1479:[ERROR] [1784310565.495212974] [bt_navigator]: Goal failed
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1494:[ERROR] [1784310668.451421880] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1495:[ERROR] [1784310668.482576414] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1503:[WARN] [1784310668.727974966] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+/home/anthony/.ros/log/bt_navigator_8438_1784308772824.log:1504:[ERROR] [1784310668.728197905] [bt_navigator]: Goal failed
+/home/anthony/.ros/log/rviz2_8511_1784308774614.log:5:[ERROR] [1784308805.556697765] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 

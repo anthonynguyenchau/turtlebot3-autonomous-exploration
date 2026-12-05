@@ -1,0 +1,71 @@
+Robot phải đứng yên trong 60 giây.
+Đang chờ /map...
+t=00s, free_area=2.4000 m²
+t=01s, free_area=2.4000 m²
+t=02s, free_area=2.4000 m²
+t=03s, free_area=2.4000 m²
+t=04s, free_area=2.4000 m²
+t=05s, free_area=2.4000 m²
+t=06s, free_area=2.4000 m²
+t=07s, free_area=2.4000 m²
+t=08s, free_area=2.4000 m²
+t=09s, free_area=2.4000 m²
+t=10s, free_area=2.4000 m²
+t=11s, free_area=2.4000 m²
+t=12s, free_area=2.4000 m²
+t=13s, free_area=2.4000 m²
+t=14s, free_area=2.4000 m²
+t=15s, free_area=2.4000 m²
+t=16s, free_area=2.4000 m²
+t=17s, free_area=2.4000 m²
+t=18s, free_area=2.4000 m²
+t=19s, free_area=2.4000 m²
+t=20s, free_area=2.4000 m²
+t=21s, free_area=2.4000 m²
+t=22s, free_area=2.4000 m²
+t=23s, free_area=2.4000 m²
+t=24s, free_area=2.4000 m²
+t=25s, free_area=2.4000 m²
+t=26s, free_area=2.4000 m²
+t=27s, free_area=2.4000 m²
+t=28s, free_area=2.4000 m²
+t=29s, free_area=2.4000 m²
+t=30s, free_area=2.4000 m²
+t=31s, free_area=2.4000 m²
+t=32s, free_area=2.4000 m²
+t=33s, free_area=2.4000 m²
+t=34s, free_area=2.4000 m²
+t=35s, free_area=2.4000 m²
+t=36s, free_area=2.4000 m²
+t=37s, free_area=2.4000 m²
+t=38s, free_area=2.4000 m²
+t=39s, free_area=2.4000 m²
+t=40s, free_area=2.4000 m²
+t=41s, free_area=2.4000 m²
+t=42s, free_area=2.4000 m²
+t=43s, free_area=2.4000 m²
+t=44s, free_area=2.4000 m²
+t=45s, free_area=2.4000 m²
+t=46s, free_area=2.4000 m²
+t=47s, free_area=2.4000 m²
+t=48s, free_area=2.4000 m²
+t=49s, free_area=2.4000 m²
+t=50s, free_area=2.4000 m²
+t=51s, free_area=2.4000 m²
+t=52s, free_area=2.4000 m²
+t=53s, free_area=2.4000 m²
+t=54s, free_area=2.4000 m²
+t=55s, free_area=2.4000 m²
+t=56s, free_area=2.4000 m²
+t=57s, free_area=2.4000 m²
+t=58s, free_area=2.4000 m²
+t=59s, free_area=2.4000 m²
+t=60s, free_area=2.4000 m²
+
+=== STATIONARY MAP NOISE RESULT ===
+samples=61
+min_area=2.4000 m²
+max_area=2.4000 m²
+total_noise_range=0.0000 m²
+maximum_one_second_change=0.0000 m²
+mean_one_second_change=0.0000 m²

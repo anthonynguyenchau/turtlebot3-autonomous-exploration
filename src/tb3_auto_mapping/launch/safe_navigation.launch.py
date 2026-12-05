@@ -32,12 +32,13 @@ def generate_launch_description():
     package_share = get_package_share_directory(
         'tb3_auto_mapping'
     )
-    bt_xml_file = os.path.join(
+    default_bt_xml_file = os.path.join(
         package_share,
         'behavior_trees',
         'tb3_navigate_recovery.xml',
     )
 
+    bt_xml_file = LaunchConfiguration('bt_xml_file')
     namespace = LaunchConfiguration('namespace')
     use_sim_time = LaunchConfiguration('use_sim_time')
     autostart = LaunchConfiguration('autostart')
@@ -268,6 +269,8 @@ def generate_launch_description():
     ld.add_action(stdout_linebuf_envvar)
 
     # Declare the launch options
+    ld.add_action(DeclareLaunchArgument(
+        "bt_xml_file", default_value=default_bt_xml_file))
     ld.add_action(declare_namespace_cmd)
     ld.add_action(declare_use_sim_time_cmd)
     ld.add_action(declare_params_file_cmd)

@@ -1,0 +1,90 @@
+Waiting for an action server to become available...
+Sending goal:
+     target_yaw: 1.5708
+time_allowance:
+  sec: 8
+  nanosec: 0
+
+Feedback:
+    angular_distance_traveled: 0.0
+
+Goal accepted with ID: d16e55cc4538453a9abe6689bb64356b
+
+Feedback:
+    angular_distance_traveled: -3.3743619010095927e-09
+
+Feedback:
+    angular_distance_traveled: 0.006984978448599577
+
+Feedback:
+    angular_distance_traveled: 0.07413018494844437
+
+Feedback:
+    angular_distance_traveled: 0.10948441177606583
+
+Feedback:
+    angular_distance_traveled: 0.2099238932132721
+
+Feedback:
+    angular_distance_traveled: 0.2762911319732666
+
+Feedback:
+    angular_distance_traveled: 0.3451985716819763
+
+Feedback:
+    angular_distance_traveled: 0.412597119808197
+
+Feedback:
+    angular_distance_traveled: 0.44682827591896057
+
+Feedback:
+    angular_distance_traveled: 0.5146098136901855
+
+Feedback:
+    angular_distance_traveled: 0.5826566219329834
+
+Feedback:
+    angular_distance_traveled: 0.6505370140075684
+
+Feedback:
+    angular_distance_traveled: 0.718515157699585
+
+Feedback:
+    angular_distance_traveled: 0.7864388227462769
+
+Feedback:
+    angular_distance_traveled: 0.854385495185852
+
+Feedback:
+    angular_distance_traveled: 0.956294596195221
+
+Feedback:
+    angular_distance_traveled: 1.058202862739563
+
+Feedback:
+    angular_distance_traveled: 1.1261415481567383
+
+Feedback:
+    angular_distance_traveled: 1.1940807104110718
+
+Feedback:
+    angular_distance_traveled: 1.2959867715835571
+
+Feedback:
+    angular_distance_traveled: 1.3639224767684937
+
+Feedback:
+    angular_distance_traveled: 1.4318573474884033
+
+Feedback:
+    angular_distance_traveled: 1.5298153162002563
+
+Feedback:
+    angular_distance_traveled: 1.5876504182815552
+
+Result:
+    total_elapsed_time:
+  sec: 2
+  nanosec: 403232925
+
+Goal finished with status: SUCCEEDED

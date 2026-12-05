@@ -1,0 +1,1089 @@
+
+============================================================================
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/config/collision_monitor_burger.yaml
+============================================================================
+   1: collision_monitor:
+   2:   ros__parameters:
+   3:     use_sim_time: true
+   4:     base_frame_id: "base_footprint"
+   5:     odom_frame_id: "odom"
+   6: 
+   7:     cmd_vel_in_topic: "cmd_vel_raw"
+   8:     cmd_vel_out_topic: "cmd_vel_collision_checked"
+   9: 
+  10:     transform_tolerance: 0.5
+  11:     source_timeout: 1.0
+  12:     base_shift_correction: true
+  13:     stop_pub_timeout: 1.0
+  14: 
+  15:     polygons: ["SlowZone", "ApproachZone"]
+  16: 
+  17:     SlowZone:
+  18:       type: "polygon"
+  19:       points: [0.40, 0.22, 0.40, -0.22, -0.18, -0.22, -0.18, 0.22]
+  20:       action_type: "slowdown"
+  21:       max_points: 3
+  22:       slowdown_ratio: 0.5
+  23:       visualize: true
+  24:       polygon_pub_topic: "slow_zone"
+  25:       enabled: true
+  26: 
+  27:     ApproachZone:
+  28:       type: "polygon"
+  29:       action_type: "approach"
+  30:       footprint_topic: "/local_costmap/published_footprint"
+  31:       time_before_collision: 0.50
+  32:       simulation_time_step: 0.05
+  33:       max_points: 5
+  34:       visualize: true
+  35:       enabled: true
+  36: 
+  37:     observation_sources: ["scan"]
+  38: 
+  39:     scan:
+  40:       type: "scan"
+  41:       topic: "/scan"
+  42:       enabled: true
+
+============================================================================
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/cmd_vel_safety_filter.py
+============================================================================
+   1: #!/usr/bin/env python3
+   2: 
+   3: import time
+   4: 
+   5: import rclpy
+   6: from geometry_msgs.msg import Twist
+   7: from rclpy.node import Node
+   8: 
+   9: 
+  10: class CmdVelSafetyFilter(Node):
+  11:     def __init__(self):
+  12:         super().__init__('cmd_vel_safety_filter')
+  13: 
+  14:         self.declare_parameter(
+  15:             'input_topic',
+  16:             '/cmd_vel_collision_checked'
+  17:         )
+  18:         self.declare_parameter(
+  19:             'output_topic',
+  20:             '/cmd_vel'
+  21:         )
+  22:         self.declare_parameter(
+  23:             'timeout_sec',
+  24:             1.0
+  25:         )
+  26: 
+  27:         input_topic = self.get_parameter(
+  28:             'input_topic'
+  29:         ).value
+  30: 
+  31:         output_topic = self.get_parameter(
+  32:             'output_topic'
+  33:         ).value
+  34: 
+  35:         self.timeout_sec = float(
+  36:             self.get_parameter('timeout_sec').value
+  37:         )
+  38: 
+  39:         self.last_command_time = None
+  40:         self.timeout_active = False
+  41: 
+  42:         self.publisher = self.create_publisher(
+  43:             Twist,
+  44:             output_topic,
+  45:             10
+  46:         )
+  47: 
+  48:         self.subscription = self.create_subscription(
+  49:             Twist,
+  50:             input_topic,
+  51:             self.command_callback,
+  52:             20
+  53:         )
+  54: 
+  55:         self.timer = self.create_timer(
+  56:             0.1,
+  57:             self.timeout_callback
+  58:         )
+  59: 
+  60:         self.get_logger().info(
+  61:             f'Safety pipeline: {input_topic} → {output_topic}, '
+  62:             f'timeout={self.timeout_sec:.2f}s'
+  63:         )
+  64: 
+  65:     def command_callback(self, message):
+  66:         self.last_command_time = time.monotonic()
+  67: 
+  68:         if self.timeout_active:
+  69:             self.get_logger().info('Command stream recovered')
+  70: 
+  71:         self.timeout_active = False
+  72:         self.publisher.publish(message)
+  73: 
+  74:     def timeout_callback(self):
+  75:         if self.last_command_time is None:
+  76:             return
+  77: 
+  78:         gap = time.monotonic() - self.last_command_time
+  79: 
+  80:         if gap < self.timeout_sec:
+  81:             return
+  82: 
+  83:         stop = Twist()
+  84:         self.publisher.publish(stop)
+  85: 
+  86:         if not self.timeout_active:
+  87:             self.timeout_active = True
+  88:             self.get_logger().warning(
+  89:                 f'COMMAND TIMEOUT: gap={gap:.3f}s, publishing stop'
+  90:             )
+  91: 
+  92:     def publish_stop(self):
+  93:         stop = Twist()
+  94: 
+  95:         for _ in range(5):
+  96:             self.publisher.publish(stop)
+  97:             time.sleep(0.02)
+  98: 
+  99: 
+ 100: def main():
+ 101:     rclpy.init()
+ 102:     node = CmdVelSafetyFilter()
+ 103: 
+ 104:     try:
+ 105:         rclpy.spin(node)
+ 106:     except KeyboardInterrupt:
+ 107:         pass
+ 108:     finally:
+ 109:         node.publish_stop()
+ 110:         node.destroy_node()
+ 111: 
+ 112:         if rclpy.ok():
+ 113:             rclpy.shutdown()
+ 114: 
+ 115: 
+ 116: if __name__ == '__main__':
+ 117:     main()
+
+============================================================================
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/launch/safe_navigation.launch.py
+============================================================================
+   1: # Copyright (c) 2018 Intel Corporation
+   2: #
+   3: # Licensed under the Apache License, Version 2.0 (the "License");
+   4: # you may not use this file except in compliance with the License.
+   5: # You may obtain a copy of the License at
+   6: #
+   7: #     http://www.apache.org/licenses/LICENSE-2.0
+   8: #
+   9: # Unless required by applicable law or agreed to in writing, software
+  10: # distributed under the License is distributed on an "AS IS" BASIS,
+  11: # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  12: # See the License for the specific language governing permissions and
+  13: # limitations under the License.
+  14: 
+  15: import os
+  16: 
+  17: from ament_index_python.packages import get_package_share_directory
+  18: 
+  19: from launch import LaunchDescription
+  20: from launch.actions import DeclareLaunchArgument, GroupAction, SetEnvironmentVariable
+  21: from launch.conditions import IfCondition
+  22: from launch.substitutions import LaunchConfiguration, PythonExpression
+  23: from launch_ros.actions import LoadComposableNodes
+  24: from launch_ros.actions import Node
+  25: from launch_ros.descriptions import ComposableNode, ParameterFile
+  26: from nav2_common.launch import RewrittenYaml
+  27: 
+  28: 
+  29: def generate_launch_description():
+  30:     # Get the launch directory
+  31:     bringup_dir = get_package_share_directory('nav2_bringup')
+  32: 
+  33:     namespace = LaunchConfiguration('namespace')
+  34:     use_sim_time = LaunchConfiguration('use_sim_time')
+  35:     autostart = LaunchConfiguration('autostart')
+  36:     params_file = LaunchConfiguration('params_file')
+  37:     use_composition = LaunchConfiguration('use_composition')
+  38:     container_name = LaunchConfiguration('container_name')
+  39:     container_name_full = (namespace, '/', container_name)
+  40:     use_respawn = LaunchConfiguration('use_respawn')
+  41:     log_level = LaunchConfiguration('log_level')
+  42: 
+  43:     lifecycle_nodes = ['controller_server',
+  44:                        'smoother_server',
+  45:                        'planner_server',
+  46:                        'behavior_server',
+  47:                        'bt_navigator',
+  48:                        'waypoint_follower',
+  49:                        'velocity_smoother']
+  50: 
+  51:     # Map fully qualified names to relative ones so the node's namespace can be prepended.
+  52:     # In case of the transforms (tf), currently, there doesn't seem to be a better alternative
+  53:     # https://github.com/ros/geometry2/issues/32
+  54:     # https://github.com/ros/robot_state_publisher/pull/30
+  55:     # TODO(orduno) Substitute with `PushNodeRemapping`
+  56:     #              https://github.com/ros2/launch_ros/issues/56
+  57:     remappings = [('/tf', 'tf'),
+  58:                   ('/tf_static', 'tf_static')]
+  59: 
+  60:     # Create our own temporary YAML files that include substitutions
+  61:     param_substitutions = {
+  62:         'use_sim_time': use_sim_time,
+  63:         'autostart': autostart}
+  64: 
+  65:     configured_params = ParameterFile(
+  66:         RewrittenYaml(
+  67:             source_file=params_file,
+  68:             root_key=namespace,
+  69:             param_rewrites=param_substitutions,
+  70:             convert_types=True),
+  71:         allow_substs=True)
+  72: 
+  73:     stdout_linebuf_envvar = SetEnvironmentVariable(
+  74:         'RCUTILS_LOGGING_BUFFERED_STREAM', '1')
+  75: 
+  76:     declare_namespace_cmd = DeclareLaunchArgument(
+  77:         'namespace',
+  78:         default_value='',
+  79:         description='Top-level namespace')
+  80: 
+  81:     declare_use_sim_time_cmd = DeclareLaunchArgument(
+  82:         'use_sim_time',
+  83:         default_value='false',
+  84:         description='Use simulation (Gazebo) clock if true')
+  85: 
+  86:     declare_params_file_cmd = DeclareLaunchArgument(
+  87:         'params_file',
+  88:         default_value=os.path.join(bringup_dir, 'params', 'nav2_params.yaml'),
+  89:         description='Full path to the ROS2 parameters file to use for all launched nodes')
+  90: 
+  91:     declare_autostart_cmd = DeclareLaunchArgument(
+  92:         'autostart', default_value='true',
+  93:         description='Automatically startup the nav2 stack')
+  94: 
+  95:     declare_use_composition_cmd = DeclareLaunchArgument(
+  96:         'use_composition', default_value='False',
+  97:         description='Use composed bringup if True')
+  98: 
+  99:     declare_container_name_cmd = DeclareLaunchArgument(
+ 100:         'container_name', default_value='nav2_container',
+ 101:         description='the name of conatiner that nodes will load in if use composition')
+ 102: 
+ 103:     declare_use_respawn_cmd = DeclareLaunchArgument(
+ 104:         'use_respawn', default_value='False',
+ 105:         description='Whether to respawn if a node crashes. Applied when composition is disabled.')
+ 106: 
+ 107:     declare_log_level_cmd = DeclareLaunchArgument(
+ 108:         'log_level', default_value='info',
+ 109:         description='log level')
+ 110: 
+ 111:     load_nodes = GroupAction(
+ 112:         condition=IfCondition(PythonExpression(['not ', use_composition])),
+ 113:         actions=[
+ 114:             Node(
+ 115:                 package='nav2_controller',
+ 116:                 executable='controller_server',
+ 117:                 output='screen',
+ 118:                 respawn=use_respawn,
+ 119:                 respawn_delay=2.0,
+ 120:                 parameters=[configured_params],
+ 121:                 arguments=['--ros-args', '--log-level', log_level],
+ 122:                 remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+ 123:             Node(
+ 124:                 package='nav2_smoother',
+ 125:                 executable='smoother_server',
+ 126:                 name='smoother_server',
+ 127:                 output='screen',
+ 128:                 respawn=use_respawn,
+ 129:                 respawn_delay=2.0,
+ 130:                 parameters=[configured_params],
+ 131:                 arguments=['--ros-args', '--log-level', log_level],
+ 132:                 remappings=remappings),
+ 133:             Node(
+ 134:                 package='nav2_planner',
+ 135:                 executable='planner_server',
+ 136:                 name='planner_server',
+ 137:                 output='screen',
+ 138:                 respawn=use_respawn,
+ 139:                 respawn_delay=2.0,
+ 140:                 parameters=[configured_params],
+ 141:                 arguments=['--ros-args', '--log-level', log_level],
+ 142:                 remappings=remappings),
+ 143:             Node(
+ 144:                 package='nav2_behaviors',
+ 145:                 executable='behavior_server',
+ 146:                 name='behavior_server',
+ 147:                 output='screen',
+ 148:                 respawn=use_respawn,
+ 149:                 respawn_delay=2.0,
+ 150:                 parameters=[configured_params],
+ 151:                 arguments=['--ros-args', '--log-level', log_level],
+ 152:                 remappings=remappings + [('cmd_vel', 'cmd_vel_raw')]),
+ 153:             Node(
+ 154:                 package='nav2_bt_navigator',
+ 155:                 executable='bt_navigator',
+ 156:                 name='bt_navigator',
+ 157:                 output='screen',
+ 158:                 respawn=use_respawn,
+ 159:                 respawn_delay=2.0,
+ 160:                 parameters=[configured_params],
+ 161:                 arguments=['--ros-args', '--log-level', log_level],
+ 162:                 remappings=remappings),
+ 163:             Node(
+ 164:                 package='nav2_waypoint_follower',
+ 165:                 executable='waypoint_follower',
+ 166:                 name='waypoint_follower',
+ 167:                 output='screen',
+ 168:                 respawn=use_respawn,
+ 169:                 respawn_delay=2.0,
+ 170:                 parameters=[configured_params],
+ 171:                 arguments=['--ros-args', '--log-level', log_level],
+ 172:                 remappings=remappings),
+ 173:             Node(
+ 174:                 package='nav2_velocity_smoother',
+ 175:                 executable='velocity_smoother',
+ 176:                 name='velocity_smoother',
+ 177:                 output='screen',
+ 178:                 respawn=use_respawn,
+ 179:                 respawn_delay=2.0,
+ 180:                 parameters=[configured_params],
+ 181:                 arguments=['--ros-args', '--log-level', log_level],
+ 182:                 remappings=remappings +
+ 183:                         [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_raw')]),
+ 184:             Node(
+ 185:                 package='nav2_lifecycle_manager',
+ 186:                 executable='lifecycle_manager',
+ 187:                 name='lifecycle_manager_navigation',
+ 188:                 output='screen',
+ 189:                 arguments=['--ros-args', '--log-level', log_level],
+ 190:                 parameters=[{'use_sim_time': use_sim_time},
+ 191:                             {'autostart': autostart},
+ 192:                             {'node_names': lifecycle_nodes}]),
+ 193:         ]
+ 194:     )
+ 195: 
+ 196:     load_composable_nodes = LoadComposableNodes(
+ 197:         condition=IfCondition(use_composition),
+ 198:         target_container=container_name_full,
+ 199:         composable_node_descriptions=[
+ 200:             ComposableNode(
+ 201:                 package='nav2_controller',
+ 202:                 plugin='nav2_controller::ControllerServer',
+ 203:                 name='controller_server',
+ 204:                 parameters=[configured_params],
+ 205:                 remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+ 206:             ComposableNode(
+ 207:                 package='nav2_smoother',
+ 208:                 plugin='nav2_smoother::SmootherServer',
+ 209:                 name='smoother_server',
+ 210:                 parameters=[configured_params],
+ 211:                 remappings=remappings),
+ 212:             ComposableNode(
+ 213:                 package='nav2_planner',
+ 214:                 plugin='nav2_planner::PlannerServer',
+ 215:                 name='planner_server',
+ 216:                 parameters=[configured_params],
+ 217:                 remappings=remappings),
+ 218:             ComposableNode(
+ 219:                 package='nav2_behaviors',
+ 220:                 plugin='behavior_server::BehaviorServer',
+ 221:                 name='behavior_server',
+ 222:                 parameters=[configured_params],
+ 223:                 remappings=remappings + [('cmd_vel', 'cmd_vel_raw')]),
+ 224:             ComposableNode(
+ 225:                 package='nav2_bt_navigator',
+ 226:                 plugin='nav2_bt_navigator::BtNavigator',
+ 227:                 name='bt_navigator',
+ 228:                 parameters=[configured_params],
+ 229:                 remappings=remappings),
+ 230:             ComposableNode(
+ 231:                 package='nav2_waypoint_follower',
+ 232:                 plugin='nav2_waypoint_follower::WaypointFollower',
+ 233:                 name='waypoint_follower',
+ 234:                 parameters=[configured_params],
+ 235:                 remappings=remappings),
+ 236:             ComposableNode(
+ 237:                 package='nav2_velocity_smoother',
+ 238:                 plugin='nav2_velocity_smoother::VelocitySmoother',
+ 239:                 name='velocity_smoother',
+ 240:                 parameters=[configured_params],
+ 241:                 remappings=remappings +
+ 242:                            [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_raw')]),
+ 243:             ComposableNode(
+ 244:                 package='nav2_lifecycle_manager',
+ 245:                 plugin='nav2_lifecycle_manager::LifecycleManager',
+ 246:                 name='lifecycle_manager_navigation',
+ 247:                 parameters=[{'use_sim_time': use_sim_time,
+ 248:                              'autostart': autostart,
+ 249:                              'node_names': lifecycle_nodes}]),
+ 250:         ],
+ 251:     )
+ 252: 
+ 253:     # Create the launch description and populate
+ 254:     ld = LaunchDescription()
+ 255: 
+ 256:     # Set environment variables
+ 257:     ld.add_action(stdout_linebuf_envvar)
+ 258: 
+ 259:     # Declare the launch options
+ 260:     ld.add_action(declare_namespace_cmd)
+ 261:     ld.add_action(declare_use_sim_time_cmd)
+ 262:     ld.add_action(declare_params_file_cmd)
+ 263:     ld.add_action(declare_autostart_cmd)
+ 264:     ld.add_action(declare_use_composition_cmd)
+ 265:     ld.add_action(declare_container_name_cmd)
+ 266:     ld.add_action(declare_use_respawn_cmd)
+ 267:     ld.add_action(declare_log_level_cmd)
+ 268:     # Add the actions to launch all of the navigation nodes
+ 269:     ld.add_action(load_nodes)
+ 270:     ld.add_action(load_composable_nodes)
+ 271: 
+ 272:     return ld
+
+============================================================================
+RECENT SAFETY/COLLISION LOGS
+============================================================================
+
+--- /home/anthony/.ros/log/rviz2_11677_1784406023826.log ---
+5: [ERROR] [1784406050.445324447] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+9: [INFO] [1784406068.468289450] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 6.822 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+
+--- /home/anthony/.ros/log/controller_server_10296_1784405001882.log ---
+16: [INFO] [1784405016.183775601] [local_costmap.local_costmap]: Subscribed to Topics: scan
+19: [INFO] [1784405016.196134087] [local_costmap.local_costmap]: Subscribed to Topics: scan
+31: [INFO] [1784405018.697520045] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+32: [INFO] [1784405019.197728513] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+33: [INFO] [1784405019.697707346] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+34: [INFO] [1784405020.197621593] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+35: [INFO] [1784405020.697564407] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+36: [INFO] [1784405021.197605118] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+37: [INFO] [1784405021.697661955] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+38: [INFO] [1784405022.197805685] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+39: [INFO] [1784405022.697622330] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+40: [INFO] [1784405023.197587449] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+41: [INFO] [1784405023.697637141] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+42: [INFO] [1784405024.197603855] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+43: [INFO] [1784405024.698451255] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+44: [INFO] [1784405025.197654981] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+45: [INFO] [1784405025.697672573] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+46: [INFO] [1784405026.205581414] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+47: [INFO] [1784405026.697618657] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+48: [INFO] [1784405027.197578919] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+49: [INFO] [1784405027.698659199] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+50: [INFO] [1784405028.201352853] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+51: [INFO] [1784405028.697616494] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+52: [INFO] [1784405029.197610868] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+57: [WARN] [1784405052.417748910] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+77: [INFO] [1784405068.940130370] [controller_server]: Goal was canceled. Stopping the robot.
+93: [ERROR] [1784405085.093248475] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 37.775000 but the latest data is at time 37.756000, when looking up transform from frame [odom] to frame [map]
+96: [ERROR] [1784405085.381690923] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 37.911000 but the latest data is at time 37.756000, when looking up transform from frame [odom] to frame [map]
+98: [ERROR] [1784405085.382050174] [controller_server]: Controller patience exceeded
+103: [ERROR] [1784405085.654008207] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 38.149000 but the latest data is at time 37.756000, when looking up transform from frame [odom] to frame [map]
+105: [ERROR] [1784405085.654534298] [tf_help]: Transform data too old when converting from map to odom
+106: [ERROR] [1784405085.654562939] [tf_help]: Data time: 38s 100000000ns, Transform time: 37s 756000000ns
+130: [INFO] [1784405118.560607107] [controller_server]: Goal was canceled. Stopping the robot.
+142: [INFO] [1784405138.779663213] [controller_server]: Goal was canceled. Stopping the robot.
+154: [ERROR] [1784405157.954336894] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 87.007000 but the latest data is at time 86.955000, when looking up transform from frame [odom] to frame [map]
+157: [ERROR] [1784405158.183701570] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 87.177000 but the latest data is at time 86.955000, when looking up transform from frame [odom] to frame [map]
+159: [ERROR] [1784405158.183876145] [controller_server]: Controller patience exceeded
+175: [ERROR] [1784405169.969159968] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 96.051000 but the latest data is at time 95.990000, when looking up transform from frame [odom] to frame [map]
+178: [ERROR] [1784405170.226566684] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 96.187000 but the latest data is at time 95.990000, when looking up transform from frame [odom] to frame [map]
+180: [ERROR] [1784405170.226993492] [controller_server]: Controller patience exceeded
+183: [ERROR] [1784405170.454155700] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 96.391000 but the latest data is at time 95.990000, when looking up transform from frame [odom] to frame [map]
+187: [ERROR] [1784405172.012558933] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 97.615000 but the latest data is at time 97.591000, when looking up transform from frame [odom] to frame [map]
+190: [ERROR] [1784405172.284693248] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 97.785000 but the latest data is at time 97.591000, when looking up transform from frame [odom] to frame [map]
+192: [ERROR] [1784405172.284864881] [controller_server]: Controller patience exceeded
+201: [INFO] [1784405179.286856526] [controller_server]: Goal was canceled. Stopping the robot.
+209: [INFO] [1784405190.525645710] [controller_server]: Goal was canceled. Stopping the robot.
+213: [ERROR] [1784405201.843923512] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 118.695000 but the latest data is at time 118.683000, when looking up transform from frame [odom] to frame [map]
+216: [ERROR] [1784405202.118306826] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 118.899000 but the latest data is at time 118.683000, when looking up transform from frame [odom] to frame [map]
+218: [ERROR] [1784405202.118423231] [controller_server]: Controller patience exceeded
+225: [INFO] [1784405204.286393590] [controller_server]: Goal was canceled. Stopping the robot.
+238: [INFO] [1784405220.124294129] [controller_server]: Goal was canceled. Stopping the robot.
+243: [INFO] [1784405228.374013772] [controller_server]: Goal was canceled. Stopping the robot.
+261: [ERROR] [1784405253.565210999] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 153.647000 but the latest data is at time 153.643000, when looking up transform from frame [odom] to frame [map]
+264: [ERROR] [1784405253.878982736] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 153.783000 but the latest data is at time 153.643000, when looking up transform from frame [odom] to frame [map]
+266: [ERROR] [1784405253.879117197] [controller_server]: Controller patience exceeded
+280: [INFO] [1784405263.603460040] [controller_server]: Goal was canceled. Stopping the robot.
+296: [INFO] [1784405283.388696227] [controller_server]: Goal was canceled. Stopping the robot.
+298: [INFO] [1784405316.873859297] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 197.404 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+310: [INFO] [1784405344.604936768] [controller_server]: Goal was canceled. Stopping the robot.
+318: [ERROR] [1784405355.047222314] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 224.741000 but the latest data is at time 224.709000, when looking up transform from frame [odom] to frame [map]
+321: [ERROR] [1784405355.292806946] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 224.877000 but the latest data is at time 224.709000, when looking up transform from frame [odom] to frame [map]
+323: [ERROR] [1784405355.292970497] [controller_server]: Controller patience exceeded
+342: [ERROR] [1784405372.202187115] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 236.573000 but the latest data is at time 236.547000, when looking up transform from frame [odom] to frame [map]
+346: [ERROR] [1784405372.433051988] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 236.777000 but the latest data is at time 236.547000, when looking up transform from frame [odom] to frame [map]
+348: [ERROR] [1784405372.433227973] [controller_server]: Controller patience exceeded
+358: [INFO] [1784405379.256659979] [controller_server]: Goal was canceled. Stopping the robot.
+367: [ERROR] [1784405387.091984354] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 247.419000 but the latest data is at time 247.371000, when looking up transform from frame [odom] to frame [map]
+370: [ERROR] [1784405387.353132088] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 247.589000 but the latest data is at time 247.371000, when looking up transform from frame [odom] to frame [map]
+372: [ERROR] [1784405387.354978538] [controller_server]: Controller patience exceeded
+379: [ERROR] [1784405389.846162223] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 249.595000 but the latest data is at time 249.576000, when looking up transform from frame [odom] to frame [map]
+383: [ERROR] [1784405390.104756570] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 249.697000 but the latest data is at time 249.576000, when looking up transform from frame [odom] to frame [map]
+385: [ERROR] [1784405390.104896090] [controller_server]: Controller patience exceeded
+390: [ERROR] [1784405397.763012734] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 254.219000 but the latest data is at time 254.196000, when looking up transform from frame [odom] to frame [map]
+393: [ERROR] [1784405398.007049202] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 254.389000 but the latest data is at time 254.196000, when looking up transform from frame [odom] to frame [map]
+395: [ERROR] [1784405398.008581133] [controller_server]: Controller patience exceeded
+399: [ERROR] [1784405398.400113964] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 254.763000 but the latest data is at time 254.394000, when looking up transform from frame [odom] to frame [map]
+403: [INFO] [1784405399.430854186] [controller_server]: Goal was canceled. Stopping the robot.
+431: [ERROR] [1784405435.948900855] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 281.521000 but the latest data is at time 281.494000, when looking up transform from frame [odom] to frame [map]
+435: [ERROR] [1784405436.221059872] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 281.691000 but the latest data is at time 281.494000, when looking up transform from frame [odom] to frame [map]
+437: [ERROR] [1784405436.221267401] [controller_server]: Controller patience exceeded
+441: [ERROR] [1784405436.773318273] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 281.963000 but the latest data is at time 281.494000, when looking up transform from frame [odom] to frame [map]
+445: [ERROR] [1784405437.262461618] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 282.099000 but the latest data is at time 281.494000, when looking up transform from frame [odom] to frame [map]
+447: [ERROR] [1784405437.262662793] [controller_server]: Controller patience exceeded
+456: [INFO] [1784405500.189385754] [controller_server]: Goal was canceled. Stopping the robot.
+459: [INFO] [1784405505.398869091] [controller_server]: Goal was canceled. Stopping the robot.
+468: [ERROR] [1784405517.583713626] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 333.983000 but the latest data is at time 333.979000, when looking up transform from frame [odom] to frame [map]
+481: [INFO] [1784405528.072001881] [controller_server]: Goal was canceled. Stopping the robot.
+535: [INFO] [1784405596.325682085] [controller_server]: Goal was canceled. Stopping the robot.
+550: [ERROR] [1784405618.897546462] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 401.337000 but the latest data is at time 401.293000, when looking up transform from frame [odom] to frame [map]
+553: [ERROR] [1784405619.156937040] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 401.473000 but the latest data is at time 401.293000, when looking up transform from frame [odom] to frame [map]
+555: [ERROR] [1784405619.157233763] [controller_server]: Controller patience exceeded
+574: [ERROR] [1784405632.769505625] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 410.925000 but the latest data is at time 410.923000, when looking up transform from frame [odom] to frame [map]
+577: [ERROR] [1784405633.080392328] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 411.095000 but the latest data is at time 410.923000, when looking up transform from frame [odom] to frame [map]
+579: [ERROR] [1784405633.083177371] [controller_server]: Controller patience exceeded
+588: [INFO] [1784405640.195467848] [controller_server]: Goal was canceled. Stopping the robot.
+592: [INFO] [1784405646.016161564] [controller_server]: Goal was canceled. Stopping the robot.
+627: [INFO] [1784405683.249183816] [controller_server]: Goal was canceled. Stopping the robot.
+646: [INFO] [1784405706.214571980] [controller_server]: Goal was canceled. Stopping the robot.
+
+--- /home/anthony/.ros/log/python3_12430_1784406408818.log ---
+1: [INFO] [1784406410.567444390] [recovery_supervisor]: Recovery Supervisor ready: max_failures=3, no_growth_timeout=30.0s, growth_epsilon=0.010m²
+
+--- /home/anthony/.ros/log/lifecycle_manager_7858_1784402857786.log ---
+3: [INFO] [1784402878.202819706] [lifecycle_manager]: Waiting for service collision_monitor/get_state...
+4: [INFO] [1784402879.140651857] [lifecycle_manager]: Waiting for service collision_monitor/get_state...
+6: [INFO] [1784402879.765039678] [lifecycle_manager]: [34m[1mConfiguring collision_monitor[0m[0m
+7: [INFO] [1784402880.791628524] [lifecycle_manager]: [34m[1mActivating collision_monitor[0m[0m
+8: [INFO] [1784402880.989305796] [lifecycle_manager]: Server collision_monitor connected with bond.
+
+--- /home/anthony/.ros/log/python3_7910_1784402862632.log ---
+1: [INFO] [1784402878.877134367] [cmd_vel_safety_filter]: Safety pipeline: /cmd_vel_collision_checked → /cmd_vel, timeout=1.00s
+2: [WARN] [1784403013.776611306] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.051s, publishing stop
+3: [INFO] [1784403030.681546085] [cmd_vel_safety_filter]: Command stream recovered
+4: [WARN] [1784403043.610484022] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.011s, publishing stop
+5: [INFO] [1784403046.722225623] [cmd_vel_safety_filter]: Command stream recovered
+6: [WARN] [1784403104.813650059] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.017s, publishing stop
+7: [INFO] [1784403104.908590717] [cmd_vel_safety_filter]: Command stream recovered
+8: [WARN] [1784403207.574550809] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.068s, publishing stop
+9: [INFO] [1784403261.872202941] [cmd_vel_safety_filter]: Command stream recovered
+10: [WARN] [1784403343.531580338] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.021s, publishing stop
+11: [INFO] [1784403536.410188363] [cmd_vel_safety_filter]: Command stream recovered
+12: [WARN] [1784403549.613055697] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.020s, publishing stop
+13: [INFO] [1784403840.823980232] [cmd_vel_safety_filter]: Command stream recovered
+14: [WARN] [1784403936.339545436] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.084s, publishing stop
+15: [INFO] [1784404088.573030299] [cmd_vel_safety_filter]: Command stream recovered
+16: [WARN] [1784404097.300462802] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.079s, publishing stop
+17: [INFO] [1784404361.220488991] [cmd_vel_safety_filter]: Command stream recovered
+18: [WARN] [1784404403.839406566] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.057s, publishing stop
+19: [INFO] [1784404618.148616358] [cmd_vel_safety_filter]: Command stream recovered
+20: [WARN] [1784404781.003317348] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.056s, publishing stop
+21: [INFO] [1784404793.360347753] [cmd_vel_safety_filter]: Command stream recovered
+22: [WARN] [1784404826.610122231] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.220s, publishing stop
+23: [INFO] [1784404826.727743306] [cmd_vel_safety_filter]: Command stream recovered
+24: [WARN] [1784404924.023670633] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.057s, publishing stop
+25: [INFO] [1784404925.798331510] [cmd_vel_safety_filter]: Command stream recovered
+26: [WARN] [1784404957.926808447] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.040s, publishing stop
+27: [INFO] [1784405052.549559017] [cmd_vel_safety_filter]: Command stream recovered
+28: [WARN] [1784405077.512266703] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.194s, publishing stop
+29: [INFO] [1784405077.645631671] [cmd_vel_safety_filter]: Command stream recovered
+30: [WARN] [1784405152.824978555] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.074s, publishing stop
+31: [INFO] [1784405156.647401764] [cmd_vel_safety_filter]: Command stream recovered
+32: [WARN] [1784405181.914869184] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.078s, publishing stop
+33: [INFO] [1784405184.345052136] [cmd_vel_safety_filter]: Command stream recovered
+34: [WARN] [1784405202.910357144] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.193s, publishing stop
+35: [INFO] [1784405203.107696083] [cmd_vel_safety_filter]: Command stream recovered
+36: [WARN] [1784405222.710720609] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.066s, publishing stop
+37: [INFO] [1784405225.234602867] [cmd_vel_safety_filter]: Command stream recovered
+38: [WARN] [1784405285.811085880] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.031s, publishing stop
+39: [INFO] [1784405333.230413855] [cmd_vel_safety_filter]: Command stream recovered
+40: [WARN] [1784405347.112366985] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.081s, publishing stop
+41: [INFO] [1784405349.709814566] [cmd_vel_safety_filter]: Command stream recovered
+42: [WARN] [1784405393.117218187] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.017s, publishing stop
+43: [INFO] [1784405395.260697436] [cmd_vel_safety_filter]: Command stream recovered
+44: [WARN] [1784405422.509962132] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.186s, publishing stop
+45: [INFO] [1784405422.583680644] [cmd_vel_safety_filter]: Command stream recovered
+46: [WARN] [1784405448.211335002] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.063s, publishing stop
+47: [INFO] [1784405493.936364804] [cmd_vel_safety_filter]: Command stream recovered
+48: [WARN] [1784405508.618622697] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.088s, publishing stop
+49: [INFO] [1784405510.479493242] [cmd_vel_safety_filter]: Command stream recovered
+50: [WARN] [1784405562.811272010] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.605s, publishing stop
+51: [INFO] [1784405563.173311764] [cmd_vel_safety_filter]: Command stream recovered
+52: [WARN] [1784405648.412356513] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.000s, publishing stop
+53: [INFO] [1784405651.115648687] [cmd_vel_safety_filter]: Command stream recovered
+54: [WARN] [1784405657.011646365] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.246s, publishing stop
+55: [INFO] [1784405657.050126947] [cmd_vel_safety_filter]: Command stream recovered
+56: [WARN] [1784405709.113690203] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.079s, publishing stop
+57: [INFO] [1784406441.630638263] [cmd_vel_safety_filter]: Command stream recovered
+58: [WARN] [1784406480.026029286] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.095s, publishing stop
+59: [INFO] [1784406485.127836215] [cmd_vel_safety_filter]: Command stream recovered
+60: [WARN] [1784406489.929004589] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.022s, publishing stop
+61: [INFO] [1784406491.020226849] [cmd_vel_safety_filter]: Command stream recovered
+62: [WARN] [1784406504.622796420] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=2.147s, publishing stop
+63: [INFO] [1784406509.790085612] [cmd_vel_safety_filter]: Command stream recovered
+64: [WARN] [1784406520.820202509] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.006s, publishing stop
+65: [INFO] [1784406521.831840404] [cmd_vel_safety_filter]: Command stream recovered
+66: [WARN] [1784406531.912372067] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.053s, publishing stop
+67: [INFO] [1784406532.707746177] [cmd_vel_safety_filter]: Command stream recovered
+68: [WARN] [1784406533.710112510] [cmd_vel_safety_filter]: COMMAND TIMEOUT: gap=1.002s, publishing stop
+69: [INFO] [1784406534.395865029] [cmd_vel_safety_filter]: Command stream recovered
+
+--- /home/anthony/.ros/log/behavior_server_9006_1784403791114.log ---
+23: [WARN] [1784403862.167976092] [behavior_server]: spin failed
+33: [WARN] [1784403891.724034729] [behavior_server]: backup failed
+37: [ERROR] [1784403897.382635089] [behavior_server]: Received a preemption request for spin, however feature is currently not implemented. Aborting and stopping.
+44: [WARN] [1784403907.410639909] [behavior_server]: backup failed
+47: [WARN] [1784403907.421613481] [behavior_server]: spin failed
+53: [WARN] [1784404090.150254933] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+54: [WARN] [1784404090.151163072] [behavior_server]: backup failed
+62: [WARN] [1784404398.852738019] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+63: [WARN] [1784404398.853041122] [behavior_server]: backup failed
+70: [WARN] [1784404633.245566076] [behavior_server]: spin failed
+76: [WARN] [1784404652.472178147] [behavior_server]: backup failed
+81: [WARN] [1784404665.028080999] [behavior_server]: spin failed
+87: [WARN] [1784404693.626743578] [behavior_server]: backup failed
+92: [WARN] [1784404703.851185162] [behavior_server]: spin failed
+98: [WARN] [1784404735.889898658] [behavior_server]: backup failed
+107: [WARN] [1784404853.355747381] [behavior_server]: backup failed
+112: [WARN] [1784404870.746026075] [behavior_server]: spin failed
+118: [WARN] [1784404891.130711215] [behavior_server]: backup failed
+123: [WARN] [1784404920.649745842] [behavior_server]: spin failed
+
+--- /home/anthony/.ros/log/python3_10226_1784404993713.log ---
+3: [INFO] [1784404998.148167454] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+
+--- /home/anthony/.ros/log/bt_navigator_11607_1784406022246.log ---
+121: [ERROR] [1784406469.034803209] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+303: [ERROR] [1784406488.964285632] [bt_navigator]: Goal failed
+372: [ERROR] [1784406497.077708698] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+680: [ERROR] [1784406532.673355423] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for wait
+681: [ERROR] [1784406532.696450717] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for wait in node halt!
+808: [ERROR] [1784406555.128910314] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+809: [ERROR] [1784406555.149414487] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+956: [ERROR] [1784406565.668139670] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+1542: [ERROR] [1784406611.574695912] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+1543: [ERROR] [1784406611.608604912] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+
+--- /home/anthony/.ros/log/rviz2_10366_1784405003136.log ---
+5: [ERROR] [1784405029.930388047] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+10: [INFO] [1784405047.165685911] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 0.201 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+
+--- /home/anthony/.ros/log/behavior_server_11605_1784406022229.log ---
+26: [WARN] [1784406469.091076705] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+27: [WARN] [1784406469.091138296] [behavior_server]: backup failed
+36: [WARN] [1784406485.052398966] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+37: [WARN] [1784406485.052860390] [behavior_server]: backup failed
+41: [WARN] [1784406488.704412340] [behavior_server]: Collision Ahead - Exiting Spin
+42: [WARN] [1784406488.704490337] [behavior_server]: spin failed
+53: [WARN] [1784406519.779240773] [behavior_server]: backup failed
+68: [WARN] [1784406575.782671647] [behavior_server]: backup failed
+73: [WARN] [1784406598.981684482] [behavior_server]: spin failed
+82: [WARN] [1784406616.529974898] [behavior_server]: backup failed
+86: [WARN] [1784406621.649319484] [behavior_server]: spin failed
+
+--- /home/anthony/.ros/log/collision_monitor_7860_1784402857806.log ---
+1: [INFO] [1784402880.165055211] [collision_monitor]: 
+2: 	collision_monitor lifecycle node launched. 
+5: [INFO] [1784402880.166247549] [collision_monitor]: Configuring
+6: [INFO] [1784402880.510378722] [collision_monitor]: [SlowZone]: Creating Polygon
+7: [INFO] [1784402880.574448785] [collision_monitor]: [ApproachZone]: Creating Polygon
+8: [INFO] [1784402880.668436137] [collision_monitor]: [scan]: Creating Scan
+9: [INFO] [1784402880.799085659] [collision_monitor]: Activating
+10: [INFO] [1784402880.799285867] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+13: [INFO] [1784405206.585249712] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+14: [INFO] [1784405207.264428417] [collision_monitor]: Robot to continue normal operation
+15: [INFO] [1784405208.464828837] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+16: [INFO] [1784405208.765420377] [collision_monitor]: Robot to continue normal operation
+17: [INFO] [1784405208.916433214] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+18: [INFO] [1784405217.388936903] [collision_monitor]: Robot to continue normal operation
+19: [INFO] [1784405271.772156384] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+20: [INFO] [1784405272.759414540] [collision_monitor]: Robot to continue normal operation
+21: [INFO] [1784405338.515970020] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+22: [INFO] [1784405339.614413863] [collision_monitor]: Robot to continue normal operation
+23: [INFO] [1784405568.502827032] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+24: [INFO] [1784405578.180114743] [collision_monitor]: Robot to continue normal operation
+25: [INFO] [1784405578.194806502] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+26: [INFO] [1784405585.864033505] [collision_monitor]: Robot to continue normal operation
+28: [INFO] [1784405924.120732558] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+29: [INFO] [1784405924.124575707] [collision_monitor]: Deactivating
+30: [INFO] [1784405924.125582886] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+31: [INFO] [1784405924.242107625] [collision_monitor]: Cleaning up
+32: [INFO] [1784405924.244005774] [collision_monitor]: [SlowZone]: Destroying Polygon
+33: [INFO] [1784405924.245392479] [collision_monitor]: [ApproachZone]: Destroying Polygon
+34: [INFO] [1784405924.246935862] [collision_monitor]: [scan]: Destroying Scan
+35: [INFO] [1784405925.244567165] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+
+--- /home/anthony/.ros/log/behavior_server_10302_1784405001934.log ---
+35: [WARN] [1784405128.564111156] [behavior_server]: backup failed
+44: [WARN] [1784405200.537281740] [behavior_server]: backup failed
+53: [WARN] [1784405238.388536094] [behavior_server]: backup failed
+69: [WARN] [1784405409.499841628] [behavior_server]: backup failed
+77: [WARN] [1784405447.133029811] [behavior_server]: spin failed
+80: [WARN] [1784405447.145093763] [behavior_server]: backup failed
+89: [WARN] [1784405538.084211942] [behavior_server]: backup failed
+98: [WARN] [1784405549.362509688] [behavior_server]: spin failed
+104: [WARN] [1784405578.179746072] [behavior_server]: Collision Ahead - Exiting Spin
+105: [WARN] [1784405578.179819367] [behavior_server]: spin failed
+109: [WARN] [1784405606.255290617] [behavior_server]: backup failed
+118: [WARN] [1784405693.250874212] [behavior_server]: backup failed
+
+--- /home/anthony/.ros/log/bt_navigator_10304_1784405001982.log ---
+42: [ERROR] [1784405068.932796923] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+245: [ERROR] [1784405138.768212069] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+302: [ERROR] [1784405179.241002923] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+328: [ERROR] [1784405190.522886230] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+356: [ERROR] [1784405204.260376814] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+398: [ERROR] [1784405228.306855730] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+460: [ERROR] [1784405263.562241745] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+507: [ERROR] [1784405283.355273168] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+510: [ERROR] [1784405283.355729639] [bt_navigator]: Goal failed
+626: [ERROR] [1784405399.402732296] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+702: [ERROR] [1784405437.055501730] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+703: [ERROR] [1784405437.077834094] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+715: [ERROR] [1784405437.181859858] [bt_navigator]: Goal failed
+731: [ERROR] [1784405500.118029097] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+755: [ERROR] [1784405505.388393895] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+917: [ERROR] [1784405528.042797975] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+1122: [ERROR] [1784405596.251375107] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+1177: [ERROR] [1784405640.144551398] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+1197: [ERROR] [1784405646.013210070] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+1272: [ERROR] [1784405683.168465309] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+1373: [ERROR] [1784405706.086505552] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+1374: [ERROR] [1784405706.139697200] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+1377: [ERROR] [1784405706.290347213] [bt_navigator]: Goal failed
+
+--- /home/anthony/.ros/log/controller_server_9000_1784403791098.log ---
+16: [INFO] [1784403806.751689738] [local_costmap.local_costmap]: Subscribed to Topics: scan
+19: [INFO] [1784403806.774074782] [local_costmap.local_costmap]: Subscribed to Topics: scan
+31: [INFO] [1784403812.057874267] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+32: [INFO] [1784403812.558125099] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+33: [INFO] [1784403813.058242434] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+34: [INFO] [1784403813.560090255] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+35: [INFO] [1784403814.058120958] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+36: [INFO] [1784403814.558046869] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+37: [INFO] [1784403815.058151637] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+38: [INFO] [1784403815.558256810] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+39: [INFO] [1784403816.058065718] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+40: [INFO] [1784403816.558830957] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+45: [WARN] [1784403840.735597191] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+62: [ERROR] [1784403868.235170213] [controller_server]: Failed to make progress
+82: [INFO] [1784403881.689676997] [controller_server]: Goal was canceled. Stopping the robot.
+91: [INFO] [1784403888.942367142] [controller_server]: Goal was canceled. Stopping the robot.
+101: [ERROR] [1784403932.556318072] [controller_server]: Failed to make progress
+143: [INFO] [1784404394.303502349] [controller_server]: Goal was canceled. Stopping the robot.
+165: [ERROR] [1784404646.155528755] [controller_server]: Failed to make progress
+189: [ERROR] [1784404682.738575928] [controller_server]: Failed to make progress
+214: [ERROR] [1784404722.602214990] [controller_server]: Failed to make progress
+220: [INFO] [1784404725.941289454] [controller_server]: Goal was canceled. Stopping the robot.
+233: [ERROR] [1784404778.519726795] [controller_server]: Failed to make progress
+253: [INFO] [1784404812.615781110] [controller_server]: Goal was canceled. Stopping the robot.
+284: [ERROR] [1784404847.523417648] [controller_server]: Failed to make progress
+306: [ERROR] [1784404888.597667418] [controller_server]: Failed to make progress
+331: [ERROR] [1784404920.882769756] [controller_server]: Failed to make progress
+363: [WARN] [1784404956.753320266] [controller_server]: [follow_path] [ActionServer] Stopping the thread per request.
+
+--- /home/anthony/.ros/log/robot_state_publisher_11458_1784406009708.log ---
+3: [INFO] [1784406011.250644774] [robot_state_publisher]: got segment base_scan
+
+--- /home/anthony/.ros/log/planner_server_9004_1784403791101.log ---
+17: [INFO] [1784403808.757963788] [global_costmap.global_costmap]: Subscribed to Topics: scan
+20: [INFO] [1784403808.774232337] [global_costmap.global_costmap]: Subscribed to Topics: scan
+38: [INFO] [1784404085.220113593] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 132.769 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+
+--- /home/anthony/.ros/log/robot_state_publisher_8891_1784403779878.log ---
+3: [INFO] [1784403783.235525414] [robot_state_publisher]: got segment base_scan
+
+--- /home/anthony/.ros/log/robot_state_publisher_10178_1784404989053.log ---
+3: [INFO] [1784404990.780801638] [robot_state_publisher]: got segment base_scan
+
+--- /home/anthony/.ros/log/gzserver_10174_1784404990096.log ---
+4: [INFO] [1784405028.958769789] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+
+--- /home/anthony/.ros/log/collision_monitor_12074_1784406102236.log ---
+1: [INFO] [1784406121.153240107] [collision_monitor]: 
+2: 	collision_monitor lifecycle node launched. 
+5: [INFO] [1784406121.338186537] [collision_monitor]: Configuring
+6: [INFO] [1784406121.767509167] [collision_monitor]: [SlowZone]: Creating Polygon
+7: [INFO] [1784406122.007859136] [collision_monitor]: [ApproachZone]: Creating Polygon
+8: [INFO] [1784406122.215319401] [collision_monitor]: [scan]: Creating Scan
+9: [INFO] [1784406122.758282448] [collision_monitor]: Activating
+10: [INFO] [1784406122.758741130] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+11: [INFO] [1784406441.542508754] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+12: [INFO] [1784406446.796353442] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+13: [INFO] [1784406448.109466697] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+14: [INFO] [1784406448.238222044] [collision_monitor]: Robot to continue normal operation
+15: [INFO] [1784406448.435564984] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+16: [INFO] [1784406450.392973401] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+17: [INFO] [1784406451.759926484] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+18: [INFO] [1784406457.392631205] [collision_monitor]: Robot to continue normal operation
+19: [INFO] [1784406458.253327420] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+20: [INFO] [1784406458.666140358] [collision_monitor]: Robot to continue normal operation
+21: [INFO] [1784406458.718138315] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+22: [INFO] [1784406461.512605449] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+23: [INFO] [1784406464.678404231] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+24: [INFO] [1784406464.784446852] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+25: [INFO] [1784406464.995743272] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+26: [INFO] [1784406465.191270284] [collision_monitor]: Robot to continue normal operation
+27: [INFO] [1784406465.346668722] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+28: [INFO] [1784406465.942419634] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+29: [INFO] [1784406466.230286034] [collision_monitor]: Robot to continue normal operation
+30: [INFO] [1784406466.330018115] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+31: [INFO] [1784406467.469404296] [collision_monitor]: Robot to continue normal operation
+32: [INFO] [1784406467.624698355] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+33: [INFO] [1784406467.781368308] [collision_monitor]: Robot to continue normal operation
+34: [INFO] [1784406467.944590247] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+35: [INFO] [1784406468.194739380] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+36: [INFO] [1784406468.252122543] [collision_monitor]: Robot to continue normal operation
+37: [INFO] [1784406468.571400644] [collision_monitor]: Robot to approach for 0.500000 seconds away from collision
+38: [INFO] [1784406469.123078695] [collision_monitor]: Robot to continue normal operation
+39: [INFO] [1784406469.126700099] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+40: [INFO] [1784406469.191170247] [collision_monitor]: Robot to continue normal operation
+41: [INFO] [1784406471.022031379] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+42: [INFO] [1784406478.913184445] [collision_monitor]: Robot to continue normal operation
+43: [INFO] [1784406485.098515499] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+44: [INFO] [1784406488.883351449] [collision_monitor]: Robot to continue normal operation
+45: [INFO] [1784406491.017027971] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+46: [INFO] [1784406492.350948358] [collision_monitor]: Robot to continue normal operation
+47: [INFO] [1784406492.533511730] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+48: [INFO] [1784406492.610824407] [collision_monitor]: Robot to continue normal operation
+49: [INFO] [1784406494.952586780] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+50: [INFO] [1784406497.248035031] [collision_monitor]: Robot to continue normal operation
+51: [INFO] [1784406497.298749643] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+52: [INFO] [1784406497.337356709] [collision_monitor]: Robot to continue normal operation
+53: [INFO] [1784406497.388926718] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+54: [INFO] [1784406497.575122812] [collision_monitor]: Robot to continue normal operation
+55: [INFO] [1784406497.583432487] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+56: [INFO] [1784406497.588410658] [collision_monitor]: Robot to continue normal operation
+57: [INFO] [1784406497.689183814] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+58: [INFO] [1784406497.697714122] [collision_monitor]: Robot to continue normal operation
+59: [INFO] [1784406497.784520156] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+60: [INFO] [1784406497.797519814] [collision_monitor]: Robot to continue normal operation
+61: [INFO] [1784406497.907482344] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+62: [INFO] [1784406497.931645168] [collision_monitor]: Robot to continue normal operation
+63: [INFO] [1784406497.988193815] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+64: [INFO] [1784406498.026603975] [collision_monitor]: Robot to continue normal operation
+65: [INFO] [1784406498.084101652] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+66: [INFO] [1784406498.095917058] [collision_monitor]: Robot to continue normal operation
+67: [INFO] [1784406498.183396353] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+68: [INFO] [1784406498.351286719] [collision_monitor]: Robot to continue normal operation
+69: [INFO] [1784406498.433505654] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+70: [INFO] [1784406498.476964699] [collision_monitor]: Robot to continue normal operation
+71: [INFO] [1784406498.493744581] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+72: [INFO] [1784406498.545030789] [collision_monitor]: Robot to continue normal operation
+73: [INFO] [1784406498.586018941] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+74: [INFO] [1784406498.630920521] [collision_monitor]: Robot to continue normal operation
+75: [INFO] [1784406498.784615270] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+76: [INFO] [1784406498.838061533] [collision_monitor]: Robot to continue normal operation
+77: [INFO] [1784406498.886771732] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+78: [INFO] [1784406498.887280674] [collision_monitor]: Robot to continue normal operation
+79: [INFO] [1784406498.989381089] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+80: [INFO] [1784406498.995904753] [collision_monitor]: Robot to continue normal operation
+81: [INFO] [1784406499.086807334] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+82: [INFO] [1784406499.097464430] [collision_monitor]: Robot to continue normal operation
+83: [INFO] [1784406499.297174815] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+84: [INFO] [1784406499.304034313] [collision_monitor]: Robot to continue normal operation
+85: [INFO] [1784406499.384530071] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+86: [INFO] [1784406499.403365710] [collision_monitor]: Robot to continue normal operation
+87: [INFO] [1784406499.485093238] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+88: [INFO] [1784406499.508396287] [collision_monitor]: Robot to continue normal operation
+89: [INFO] [1784406499.588382179] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+90: [INFO] [1784406499.611467999] [collision_monitor]: Robot to continue normal operation
+91: [INFO] [1784406499.689256959] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+92: [INFO] [1784406499.731104428] [collision_monitor]: Robot to continue normal operation
+93: [INFO] [1784406502.150058150] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+94: [INFO] [1784406503.586996017] [collision_monitor]: Robot to continue normal operation
+95: [INFO] [1784406509.788561167] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+96: [INFO] [1784406519.802875713] [collision_monitor]: Robot to continue normal operation
+97: [INFO] [1784406521.815078622] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+98: [INFO] [1784406529.517457180] [collision_monitor]: Robot to continue normal operation
+99: [INFO] [1784406529.657233305] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+100: [INFO] [1784406529.769349213] [collision_monitor]: Robot to continue normal operation
+
+--- /home/anthony/.ros/log/python3_11512_1784406013206.log ---
+3: [INFO] [1784406017.293751991] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+
+--- /home/anthony/.ros/log/gzserver_11454_1784406010638.log ---
+4: [INFO] [1784406020.711739563] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+
+--- /home/anthony/.ros/log/controller_server_11599_1784406022203.log ---
+16: [INFO] [1784406043.475739651] [local_costmap.local_costmap]: Subscribed to Topics: scan
+19: [INFO] [1784406043.539207033] [local_costmap.local_costmap]: Subscribed to Topics: scan
+36: [WARN] [1784406448.298652177] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+41: [WARN] [1784406452.610577794] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+47: [WARN] [1784406458.502056399] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+48: [WARN] [1784406458.611497502] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+54: [WARN] [1784406465.004145921] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+55: [WARN] [1784406465.105967919] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+56: [WARN] [1784406465.202467696] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+58: [WARN] [1784406466.101880310] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+59: [WARN] [1784406466.203829513] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+61: [WARN] [1784406467.203132751] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+62: [WARN] [1784406467.401956602] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+63: [WARN] [1784406467.504495889] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+64: [WARN] [1784406467.701925744] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+65: [WARN] [1784406467.801977421] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+66: [WARN] [1784406468.102028585] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+67: [WARN] [1784406468.207624512] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+68: [WARN] [1784406468.302081472] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+69: [WARN] [1784406468.402038952] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+70: [INFO] [1784406469.103457988] [controller_server]: Goal was canceled. Stopping the robot.
+83: [INFO] [1784406497.049558291] [controller_server]: Goal was canceled. Stopping the robot.
+107: [INFO] [1784406555.191548671] [controller_server]: Goal was canceled. Stopping the robot.
+110: [INFO] [1784406565.714510078] [controller_server]: Goal was canceled. Stopping the robot.
+136: [INFO] [1784406611.594977262] [controller_server]: Goal was canceled. Stopping the robot.
+
+--- /home/anthony/.ros/log/bt_navigator_9008_1784403791077.log ---
+170: [ERROR] [1784403888.950271281] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+262: [ERROR] [1784403897.394246221] [bt_navigator]: Goal failed
+278: [ERROR] [1784404088.507059146] [bt_navigator]: Goal failed
+426: [ERROR] [1784404393.721929433] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+427: [ERROR] [1784404394.253484679] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+438: [ERROR] [1784404395.066454326] [bt_navigator]: Goal failed
+1025: [ERROR] [1784404725.873996494] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+1224: [ERROR] [1784404738.797684611] [bt_navigator]: Goal failed
+1734: [ERROR] [1784404932.025371614] [bt_navigator]: Goal failed
+1827: [ERROR] [1784404956.771263258] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+1830: [WARN] [1784404956.775918769] [bt_navigator]: [navigate_to_pose] [ActionServer] Stopping the thread per request.
+
+--- /home/anthony/.ros/log/lifecycle_manager_12072_1784406102092.log ---
+4: [INFO] [1784406121.303440926] [lifecycle_manager]: [34m[1mConfiguring collision_monitor[0m[0m
+5: [INFO] [1784406122.757565740] [lifecycle_manager]: [34m[1mActivating collision_monitor[0m[0m
+6: [INFO] [1784406122.972327282] [lifecycle_manager]: Server collision_monitor connected with bond.
+
+--- /home/anthony/.ros/log/gzserver_8887_1784403780645.log ---
+4: [INFO] [1784403816.272818754] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+
+--- /home/anthony/.ros/log/rviz2_9080_1784403792912.log ---
+5: [ERROR] [1784403817.833828235] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+9: [INFO] [1784403835.059524889] [rviz2]: Message Filter dropping message: frame 'base_scan' at time 0.202 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+13: [ERROR] [1784404088.294503992] [rviz_navigation_dialog_action_client]: Send goal call failed
+21: [ERROR] [1784404810.464473513] [rviz_navigation_dialog_action_client]: Send goal call failed
+
+--- /home/anthony/.ros/log/planner_server_10300_1784405001905.log ---
+17: [INFO] [1784405016.763570337] [global_costmap.global_costmap]: Subscribed to Topics: scan
+20: [INFO] [1784405016.770748510] [global_costmap.global_costmap]: Subscribed to Topics: scan
+31: [INFO] [1784405030.284595676] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.341000 but the earliest data is at time 0.401000, when looking up transform from frame [base_link] to frame [map]
+35: [INFO] [1784405042.403708354] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 6.439 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+58: [INFO] [1784405085.195162126] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 37.758 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+66: [INFO] [1784405120.204109190] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 60.267 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+76: [INFO] [1784405157.945403302] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 86.954 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+81: [INFO] [1784405169.960587054] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 95.992 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+91: [INFO] [1784405183.876693503] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 106.019 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+100: [INFO] [1784405201.838354760] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 118.686 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+122: [INFO] [1784405253.733578314] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 153.644 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+135: [INFO] [1784405311.273517451] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 193.180 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+136: [INFO] [1784405326.295634109] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 204.236 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+141: [INFO] [1784405355.196569811] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 224.708 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+144: [INFO] [1784405372.196939767] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 236.547 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+148: [INFO] [1784405381.140891320] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 242.957 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+149: [INFO] [1784405387.088347525] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 247.373 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+150: [INFO] [1784405390.542428237] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 249.978 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+151: [INFO] [1784405397.762541119] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 254.194 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+159: [INFO] [1784405435.941439169] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 281.491 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+161: [INFO] [1784405455.886165385] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 294.366 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+167: [INFO] [1784405517.925841430] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 333.980 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+172: [INFO] [1784405529.812464959] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 339.993 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+198: [INFO] [1784405603.790660114] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 390.035 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+201: [INFO] [1784405618.885763411] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 401.293 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+202: [INFO] [1784405632.932027147] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 410.924 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+214: [INFO] [1784405685.686009440] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 447.067 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+220: [INFO] [1784405711.488933904] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 461.920 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+221: [INFO] [1784405725.680419833] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 471.559 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+222: [INFO] [1784405737.646178964] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 479.788 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+223: [INFO] [1784405765.087530687] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 498.057 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+224: [INFO] [1784405793.071263594] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 510.698 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+225: [INFO] [1784405798.692485178] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 513.315 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+226: [INFO] [1784405821.267850350] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 527.558 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+227: [INFO] [1784405836.718358517] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 536.023 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+228: [INFO] [1784405856.193458488] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 546.675 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+229: [INFO] [1784405885.040366467] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 562.565 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+230: [INFO] [1784405906.341044803] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 575.615 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+
+--- /home/anthony/.ros/log/planner_server_11603_1784406022237.log ---
+17: [INFO] [1784406045.163547553] [global_costmap.global_costmap]: Subscribed to Topics: scan
+20: [INFO] [1784406045.208006614] [global_costmap.global_costmap]: Subscribed to Topics: scan
+38: [WARN] [1784406465.028431985] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+39: [WARN] [1784406465.028775169] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.77, 2.95)
+43: [WARN] [1784406468.029091332] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+44: [WARN] [1784406468.029155215] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.77, 2.95)
+48: [WARN] [1784406468.982178839] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+49: [WARN] [1784406468.982306130] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.77, 2.95)
+52: [WARN] [1784406469.980376313] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+53: [WARN] [1784406469.980630525] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.77, 2.95)
+56: [WARN] [1784406470.986872187] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+57: [WARN] [1784406470.987040193] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.77, 2.95)
+59: [WARN] [1784406478.946423350] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+60: [WARN] [1784406478.949533504] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.77, 2.95)
+63: [WARN] [1784406479.880809920] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+64: [WARN] [1784406479.880905164] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.77, 2.95)
+66: [WARN] [1784406484.966247624] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+67: [WARN] [1784406484.966339061] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.77, 2.95)
+75: [WARN] [1784406496.967634570] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+76: [WARN] [1784406496.967725313] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+79: [WARN] [1784406503.611691423] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+80: [WARN] [1784406503.611840990] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+83: [WARN] [1784406503.904973301] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+84: [WARN] [1784406503.905069473] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+86: [WARN] [1784406508.818063749] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+87: [WARN] [1784406508.818644761] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+90: [WARN] [1784406509.753268654] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+91: [WARN] [1784406509.753447944] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+94: [WARN] [1784406520.744745484] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+95: [WARN] [1784406520.744857163] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+98: [WARN] [1784406521.749781569] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+99: [WARN] [1784406521.749871075] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+101: [WARN] [1784406530.798554192] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+102: [WARN] [1784406530.798696586] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+105: [WARN] [1784406531.756373446] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+106: [WARN] [1784406531.757835796] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.05, 4.05)
+
+--- /home/anthony/.ros/log/2026-07-19-03-21-41-076444-anthonynguyenchau-12043/launch.log ---
+4: 1784406101.9499733 [INFO] [collision_monitor-2]: process started with pid [12074]
+
+--- /home/anthony/.ros/log/2026-07-19-03-03-07-476018-anthonynguyenchau-10158/launch.log ---
+18: 1784405025.6016016 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+19: 1784405025.6017447 [gzserver-1] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+20: 1784405025.6018538 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+21: 1784405025.6019747 [gzserver-1] ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+22: 1784405025.6021047 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+23: 1784405025.6022241 [gzserver-1] ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+29: 1784405028.9599671 [gzserver-1] [INFO] [1784405028.958769789] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+36: 1784405913.2054868 [ERROR] [rviz2-14]: process has died [pid 10366, exit code -9, cmd '/opt/ros/humble/lib/rviz2/rviz2 -d /home/anthony/tb3_auto_mapping_ws/install/tb3_auto_mapping/share/tb3_auto_mapping/rviz/tb3_sim.rviz --ros-args -r __node:=rviz2 --params-file /tmp/launch_params_tsma5fis'].
+37: 1784405913.2596309 [ERROR] [gzclient-2]: process has died [pid 10176, exit code -9, cmd 'gzclient --gui-client-plugin=libgazebo_ros_eol_gui.so'].
+38: 1784405921.6283882 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+49: 1784405926.7090933 [ERROR] [gzserver-1]: process[gzserver-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+
+--- /home/anthony/.ros/log/2026-07-19-02-42-58-599716-anthonynguyenchau-8871/launch.log ---
+18: 1784403814.0568025 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+19: 1784403814.0568781 [gzserver-1] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+20: 1784403814.0569751 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+21: 1784403814.0570786 [gzserver-1] ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+22: 1784403814.0571787 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+23: 1784403814.0572736 [gzserver-1] ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+30: 1784403816.2755105 [gzserver-1] [INFO] [1784403816.272818754] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+35: 1784404956.8445873 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+46: 1784404962.3664663 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+47: 1784404963.5610738 [ERROR] [rviz2-14]: process[rviz2-14] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+49: 1784404963.6682444 [ERROR] [gzclient-2]: process[gzclient-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+51: 1784404963.6879635 [ERROR] [gzserver-1]: process[gzserver-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+54: 1784404964.0499928 [ERROR] [gzclient-2]: process has died [pid 8889, exit code -15, cmd 'gzclient --gui-client-plugin=libgazebo_ros_eol_gui.so'].
+56: 1784404965.3477235 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+57: 1784404968.6068773 [ERROR] [rviz2-14]: process[rviz2-14] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+59: 1784404968.6995621 [ERROR] [rviz2-14]: process has died [pid 9080, exit code -9, cmd '/opt/ros/humble/lib/rviz2/rviz2 -d /home/anthony/tb3_auto_mapping_ws/install/tb3_auto_mapping/share/tb3_auto_mapping/rviz/tb3_sim.rviz --ros-args -r __node:=rviz2 --params-file /tmp/launch_params_qjehnnmu'].
+
+--- /home/anthony/.ros/log/2026-07-19-03-20-08-273280-anthonynguyenchau-11438/launch.log ---
+8: 1784406017.3229637 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+9: 1784406017.3231254 [gzserver-1] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+10: 1784406017.3233411 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+11: 1784406017.3234487 [gzserver-1] ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+12: 1784406017.3235450 [gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+13: 1784406017.3236306 [gzserver-1] ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+21: 1784406020.7197027 [gzserver-1] [INFO] [1784406020.711739563] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+
+--- /home/anthony/.ros/log/2026-07-19-02-27-37-607145-anthonynguyenchau-7838/launch.log ---
+4: 1784402857.7795248 [INFO] [collision_monitor-2]: process started with pid [7860]
+5: 1784405924.1524138 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+7: 1784405925.8346779 [INFO] [collision_monitor-2]: process has finished cleanly [pid 7860]

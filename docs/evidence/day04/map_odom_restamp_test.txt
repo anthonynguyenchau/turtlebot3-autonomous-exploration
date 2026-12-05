@@ -1,0 +1,13 @@
+1: now=132.700, tf_stamp=132.859, age=-0.159s
+2: now=134.200, tf_stamp=132.859, age=1.341s
+3: now=134.200, tf_stamp=132.859, age=1.341s
+4: now=134.200, tf_stamp=132.859, age=1.341s
+5: now=139.000, tf_stamp=132.859, age=6.141s
+6: now=139.000, tf_stamp=132.859, age=6.141s
+7: now=142.000, tf_stamp=132.859, age=9.141s
+8: now=142.000, tf_stamp=132.859, age=9.141s
+
+=== RESULT ===
+samples=8
+increasing_transitions=0
+FAIL: map→odom timestamp is missing or frozen.

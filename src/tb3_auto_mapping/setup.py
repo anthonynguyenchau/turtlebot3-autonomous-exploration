@@ -18,13 +18,15 @@ setup(
             'share/' + package_name,
             ['package.xml'],
         ),
+
+        # Real / shared
         (
             os.path.join('share', package_name, 'launch'),
             glob('launch/*.launch.py'),
         ),
         (
             os.path.join('share', package_name, 'config'),
-            glob('config/*.yaml'),
+            glob('config/*.yaml') + glob('config/*.xml'),
         ),
         (
             os.path.join('share', package_name, 'behavior_trees'),
@@ -35,15 +37,34 @@ setup(
             glob('rviz/*.rviz'),
         ),
         (
-            os.path.join('share', package_name, 'worlds'),
-            glob('worlds/*.world'),
+            os.path.join('share', package_name, 'scripts'),
+            glob('scripts/*.sh') + ['scripts/tb3_real_project'],
+        ),
+
+        # Simulation only
+        (
+            os.path.join('share', package_name, 'simulation', 'launch'),
+            glob('simulation/launch/*.launch.py'),
         ),
         (
-            os.path.join('share', package_name, 'scripts'),
-            glob('scripts/*.sh'),
+            os.path.join('share', package_name, 'simulation', 'config'),
+            glob('simulation/config/*.yaml') + glob('simulation/config/*.xml'),
+        ),
+        (
+            os.path.join('share', package_name, 'simulation', 'worlds'),
+            glob('simulation/worlds/*.world'),
+        ),
+        (
+            os.path.join('share', package_name, 'simulation', 'rviz'),
+            glob('simulation/rviz/*.rviz'),
+        ),
+        (
+            os.path.join('share', package_name, 'simulation', 'scripts'),
+            glob('simulation/scripts/*.sh'),
         ),
     ],
     install_requires=['setuptools'],
+    scripts=['scripts/tb3_real_project'],
     zip_safe=True,
     maintainer='anthony',
     maintainer_email='anthony@todo.todo',
@@ -52,6 +73,10 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'frontier_explorer = tb3_auto_mapping.frontier_explorer:main',],
+            'frontier_explorer = tb3_auto_mapping.frontier_explorer:main',
+            'fleet_traffic = tb3_auto_mapping.fleet_traffic:main',
+            'real_readiness_check = tb3_auto_mapping.readiness_check:main',
+            'goal_motion_validator = tb3_auto_mapping.goal_motion_validator:main',
+        ],
     },
 )

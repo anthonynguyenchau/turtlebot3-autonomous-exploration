@@ -1,0 +1,551 @@
+Đang chờ NavigateToPose server...
+Đang chờ /map...
+Đang chờ Recovery Supervisor service...
+Exploration mode: run_duration=600.0s, target_goals=0, maximum_attempts=100
+Frontier: cells=360, clusters=3, seeds=13, candidates=1, reject_gain=3, reject_unsafe=4, reject_distance=0, reject_blacklist=0, reject_duplicate=1, reject_boundary=4
+
+FRONTIER GOAL 1: x=-3.37, y=0.50, distance=0.67 m, gain=179, safe_offset=0.50 m, source=frontier_sample, score=355.607
+FRONTIER GOAL 1: ACCEPTED
+  pose_distance=0.67 m, cmd_vel_nav_age=infs
+  distance_remaining=0.00 m
+  distance_remaining=0.69 m
+  distance_remaining=0.69 m
+  distance_remaining=0.66 m
+  distance_remaining=0.66 m
+  pose_distance=0.56 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.53 m
+  distance_remaining=0.44 m
+  distance_remaining=0.29 m
+  distance_remaining=0.22 m
+  distance_remaining=0.14 m
+  pose_distance=0.13 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.12 m
+  distance_remaining=0.09 m
+  distance_remaining=0.09 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  pose_distance=0.05 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+FRONTIER GOAL 1: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=7.593 m², message="continue exploration"
+Đã hoàn thành 1 frontier goal, map_growth=5.718 m².
+Frontier: cells=366, clusters=6, seeds=20, candidates=6, reject_gain=1, reject_unsafe=9, reject_distance=0, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+
+FRONTIER GOAL 2: x=-2.53, y=0.79, distance=0.85 m, gain=126, safe_offset=0.18 m, source=frontier_sample, score=250.429
+FRONTIER GOAL 2: ACCEPTED
+  pose_distance=0.85 m, cmd_vel_nav_age=2.3s
+  distance_remaining=0.07 m
+  distance_remaining=0.87 m
+  distance_remaining=0.87 m
+  distance_remaining=0.86 m
+  distance_remaining=0.71 m
+  pose_distance=0.60 m, cmd_vel_nav_age=0.6s
+  distance_remaining=0.59 m
+  distance_remaining=0.59 m
+  distance_remaining=0.41 m
+  distance_remaining=0.29 m
+  distance_remaining=0.19 m
+  pose_distance=0.14 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.14 m
+  distance_remaining=0.09 m
+FRONTIER GOAL 2: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=8.763 m², message="continue exploration"
+Đã hoàn thành 2 frontier goal, map_growth=1.170 m².
+Frontier: cells=371, clusters=4, seeds=18, candidates=5, reject_gain=0, reject_unsafe=7, reject_distance=1, reject_blacklist=0, reject_duplicate=1, reject_boundary=4
+
+FRONTIER GOAL 3: x=-3.23, y=1.04, distance=0.71 m, gain=117, safe_offset=0.16 m, source=frontier_sample, score=232.785
+FRONTIER GOAL 3: ACCEPTED
+  pose_distance=0.71 m, cmd_vel_nav_age=2.2s
+  distance_remaining=0.04 m
+  distance_remaining=0.77 m
+  distance_remaining=0.77 m
+  distance_remaining=0.66 m
+  distance_remaining=0.51 m
+  pose_distance=0.42 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.36 m
+  distance_remaining=0.24 m
+  distance_remaining=0.16 m
+  distance_remaining=0.13 m
+  distance_remaining=0.08 m
+  pose_distance=0.08 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.08 m
+  distance_remaining=0.08 m
+  distance_remaining=0.08 m
+  distance_remaining=0.03 m
+FRONTIER GOAL 3: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=10.148 m², message="continue exploration"
+Đã hoàn thành 3 frontier goal, map_growth=1.385 m².
+Frontier: cells=313, clusters=3, seeds=16, candidates=7, reject_gain=0, reject_unsafe=3, reject_distance=1, reject_blacklist=0, reject_duplicate=1, reject_boundary=4
+
+FRONTIER GOAL 4: x=-3.13, y=1.54, distance=0.49 m, gain=142, safe_offset=0.56 m, source=frontier_sample, score=281.955
+  distance_remaining=0.03 m
+FRONTIER GOAL 4: ACCEPTED
+  pose_distance=0.49 m, cmd_vel_nav_age=2.1s
+  distance_remaining=0.60 m
+  distance_remaining=0.41 m
+  distance_remaining=0.31 m
+  distance_remaining=0.26 m
+  pose_distance=0.13 m, cmd_vel_nav_age=0.9s
+  distance_remaining=0.26 m
+  distance_remaining=0.31 m
+  distance_remaining=0.31 m
+  distance_remaining=0.31 m
+  distance_remaining=0.31 m
+  pose_distance=0.28 m, cmd_vel_nav_age=5.9s
+  distance_remaining=0.31 m
+  distance_remaining=0.31 m
+  distance_remaining=0.31 m
+  distance_remaining=0.31 m
+  distance_remaining=0.31 m
+  pose_distance=0.35 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.37 m
+  distance_remaining=0.31 m
+  distance_remaining=0.29 m
+  distance_remaining=0.24 m
+  distance_remaining=0.16 m
+  pose_distance=0.14 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.14 m
+  distance_remaining=0.11 m
+  distance_remaining=0.09 m
+  distance_remaining=0.09 m
+  distance_remaining=0.06 m
+  pose_distance=0.06 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.06 m
+  distance_remaining=0.06 m
+  distance_remaining=0.06 m
+  distance_remaining=0.06 m
+  distance_remaining=0.06 m
+  pose_distance=0.05 m, cmd_vel_nav_age=2.7s
+  distance_remaining=0.06 m
+  distance_remaining=0.06 m
+  distance_remaining=0.06 m
+FRONTIER GOAL 4: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=10.653 m², message="continue exploration"
+Đã hoàn thành 4 frontier goal, map_growth=0.505 m².
+Frontier: cells=275, clusters=5, seeds=17, candidates=5, reject_gain=0, reject_unsafe=2, reject_distance=1, reject_blacklist=0, reject_duplicate=5, reject_boundary=4
+
+FRONTIER GOAL 5: x=-2.38, y=1.74, distance=0.81 m, gain=99, safe_offset=0.58 m, source=cluster_centroid, score=196.512
+FRONTIER GOAL 5: ACCEPTED
+  pose_distance=0.81 m, cmd_vel_nav_age=2.2s
+  distance_remaining=0.04 m
+  distance_remaining=0.86 m
+  distance_remaining=0.79 m
+  distance_remaining=0.56 m
+  distance_remaining=0.42 m
+  pose_distance=0.33 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.32 m
+FRONTIER GOAL 5: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=12.655 m², message="continue exploration"
+Đã hoàn thành 5 frontier goal, map_growth=2.003 m².
+Frontier: cells=489, clusters=4, seeds=20, candidates=4, reject_gain=0, reject_unsafe=9, reject_distance=0, reject_blacklist=2, reject_duplicate=1, reject_boundary=4
+
+FRONTIER GOAL 6: x=-1.63, y=2.38, distance=1.19 m, gain=84, safe_offset=0.18 m, source=frontier_sample, score=165.659
+FRONTIER GOAL 6: ACCEPTED
+  pose_distance=1.19 m, cmd_vel_nav_age=2.3s
+  distance_remaining=0.27 m
+  distance_remaining=2.31 m
+  distance_remaining=2.21 m
+  distance_remaining=2.38 m
+  distance_remaining=2.06 m
+  pose_distance=0.98 m, cmd_vel_nav_age=0.0s
+  distance_remaining=1.84 m
+  distance_remaining=1.81 m
+  distance_remaining=1.66 m
+  distance_remaining=1.37 m
+  distance_remaining=1.32 m
+FRONTIER GOAL 6: FAILED, status=6
+SUPERVISOR: blacklist=True, escalate=False, failures=1, map_area=14.395 m², message="continue exploration"
+BLACKLIST REGION: radius=0.45 m, reason=navigate_to_pose_failed_status_6
+Supervisor đã blacklist frontier lỗi: navigate_to_pose_failed_status_6
+Frontier: cells=602, clusters=6, seeds=24, candidates=5, reject_gain=1, reject_unsafe=10, reject_distance=0, reject_blacklist=3, reject_duplicate=2, reject_boundary=3
+
+FRONTIER GOAL 6: x=-0.89, y=3.05, distance=1.72 m, gain=63, safe_offset=0.28 m, source=cluster_centroid, score=121.462
+FRONTIER GOAL 6: ACCEPTED
+  pose_distance=1.72 m, cmd_vel_nav_age=1.3s
+  distance_remaining=1.27 m
+  distance_remaining=1.92 m
+  distance_remaining=1.97 m
+FRONTIER GOAL 6: FAILED, status=6
+SUPERVISOR: blacklist=True, escalate=False, failures=2, map_area=14.423 m², message="continue exploration"
+BLACKLIST REGION: radius=0.45 m, reason=navigate_to_pose_failed_status_6
+Supervisor đã blacklist frontier lỗi: navigate_to_pose_failed_status_6
+Frontier: cells=590, clusters=5, seeds=23, candidates=2, reject_gain=1, reject_unsafe=10, reject_distance=0, reject_blacklist=5, reject_duplicate=1, reject_boundary=4
+
+FRONTIER GOAL 6: x=-4.15, y=1.80, distance=2.51 m, gain=36, safe_offset=0.19 m, source=cluster_centroid, score=68.895
+  distance_remaining=1.91 m
+FRONTIER GOAL 6: ACCEPTED
+  pose_distance=2.51 m, cmd_vel_nav_age=2.3s
+  distance_remaining=2.82 m
+  distance_remaining=2.82 m
+  distance_remaining=2.82 m
+  distance_remaining=2.78 m
+  pose_distance=2.53 m, cmd_vel_nav_age=0.1s
+  distance_remaining=2.82 m
+  distance_remaining=2.85 m
+  distance_remaining=2.85 m
+  distance_remaining=2.71 m
+  distance_remaining=2.60 m
+  pose_distance=2.24 m, cmd_vel_nav_age=0.0s
+  distance_remaining=2.49 m
+  distance_remaining=2.32 m
+  distance_remaining=2.13 m
+  distance_remaining=1.97 m
+  distance_remaining=1.85 m
+  pose_distance=1.66 m, cmd_vel_nav_age=0.0s
+  distance_remaining=1.72 m
+  distance_remaining=1.62 m
+  distance_remaining=1.47 m
+  distance_remaining=1.32 m
+  distance_remaining=1.17 m
+  pose_distance=1.04 m, cmd_vel_nav_age=0.0s
+  distance_remaining=1.07 m
+  distance_remaining=0.92 m
+  distance_remaining=0.72 m
+  distance_remaining=0.60 m
+  distance_remaining=0.42 m
+  pose_distance=0.32 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.31 m
+  distance_remaining=0.22 m
+  distance_remaining=0.17 m
+  distance_remaining=0.14 m
+  distance_remaining=0.09 m
+  pose_distance=0.10 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  pose_distance=0.05 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+FRONTIER GOAL 6: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=16.120 m², message="continue exploration"
+Đã hoàn thành 6 frontier goal, map_growth=1.698 m².
+Frontier: cells=654, clusters=5, seeds=24, candidates=7, reject_gain=0, reject_unsafe=6, reject_distance=0, reject_blacklist=4, reject_duplicate=3, reject_boundary=4
+
+FRONTIER GOAL 7: x=-4.17, y=2.98, distance=1.21 m, gain=161, safe_offset=0.36 m, source=cluster_centroid, score=317.427
+  distance_remaining=0.07 m
+FRONTIER GOAL 7: ACCEPTED
+  pose_distance=1.21 m, cmd_vel_nav_age=2.6s
+  distance_remaining=1.26 m
+  distance_remaining=1.14 m
+  distance_remaining=1.06 m
+  distance_remaining=1.02 m
+  pose_distance=0.98 m, cmd_vel_nav_age=0.7s
+  distance_remaining=0.97 m
+  distance_remaining=1.00 m
+  distance_remaining=1.00 m
+  distance_remaining=1.02 m
+  distance_remaining=1.05 m
+  pose_distance=1.05 m, cmd_vel_nav_age=5.7s
+  distance_remaining=1.10 m
+  distance_remaining=1.10 m
+  distance_remaining=1.10 m
+  distance_remaining=1.10 m
+  distance_remaining=1.10 m
+  pose_distance=1.18 m, cmd_vel_nav_age=0.1s
+  distance_remaining=1.17 m
+  distance_remaining=1.04 m
+  distance_remaining=0.94 m
+  distance_remaining=0.84 m
+  distance_remaining=0.78 m
+  pose_distance=0.65 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.70 m
+  distance_remaining=0.60 m
+  distance_remaining=0.50 m
+  distance_remaining=0.40 m
+  distance_remaining=0.30 m
+FRONTIER GOAL 7: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=24.903 m², message="continue exploration"
+Đã hoàn thành 7 frontier goal, map_growth=8.783 m².
+Frontier: cells=734, clusters=9, seeds=33, candidates=14, reject_gain=2, reject_unsafe=5, reject_distance=0, reject_blacklist=3, reject_duplicate=4, reject_boundary=5
+
+FRONTIER GOAL 8: x=-6.02, y=3.03, distance=1.81 m, gain=169, safe_offset=0.47 m, source=cluster_centroid, score=334.792
+FRONTIER GOAL 8: ACCEPTED
+  pose_distance=1.81 m, cmd_vel_nav_age=2.8s
+  distance_remaining=0.30 m
+  distance_remaining=1.84 m
+  distance_remaining=1.85 m
+  distance_remaining=1.78 m
+  distance_remaining=1.73 m
+  pose_distance=1.65 m, cmd_vel_nav_age=0.1s
+  distance_remaining=1.66 m
+  distance_remaining=1.56 m
+  distance_remaining=1.46 m
+  distance_remaining=1.33 m
+  distance_remaining=1.25 m
+  pose_distance=1.15 m, cmd_vel_nav_age=0.1s
+  distance_remaining=1.15 m
+  distance_remaining=1.05 m
+  distance_remaining=0.94 m
+  distance_remaining=0.86 m
+  distance_remaining=0.76 m
+  pose_distance=0.71 m, cmd_vel_nav_age=0.2s
+  distance_remaining=0.66 m
+  distance_remaining=0.61 m
+  distance_remaining=0.56 m
+  distance_remaining=0.51 m
+  distance_remaining=0.46 m
+  pose_distance=0.42 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.41 m
+  distance_remaining=0.39 m
+  distance_remaining=0.34 m
+  distance_remaining=0.34 m
+  distance_remaining=0.31 m
+  pose_distance=0.30 m, cmd_vel_nav_age=0.5s
+  distance_remaining=0.29 m
+  distance_remaining=0.29 m
+  distance_remaining=0.26 m
+  distance_remaining=0.24 m
+  distance_remaining=0.24 m
+  pose_distance=0.23 m, cmd_vel_nav_age=2.6s
+  distance_remaining=0.24 m
+  distance_remaining=0.24 m
+  distance_remaining=0.24 m
+  distance_remaining=0.24 m
+FRONTIER GOAL 8: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=29.540 m², message="continue exploration"
+Đã hoàn thành 8 frontier goal, map_growth=4.638 m².
+Frontier: cells=401, clusters=11, seeds=33, candidates=11, reject_gain=9, reject_unsafe=2, reject_distance=4, reject_blacklist=1, reject_duplicate=1, reject_boundary=5
+
+FRONTIER GOAL 9: x=-3.28, y=2.58, distance=2.54 m, gain=161, safe_offset=0.39 m, source=frontier_sample, score=316.535
+FRONTIER GOAL 9: ACCEPTED
+  pose_distance=2.54 m, cmd_vel_nav_age=2.8s
+  distance_remaining=0.21 m
+  distance_remaining=2.66 m
+  distance_remaining=2.66 m
+  distance_remaining=2.66 m
+  distance_remaining=2.71 m
+  pose_distance=2.53 m, cmd_vel_nav_age=0.1s
+  distance_remaining=2.66 m
+  distance_remaining=2.61 m
+  distance_remaining=2.51 m
+  distance_remaining=2.38 m
+  distance_remaining=2.28 m
+  pose_distance=2.10 m, cmd_vel_nav_age=0.1s
+  distance_remaining=2.16 m
+  distance_remaining=2.06 m
+  distance_remaining=1.93 m
+  distance_remaining=1.81 m
+  distance_remaining=1.66 m
+  pose_distance=1.48 m, cmd_vel_nav_age=0.0s
+  distance_remaining=1.53 m
+  distance_remaining=1.41 m
+  distance_remaining=1.24 m
+  distance_remaining=1.13 m
+  distance_remaining=1.04 m
+  pose_distance=0.83 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.86 m
+  distance_remaining=0.74 m
+  distance_remaining=0.59 m
+  distance_remaining=0.46 m
+  distance_remaining=0.34 m
+  pose_distance=0.29 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.31 m
+  distance_remaining=0.28 m
+  distance_remaining=0.16 m
+  distance_remaining=0.14 m
+  distance_remaining=0.11 m
+  pose_distance=0.08 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.06 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  pose_distance=0.04 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  pose_distance=0.04 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  pose_distance=0.04 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+FRONTIER GOAL 9: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=31.235 m², message="continue exploration"
+Đã hoàn thành 9 frontier goal, map_growth=1.695 m².
+Frontier: cells=329, clusters=10, seeds=27, candidates=8, reject_gain=8, reject_unsafe=2, reject_distance=0, reject_blacklist=2, reject_duplicate=1, reject_boundary=6
+
+FRONTIER GOAL 10: x=-2.54, y=3.83, distance=1.49 m, gain=87, safe_offset=0.21 m, source=frontier_sample, score=171.162
+FRONTIER GOAL 10: ACCEPTED
+  pose_distance=1.49 m, cmd_vel_nav_age=2.3s
+  distance_remaining=0.04 m
+  distance_remaining=1.84 m
+  distance_remaining=1.76 m
+  distance_remaining=1.61 m
+  distance_remaining=1.51 m
+  pose_distance=1.27 m, cmd_vel_nav_age=0.1s
+  distance_remaining=1.39 m
+  distance_remaining=1.21 m
+  distance_remaining=1.06 m
+  distance_remaining=0.96 m
+  distance_remaining=0.85 m
+  pose_distance=0.76 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.75 m
+  distance_remaining=0.61 m
+  distance_remaining=0.51 m
+  distance_remaining=0.41 m
+  distance_remaining=0.29 m
+  pose_distance=0.23 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.19 m
+  distance_remaining=0.12 m
+  distance_remaining=0.12 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  pose_distance=0.05 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  pose_distance=0.05 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  pose_distance=0.05 m, cmd_vel_nav_age=0.4s
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+  distance_remaining=0.07 m
+FRONTIER GOAL 10: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=34.645 m², message="continue exploration"
+Đã hoàn thành 10 frontier goal, map_growth=3.415 m².
+Frontier: cells=96, clusters=6, seeds=14, candidates=3, reject_gain=8, reject_unsafe=0, reject_distance=0, reject_blacklist=0, reject_duplicate=0, reject_boundary=3
+
+FRONTIER GOAL 11: x=-6.26, y=1.58, distance=4.32 m, gain=30, safe_offset=0.32 m, source=cluster_centroid, score=51.422
+FRONTIER GOAL 11: ACCEPTED
+  pose_distance=4.32 m, cmd_vel_nav_age=2.2s
+  distance_remaining=0.07 m
+  distance_remaining=4.50 m
+  distance_remaining=4.50 m
+  distance_remaining=4.50 m
+  distance_remaining=4.48 m
+  pose_distance=4.32 m, cmd_vel_nav_age=0.0s
+  distance_remaining=4.44 m
+  distance_remaining=4.37 m
+  distance_remaining=4.23 m
+  distance_remaining=4.11 m
+  distance_remaining=3.98 m
+  pose_distance=3.75 m, cmd_vel_nav_age=0.0s
+  distance_remaining=3.83 m
+  distance_remaining=3.68 m
+  distance_remaining=3.56 m
+  distance_remaining=3.43 m
+  distance_remaining=3.28 m
+  pose_distance=3.06 m, cmd_vel_nav_age=0.0s
+  distance_remaining=3.13 m
+  distance_remaining=3.01 m
+  distance_remaining=2.88 m
+  distance_remaining=2.76 m
+  distance_remaining=2.67 m
+  pose_distance=2.49 m, cmd_vel_nav_age=0.0s
+  distance_remaining=2.52 m
+  distance_remaining=2.46 m
+  distance_remaining=2.35 m
+  distance_remaining=2.23 m
+  distance_remaining=2.10 m
+  pose_distance=1.92 m, cmd_vel_nav_age=0.9s
+  distance_remaining=1.98 m
+  distance_remaining=1.83 m
+  distance_remaining=1.70 m
+  distance_remaining=1.61 m
+  distance_remaining=1.47 m
+  pose_distance=1.32 m, cmd_vel_nav_age=0.0s
+  distance_remaining=1.34 m
+  distance_remaining=1.18 m
+  distance_remaining=1.04 m
+  distance_remaining=0.95 m
+  distance_remaining=0.83 m
+  pose_distance=0.78 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.76 m
+  distance_remaining=0.71 m
+  distance_remaining=0.65 m
+  distance_remaining=0.53 m
+  distance_remaining=0.45 m
+  pose_distance=0.33 m, cmd_vel_nav_age=0.1s
+  distance_remaining=0.32 m
+  distance_remaining=0.25 m
+  distance_remaining=0.14 m
+  distance_remaining=0.14 m
+  distance_remaining=0.09 m
+  pose_distance=0.06 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  pose_distance=0.04 m, cmd_vel_nav_age=0.0s
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  pose_distance=0.04 m, cmd_vel_nav_age=4.7s
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  pose_distance=0.05 m, cmd_vel_nav_age=0.4s
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  pose_distance=0.14 m, cmd_vel_nav_age=5.4s
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+FRONTIER GOAL 11: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=36.160 m², message="continue exploration"
+Đã hoàn thành 11 frontier goal, map_growth=1.510 m².
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=1/3, no_growth=2.1s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=2/3, no_growth=4.3s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=3/3, no_growth=6.4s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=4/3, no_growth=8.6s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=5/3, no_growth=10.9s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=6/3, no_growth=13.3s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=7/3, no_growth=15.4s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=8/3, no_growth=17.5s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=9/3, no_growth=19.6s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=10/3, no_growth=21.7s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=11/3, no_growth=23.9s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=12/3, no_growth=26.0s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO CANDIDATE RETRY: round=13/3, no_growth=28.1s
+Frontier: cells=268, clusters=5, seeds=16, candidates=0, reject_gain=4, reject_unsafe=4, reject_distance=4, reject_blacklist=0, reject_duplicate=0, reject_boundary=4
+NO_REACHABLE_FRONTIERS: Nhiều vòng liên tiếp không có candidate và map không tăng.
+
+=== LIVE FRONTIER EXPLORATION SUMMARY ===
+runtime_sec=402.2
+attempts=13
+terminal_state=NO_REACHABLE_FRONTIERS
+supervisor_escalated=False
+frontier_goals_succeeded=11
+STOP GUARD: Exploration dừng an toàn vì không còn frontier có thể tiếp cận.

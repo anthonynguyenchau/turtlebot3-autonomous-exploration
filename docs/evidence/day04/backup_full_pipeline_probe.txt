@@ -1,0 +1,6 @@
+=== BACKUP FULL PIPELINE ===
+/cmd_vel_raw: negative_samples=41, positive_samples=0, min_linear=-0.050
+/cmd_vel_collision_checked: negative_samples=41, positive_samples=0, min_linear=-0.050
+/cmd_vel: negative_samples=41, positive_samples=0, min_linear=-0.050
+cmd_vel_publishers=1
+cmd_vel_publisher=//cmd_vel_safety_filter

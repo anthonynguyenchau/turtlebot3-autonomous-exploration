@@ -1,0 +1,910 @@
+
+========== controller_server ==========
+[INFO] [1784313561.322542025] [controller_server]: Passing new path to controller.
+[INFO] [1784313562.319492838] [controller_server]: Passing new path to controller.
+[INFO] [1784313563.419119028] [controller_server]: Passing new path to controller.
+[INFO] [1784313564.421732054] [controller_server]: Passing new path to controller.
+[INFO] [1784313565.419054686] [controller_server]: Passing new path to controller.
+[INFO] [1784313566.532186741] [controller_server]: Passing new path to controller.
+[INFO] [1784313567.621258580] [controller_server]: Passing new path to controller.
+[INFO] [1784313568.619053282] [controller_server]: Passing new path to controller.
+[INFO] [1784313569.619695170] [controller_server]: Passing new path to controller.
+[INFO] [1784313572.743640874] [controller_server]: Passing new path to controller.
+[INFO] [1784313573.842345633] [controller_server]: Passing new path to controller.
+[INFO] [1784313574.842284790] [controller_server]: Passing new path to controller.
+[INFO] [1784313575.841872342] [controller_server]: Passing new path to controller.
+[INFO] [1784313576.942366500] [controller_server]: Passing new path to controller.
+[INFO] [1784313577.942134404] [controller_server]: Passing new path to controller.
+[INFO] [1784313578.940909480] [controller_server]: Passing new path to controller.
+[INFO] [1784313579.940690731] [controller_server]: Passing new path to controller.
+[INFO] [1784313581.041862296] [controller_server]: Passing new path to controller.
+[INFO] [1784313582.046512656] [controller_server]: Passing new path to controller.
+[INFO] [1784313583.044516143] [controller_server]: Passing new path to controller.
+[INFO] [1784313584.141440394] [controller_server]: Passing new path to controller.
+[ERROR] [1784313584.241435511] [controller_server]: Failed to make progress
+[WARN] [1784313584.241891709] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784313584.265388229] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1784313585.166505583] [controller_server]: Passing new path to controller.
+[INFO] [1784313586.165707964] [controller_server]: Passing new path to controller.
+[INFO] [1784313587.933947411] [controller_server]: Goal was canceled. Stopping the robot.
+[INFO] [1784313587.933988679] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1784313590.520376760] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1784313591.658871171] [controller_server]: Goal was canceled. Stopping the robot.
+[INFO] [1784313591.659645052] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1784313604.102439805] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1784313623.328543571] [controller_server]: Passing new path to controller.
+[INFO] [1784313624.428585220] [controller_server]: Passing new path to controller.
+[INFO] [1784313625.432687862] [controller_server]: Passing new path to controller.
+[INFO] [1784313626.431813455] [controller_server]: Passing new path to controller.
+[INFO] [1784313627.428621369] [controller_server]: Passing new path to controller.
+[INFO] [1784313628.528721450] [controller_server]: Passing new path to controller.
+[INFO] [1784313629.528267118] [controller_server]: Passing new path to controller.
+[INFO] [1784313630.528799050] [controller_server]: Passing new path to controller.
+[INFO] [1784313631.631775390] [controller_server]: Passing new path to controller.
+[INFO] [1784313632.628222019] [controller_server]: Passing new path to controller.
+[INFO] [1784313633.629172447] [controller_server]: Passing new path to controller.
+[INFO] [1784313634.629494337] [controller_server]: Passing new path to controller.
+[INFO] [1784313635.729279543] [controller_server]: Passing new path to controller.
+[INFO] [1784313636.732888980] [controller_server]: Passing new path to controller.
+[INFO] [1784313637.729986299] [controller_server]: Passing new path to controller.
+[INFO] [1784313638.828939605] [controller_server]: Passing new path to controller.
+[INFO] [1784313639.832319979] [controller_server]: Passing new path to controller.
+[INFO] [1784313643.046577768] [controller_server]: Passing new path to controller.
+[ERROR] [1784313643.343798392] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313643.343890211] [tf_help]: Data time: 586s 520000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313643.353754820] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313643.442663646] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313643.443004147] [tf_help]: Data time: 586s 588000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313643.443136231] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313643.544303574] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313643.544364139] [tf_help]: Data time: 586s 622000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313643.544401016] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313643.643171632] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313643.643263350] [tf_help]: Data time: 586s 690000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313643.643331492] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313643.741448914] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313643.741570000] [tf_help]: Data time: 586s 758000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313643.741628371] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313643.841465728] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313643.841584778] [tf_help]: Data time: 586s 826000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313643.841647874] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313643.841725424] [controller_server]: Controller patience exceeded
+[WARN] [1784313643.841925998] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784313643.860711457] [controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1784313643.874892296] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313643.874968883] [tf_help]: Data time: 586s 860000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313643.875021663] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313643.961435249] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313643.961558724] [tf_help]: Data time: 586s 894000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313643.961620240] [controller_server]: Unable to transform robot pose into global plan's frame
+[INFO] [1784313644.061626409] [controller_server]: Passing new path to controller.
+[ERROR] [1784313644.064879708] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313644.064961193] [tf_help]: Data time: 586s 962000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313644.065041663] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313644.065661946] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313644.065745968] [tf_help]: Data time: 586s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313644.161280189] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313644.161370066] [tf_help]: Data time: 587s 30000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313644.161416184] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313644.162773487] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313644.163035125] [tf_help]: Data time: 586s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313644.264804007] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313644.264861223] [tf_help]: Data time: 587s 98000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313644.264901108] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313644.265118505] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313644.265134052] [tf_help]: Data time: 586s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313644.361738900] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313644.361860346] [tf_help]: Data time: 587s 166000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313644.361930204] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313644.364457231] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313644.364494402] [tf_help]: Data time: 586s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313644.462254099] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313644.462329880] [tf_help]: Data time: 587s 234000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313644.462422363] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313644.462465873] [controller_server]: Controller patience exceeded
+[WARN] [1784313644.462587098] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784313655.272811441] [controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1784313655.273148879] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313655.273217434] [tf_help]: Data time: 592s 946000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313655.273274067] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313655.273441688] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313655.273457399] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313655.373478463] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313655.373557768] [tf_help]: Data time: 593s 14000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313655.373612972] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313655.373904446] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313655.373933236] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313655.473817022] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313655.473881359] [tf_help]: Data time: 593s 82000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313655.473934583] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313655.474123101] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313655.474136675] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313655.573323298] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313655.573385006] [tf_help]: Data time: 593s 150000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313655.573425354] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313655.574908544] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313655.574959938] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313655.677415338] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313655.677503853] [tf_help]: Data time: 593s 218000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313655.677579179] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313655.677903575] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313655.677955698] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313655.775044090] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313655.775113278] [tf_help]: Data time: 593s 252000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313655.775167126] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313655.775333300] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313655.775343686] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313655.874476887] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313655.874549247] [tf_help]: Data time: 593s 286000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313655.874603491] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313655.874791498] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313655.874804352] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313655.977787151] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313655.977866429] [tf_help]: Data time: 593s 320000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313655.977924267] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313655.977985643] [controller_server]: Controller patience exceeded
+[WARN] [1784313655.978071894] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784313656.020502679] [controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1784313656.080829481] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.080896070] [tf_help]: Data time: 593s 388000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.080934994] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.081067515] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.081077664] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313656.120929173] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.121595616] [tf_help]: Data time: 593s 388000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.121662073] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.121870318] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.121885270] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313656.221033626] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.221137186] [tf_help]: Data time: 593s 456000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.221229675] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.221723067] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.221758124] [tf_help]: Data time: 592s 900000000ns, Transform time: 586s 288000000ns
+[INFO] [1784313656.325893006] [controller_server]: Passing new path to controller.
+[ERROR] [1784313656.326620371] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.326736622] [tf_help]: Data time: 593s 490000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.326891880] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.327171123] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.327191101] [tf_help]: Data time: 593s 400000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313656.421781598] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.421862734] [tf_help]: Data time: 593s 524000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.421913396] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.422430121] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.422456795] [tf_help]: Data time: 593s 400000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313656.520946278] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.521023768] [tf_help]: Data time: 593s 524000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.521090732] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.521399068] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.521423095] [tf_help]: Data time: 593s 400000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313656.621798921] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.621860918] [tf_help]: Data time: 593s 592000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.622539825] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.622874981] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.622894307] [tf_help]: Data time: 593s 400000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313656.723640692] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.724157244] [tf_help]: Data time: 593s 626000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.724269726] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.724696982] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.724710836] [tf_help]: Data time: 593s 400000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313656.822242100] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.822314470] [tf_help]: Data time: 593s 660000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.822376157] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.825920698] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313656.826194368] [tf_help]: Data time: 593s 400000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313656.920845149] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313656.920919115] [tf_help]: Data time: 593s 694000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313656.920977814] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313656.921067949] [controller_server]: Controller patience exceeded
+[WARN] [1784313656.921151332] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784313661.085980387] [controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1784313661.086750028] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.086837166] [tf_help]: Data time: 596s 244000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.086899813] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.087087137] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313661.087105962] [tf_help]: Data time: 596s 200000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313661.188030382] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.188102704] [tf_help]: Data time: 596s 278000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.188159855] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.188479820] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313661.188529752] [tf_help]: Data time: 596s 200000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313661.292207755] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.292427962] [tf_help]: Data time: 596s 346000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.292504414] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.292766615] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313661.292791794] [tf_help]: Data time: 596s 200000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313661.397697881] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.397770472] [tf_help]: Data time: 596s 380000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.397814068] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.398111351] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313661.398132839] [tf_help]: Data time: 596s 200000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313661.486800614] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.486870055] [tf_help]: Data time: 596s 414000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.486920144] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.487080077] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313661.487089349] [tf_help]: Data time: 596s 200000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313661.588726039] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.588804834] [tf_help]: Data time: 596s 482000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.588866544] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.590023221] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313661.590061939] [tf_help]: Data time: 596s 200000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313661.686968342] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.687046942] [tf_help]: Data time: 596s 516000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.687108636] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.687318191] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313661.687336019] [tf_help]: Data time: 596s 200000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313661.786781948] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.786842932] [tf_help]: Data time: 596s 584000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.786889636] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.788311041] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1784313661.788348279] [tf_help]: Data time: 596s 200000000ns, Transform time: 586s 288000000ns
+[ERROR] [1784313661.892729964] [tf_help]: Transform data too old when converting from odom to map
+[ERROR] [1784313661.892788677] [tf_help]: Data time: 596s 618000000ns, Transform time: 586s 288000000ns
+[WARN] [1784313661.892834542] [controller_server]: Unable to transform robot pose into global plan's frame
+[ERROR] [1784313661.892885505] [controller_server]: Controller patience exceeded
+[WARN] [1784313661.893001298] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+
+========== planner_server ==========
+[ERROR] [1784313708.334942327] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 611.748000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313709.329127876] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 612.360000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313709.921898569] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 622.434 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313710.558211724] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 612.938000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313714.934030578] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 613.244000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313715.991909330] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 613.550000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313716.740432700] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 613.856000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313717.298357977] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 614.162000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313718.044756016] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 614.536000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313719.633628685] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 615.046000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313720.166129872] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 625.045 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313720.369110635] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 615.352000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313721.541042511] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 615.760000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313722.384639816] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 616.066000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313723.359266809] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 616.440000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313724.143983111] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 616.848000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313725.321826229] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 617.256000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313726.374530413] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 617.664000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313727.039981489] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 627.656 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313727.358321671] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 617.970000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313728.239808358] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 618.242000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313729.313665426] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 618.650000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313730.138248231] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 618.956000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313731.091551360] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 619.466000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313733.251406706] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 619.942000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313733.946715041] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 620.248000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313734.268100721] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 630.268 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313734.445468023] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 620.554000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313735.185557694] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 620.860000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313736.245398895] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 621.268000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313737.038498663] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 621.642000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313738.248028448] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 622.152000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313739.258403246] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 622.560000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313740.227279046] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 622.968000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313740.429375402] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 632.893 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313741.094625840] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 623.342000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313742.223927476] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 623.852000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313743.185490994] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 624.260000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313744.020104322] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 624.668000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313745.169687178] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 625.144000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313748.776648899] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 635.310 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313748.789086880] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 625.552000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313749.903751526] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 626.062000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313750.931102106] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 626.538000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313752.048487517] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 626.946000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313752.873135595] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 627.252000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313753.876911414] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 627.762000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313754.943835415] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 637.921 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313754.951468685] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 628.170000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313756.019289412] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 628.544000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313757.168167381] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 628.952000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313758.360921613] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 629.258000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313759.334848618] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 629.564000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313760.173129610] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 629.870000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313760.896828550] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 630.142000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313762.002127890] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 630.550000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313762.680315150] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 640.543 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313763.108924472] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 630.958000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313763.937108366] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 631.264000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313764.884596448] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 631.638000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313765.907336508] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 632.148000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313766.827014715] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 632.556000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313768.024450624] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 632.964000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313768.951797701] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 643.153 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313768.960606003] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 633.372000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313769.832589709] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 633.746000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313770.820864836] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 634.358000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313771.835396586] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 634.970000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313772.761072214] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 635.548000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313774.073611171] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 645.756 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313774.317459277] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 636.058000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313775.186517397] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 636.364000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313776.061215035] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 636.670000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313776.849416204] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 637.044000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313777.889487139] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 637.656000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313778.662444971] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 638.166000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313779.260427164] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 648.365 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313779.843098511] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 638.846000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313780.951547118] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 639.356000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313784.680813967] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 639.866000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313785.447269100] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 640.240000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313786.472061599] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 640.852000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313787.009538216] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 650.992 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313787.582628850] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 641.464000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313788.472249105] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 641.872000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313789.527135697] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 642.450000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313790.588469369] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 642.960000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313791.506468195] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 643.368000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313792.365056573] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 653.600 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313792.370433749] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 643.844000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313793.436556017] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 644.558000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313794.426610473] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 645.170000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313795.456904500] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 645.646000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313796.539859880] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 646.258000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313796.826053140] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 656.207 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313797.394541705] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 646.870000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313798.457456834] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 647.550000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313799.525467606] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 648.162000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313800.432586352] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 648.638000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313801.215198715] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 658.818 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313801.448578939] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 649.148000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313802.357705008] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 649.760000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313803.353800317] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 650.372000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313804.445291703] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 651.052000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313805.370648873] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 661.430 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313805.374712437] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 651.664000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313806.438405910] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 652.242000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313807.536846764] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 652.854000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313808.444775153] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 653.364000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313809.539384909] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 653.942000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313810.109265570] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 664.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313810.535571569] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 654.452000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313811.368342270] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 654.962000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313812.878896378] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 655.268000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313813.388186466] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 655.540000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313814.333865022] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 656.152000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313815.318331022] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 666.658 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313815.324820710] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 656.866000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313819.259254426] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 657.444000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313820.192615111] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 657.954000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313821.217007113] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 658.362000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313822.174641425] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 658.872000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313823.994770417] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 659.348000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313824.227732361] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 669.273 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313824.605168974] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 659.654000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313825.492423637] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 659.960000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313826.271059973] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 660.368000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313827.072710699] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 660.742000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313828.138790217] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 661.456000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313829.058196063] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 671.881 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313829.058348814] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 662.068000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313830.022330357] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 662.748000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313831.053654966] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 663.462000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313831.965128681] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 664.142000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313832.679897650] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 674.492 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313833.105255206] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 664.958000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313833.983309352] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 665.570000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313835.043809790] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 666.250000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313836.137556314] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 666.964000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313836.659358032] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 677.095 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313837.111440317] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 667.542000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313838.155857242] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 668.052000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313839.208467406] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 668.664000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313840.053985874] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 669.140000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313841.117903093] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 679.502 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313841.127181335] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 669.752000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313842.202812822] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 670.364000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313843.125622095] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 670.942000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313844.116458343] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 671.554000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313845.184847562] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 672.166000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313845.766536731] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 682.125 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313846.344370695] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 672.540000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313847.525849557] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 672.948000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313848.712091879] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 673.254000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313849.417437812] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 673.560000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313850.244764494] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 673.968000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313851.157999309] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 674.342000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313855.012300273] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 674.852000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1784313855.130284683] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 684.732 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1784313855.939498230] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 675.362000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313856.946070520] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 675.940000, when looking up transform from frame [base_link] to frame [map]
+[ERROR] [1784313857.980427892] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 676.654000, when looking up transform from frame [base_link] to frame [map]
+
+========== bt_navigator ==========
+[WARN] [1784313613.909538590] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313613.932624067] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313613.985707986] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313614.035125405] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313614.077617888] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313614.139454623] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313614.275423938] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313614.345387844] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313614.496228792] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313615.032040602] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313615.123422813] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313615.294537656] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313615.326980422] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313616.848093359] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313617.108828533] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313617.140919277] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313617.153574442] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313617.184761167] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313617.307649678] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313617.357966435] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313619.499718233] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313619.968921132] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313620.109278015] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313620.692820398] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313620.698099818] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313621.099722485] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313621.609677436] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313622.008884212] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313622.851603415] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313623.372670177] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313624.324432307] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313624.606239990] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313625.384067561] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313625.843116845] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313626.448922053] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313626.833245837] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313627.793876972] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313627.843167865] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313630.604674397] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313631.403700367] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313631.856753086] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313633.418100835] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313634.843317274] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313634.999029419] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313635.092965514] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313635.596426314] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313635.765614125] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313637.103075524] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313637.248933841] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313637.850768041] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313638.033389271] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313638.733096883] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313638.746456065] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313643.458361825] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313643.864741627] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313643.965889643] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313644.196472825] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313645.535330314] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313645.982705646] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313646.106461276] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313646.146278934] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313646.191488787] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313646.343787614] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313646.467013224] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313646.887114107] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313647.928243999] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.037784165] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.188318486] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.207915800] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.227141534] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.255228383] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.259181981] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.277827415] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.629054428] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.689984043] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313648.724212911] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.235874078] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.245672837] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.474667406] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.566363184] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.725545969] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.813200637] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.814667269] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.867479123] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313649.955149081] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313650.025835985] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313650.446914119] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313650.606563990] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313650.658817018] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313650.739100927] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313650.881378327] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313650.971327335] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313651.324910793] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313651.736995199] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313651.765812253] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313651.797603338] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313652.299288184] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313652.472074124] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313653.698268872] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313654.289816867] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313654.338929907] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313654.554927168] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313654.877747412] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313654.941250499] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313655.278552310] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313655.460168624] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313656.014557086] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313656.021103542] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313656.258049762] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313656.280102888] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313656.318297732] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313656.710094969] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313656.757240455] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313656.805706540] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313657.291531818] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313658.161713579] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313658.465715071] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313659.629816801] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313660.215066623] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313660.609444978] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313660.765098520] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313660.985462481] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313661.258215043] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313661.406073926] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 586.350000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313661.407088076] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313661.591795003] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 586.452000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313661.592037523] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313661.809730848] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 586.554000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313661.811109286] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313662.062130360] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 586.656000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313662.062391923] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313662.216377355] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 586.758000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313662.216677570] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313662.369635833] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 586.860000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313662.369918960] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313662.521137615] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 586.962000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313662.521361475] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313662.699735908] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.064000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313662.699995531] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313662.721617788] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for compute_path_to_pose
+[ERROR] [1784313662.863564425] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.166000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313662.863943233] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313663.057323566] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.268000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313663.057507147] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313663.288090173] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.370000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313663.288376032] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313663.414356959] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.438000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313663.417352285] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313663.611174472] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.540000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313663.611439454] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313663.745992336] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.642000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313663.746239172] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313663.909627717] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.744000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313663.909848531] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313664.076048998] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.846000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313664.076250353] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313664.241093796] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 587.948000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313664.241310497] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313664.421193917] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.050000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313664.421967928] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313664.646784580] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.152000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313664.647067364] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313664.797836564] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.254000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313664.798354640] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313665.023750978] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.356000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313665.024014549] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313665.323772093] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.458000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313665.328398762] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313665.571146057] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.560000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313665.571486283] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313665.689687058] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.662000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313665.689968272] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313665.952097505] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.764000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313665.952361302] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313666.105753563] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.866000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313666.106043508] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313666.301119012] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 588.968000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313666.301377808] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313666.509185955] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.070000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313666.518137460] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313666.741796255] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.138000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313666.741999405] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313666.953631134] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.240000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313666.958661720] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313667.169871533] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.342000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313667.176899215] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313667.324003610] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.444000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313667.324363160] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313667.524903655] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.546000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313667.525171081] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313667.769869123] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.648000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313667.770144745] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313667.928242269] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.750000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313667.928518952] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313668.091210440] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.852000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313668.091559825] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313668.263770297] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 589.954000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313668.263919980] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313668.522732055] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.056000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313668.524580015] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313668.659684398] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.158000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313668.659851069] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313668.808890898] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.260000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313668.809149502] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313668.978592108] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.362000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313668.978765036] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313669.095117297] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.464000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313669.099032562] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313669.248206531] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.566000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313669.248458766] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313669.404281645] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.668000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313669.404475006] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313669.551240733] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.770000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313669.551582633] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313669.706234154] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.838000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313669.706481480] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313669.848650913] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 590.940000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313669.848911584] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313670.011087529] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.042000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313670.011323804] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313670.192634720] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.144000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313670.192865888] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313670.361949286] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.246000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313670.362200942] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313670.542432325] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.348000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313670.542707694] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313670.685412042] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.450000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313670.685704158] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313670.685756616] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for backup
+[ERROR] [1784313670.833809351] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.552000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313670.834171737] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[ERROR] [1784313671.042164233] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.654000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313671.042484929] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313671.042542691] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for spin
+[ERROR] [1784313671.208082760] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.756000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313671.208310429] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313671.208360908] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for wait
+[ERROR] [1784313671.371824803] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 586.288000 but the earliest data is at time 591.858000, when looking up transform from frame [base_link] to frame [map]
+[WARN] [1784313671.373046663] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[WARN] [1784313671.373132312] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1784313671.373358169] [bt_navigator]: Goal failed
+
+========== behavior_server ==========
+[WARN] [1784312489.254049007] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784312489.254219104] [behavior_server]: spin failed
+[WARN] [1784312489.254322414] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784312508.333401262] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784312508.333561000] [behavior_server]: backup failed
+[WARN] [1784312508.333682183] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784313127.411535515] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784313127.411737944] [behavior_server]: backup failed
+[WARN] [1784313127.411764606] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784313169.181471701] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784313169.181578513] [behavior_server]: spin failed
+[WARN] [1784313169.181609978] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784313169.216497101] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784313169.216622081] [behavior_server]: backup failed
+[WARN] [1784313169.216651275] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784313403.124979353] [behavior_server]: Collision Ahead - Exiting Spin
+[WARN] [1784313403.125063503] [behavior_server]: spin failed
+[WARN] [1784313403.125083984] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784313411.917160701] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784313411.917783155] [behavior_server]: backup failed
+[WARN] [1784313411.917841381] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784313587.528391138] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[WARN] [1784313587.528513900] [behavior_server]: backup failed
+[WARN] [1784313587.528580996] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784313589.177889649] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[WARN] [1784313589.177933439] [behavior_server]: backup failed
+[WARN] [1784313589.178427299] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[ERROR] [1784313589.187724724] [behavior_server]: Received a preemption request for wait, however feature is currently not implemented. Aborting and stopping.
+[ERROR] [1784313589.188639972] [behavior_server]: Received a preemption request for spin, however feature is currently not implemented. Aborting and stopping.
+[WARN] [1784313589.188814502] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784313589.246636802] [behavior_server]: [wait] [ActionServer] Aborting handle.
+[ERROR] [1784313591.698273669] [behavior_server]: Received a preemption request for spin, however feature is currently not implemented. Aborting and stopping.
+[WARN] [1784313591.698482128] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784313601.706053837] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784313601.706171512] [behavior_server]: spin failed
+[WARN] [1784313601.706201796] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784313603.765122642] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[WARN] [1784313603.765268578] [behavior_server]: backup failed
+[WARN] [1784313603.765303036] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784313604.296945707] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[WARN] [1784313604.296999940] [behavior_server]: backup failed
+[WARN] [1784313604.297019372] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[ERROR] [1784313604.337284269] [behavior_server]: Received a preemption request for wait, however feature is currently not implemented. Aborting and stopping.
+[WARN] [1784313604.337480041] [behavior_server]: [wait] [ActionServer] Aborting handle.
+[ERROR] [1784313608.204641531] [behavior_server]: Received a preemption request for spin, however feature is currently not implemented. Aborting and stopping.
+[WARN] [1784313608.204901730] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784313618.229069832] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784313618.229152279] [behavior_server]: spin failed
+[WARN] [1784313618.229168991] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784313654.490247276] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784313654.490331192] [behavior_server]: backup failed
+[WARN] [1784313654.490352266] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784313674.146159747] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[WARN] [1784313674.146239563] [behavior_server]: backup failed
+[WARN] [1784313674.146258045] [behavior_server]: [backup] [ActionServer] Aborting handle.
+
+========== collision_monitor ==========
+[INFO] [1784312391.799306193] [collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+[INFO] [1784312391.801456444] [collision_monitor]: Configuring
+[INFO] [1784312392.547482365] [collision_monitor]: [SlowZone]: Creating Polygon
+[INFO] [1784312394.001692457] [collision_monitor]: [ApproachZone]: Creating Polygon
+[INFO] [1784312394.289493524] [collision_monitor]: [scan]: Creating Scan
+[INFO] [1784312394.738138016] [collision_monitor]: Activating
+[INFO] [1784312394.738716602] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [1784313189.532573062] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313222.254679191] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313401.949309910] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313403.161308352] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313403.168181127] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313411.923110528] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313411.959492578] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313413.221450266] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313533.947838710] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313547.724233642] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313564.025790093] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313584.296351694] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313584.387092329] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313587.529745148] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313587.544366142] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313588.317480888] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313588.432374785] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313588.460599845] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313588.492637402] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313588.504206949] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313588.591731445] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313588.635247941] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313588.694032872] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313588.736190420] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313588.787880849] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313588.815016587] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313588.895915980] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313588.910444595] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313588.987382288] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313589.029143173] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313589.090232207] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313589.264121347] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313589.321394316] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313589.350263038] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313589.456429394] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313589.588751529] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313589.892368550] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313590.018921873] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313590.139486512] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313590.231224635] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313590.321337278] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313590.351979276] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313590.409327285] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313590.439971033] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313590.530161360] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313590.531095801] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313590.698857106] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313590.975335448] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313591.059158125] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313591.793513619] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313591.801021109] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313591.830718757] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313591.910726228] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313591.941278910] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313592.005702775] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313592.037198339] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313592.103007996] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313592.120382945] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313592.251402112] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313592.536081924] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313592.606131072] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313592.633959740] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313592.716466193] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313592.718738110] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313592.809503345] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313592.822679801] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313592.946778523] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313592.978677017] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313593.038601393] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313593.105239073] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313593.128338693] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313593.142387420] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313593.354711054] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313593.370489653] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313593.403816403] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313593.435658652] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313593.522350957] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313593.567917327] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313593.637461113] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313593.647811692] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313593.721303434] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313594.002114771] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313594.016330306] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313594.122919584] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313594.246597805] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313594.247737702] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313594.263572403] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313594.310743845] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313594.348914117] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313594.424773885] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313594.561149855] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313594.590992948] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313594.763637499] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313595.058313584] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313595.110787200] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313595.164157226] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313595.210216021] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313595.300731045] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313595.362418867] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313595.393809098] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313595.424031951] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313595.498988354] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313595.632753268] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313595.660437743] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313595.765789875] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313595.833282974] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313595.880984234] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313595.939191622] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313595.999212133] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.026059168] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.071511410] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.094200998] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.224376129] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.226624681] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.269746554] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.290225335] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.304009179] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.332152709] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.410195093] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.422032663] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.514533418] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.555976467] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.603774302] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.616194840] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.819304549] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.863514942] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313596.930209727] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313596.945205702] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313597.045069309] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313597.089303044] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313597.197349969] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313597.233423662] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313597.323440540] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313597.329743372] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313597.574399662] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313597.580940940] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313597.582278933] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313597.662205063] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313597.690808226] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313597.732773165] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313597.847660135] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313597.875500296] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.087054173] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.088589253] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.148129598] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.163505690] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.210965161] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.254376680] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.344020772] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.373586264] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.416568552] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.433254941] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.566769001] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.571215312] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.622180030] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.650435782] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.724315361] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.739824956] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.848823202] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.868014606] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313598.920503088] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313598.923270069] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.247767620] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.252328677] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.264694335] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.283155881] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.310270025] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.322461332] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.417973372] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.428586574] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.625251140] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.670003102] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.682789322] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.689607591] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.716585156] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.813349004] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.815136765] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.834516563] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313599.899989397] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313599.933112503] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313600.013304328] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313600.030820221] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313600.112440914] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313601.979475770] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313604.299689224] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313604.344431640] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313604.433072486] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313608.238139210] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313608.244128884] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313615.714807223] [collision_monitor]: Robot to continue normal operation
+[INFO] [1784313675.179111482] [collision_monitor]: Robot to slowdown for 50.000000 percents due to SlowZone polygon
+[INFO] [1784313679.462750628] [collision_monitor]: Robot to continue normal operation

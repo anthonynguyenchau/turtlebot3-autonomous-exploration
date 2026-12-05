@@ -1,0 +1,12 @@
+run_id=demo_600s_map_1_basic_world_20260905_114253
+start_time=2026-09-05T11:42:53+07:00
+workspace=/home/anthony/tb3_auto_mapping_ws
+map_id=map_1_basic_world
+ros_domain_id=41
+rmw_implementation=rmw_fastrtps_cpp
+ros_localhost_only=1
+gui_demo=true
+performance_authoritative=false
+end_time=2026-09-05T11:54:01+07:00
+launch_return_code=124
+result=FUNCTIONAL_PASS

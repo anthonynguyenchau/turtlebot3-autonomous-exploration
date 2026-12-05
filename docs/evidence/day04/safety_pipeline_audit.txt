@@ -1,0 +1,40 @@
+=== TB3 SAFETY FILES ===
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/package.xml
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/resource/tb3_safety
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/setup.cfg
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/setup.py
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/cmd_watchdog.py
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/__init__.py
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/__pycache__/cmd_watchdog.cpython-310.pyc
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/__pycache__/__init__.cpython-310.pyc
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/__pycache__/watchdog_test_pub.cpython-310.pyc
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/watchdog_test_pub.py
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/test/test_copyright.py
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/test/test_flake8.py
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/test/test_pep257.py
+
+=== CMD_VEL ROUTING IN SOURCE ===
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/launch/safe_navigation.launch.py:122:                remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/launch/safe_navigation.launch.py:152:                remappings=remappings + [('cmd_vel', 'cmd_vel_raw')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/launch/safe_navigation.launch.py:183:                        [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_raw')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/launch/safe_navigation.launch.py:205:                remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/launch/safe_navigation.launch.py:223:                remappings=remappings + [('cmd_vel', 'cmd_vel_raw')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/launch/safe_navigation.launch.py:242:                           [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_raw')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/reference/safe_navigation_launch_working.py:122:                remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/reference/safe_navigation_launch_working.py:152:                remappings=remappings + [('cmd_vel', 'cmd_vel_raw')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/reference/safe_navigation_launch_working.py:183:                        [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_raw')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/reference/safe_navigation_launch_working.py:205:                remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/reference/safe_navigation_launch_working.py:223:                remappings=remappings + [('cmd_vel', 'cmd_vel_raw')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/reference/safe_navigation_launch_working.py:242:                           [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_raw')]),
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/config/collision_monitor_burger.yaml:1:collision_monitor:
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/config/collision_monitor_burger.yaml:7:    cmd_vel_in_topic: "cmd_vel_raw"
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/config/collision_monitor_burger.yaml:8:    cmd_vel_out_topic: "cmd_vel"
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/config/collision_monitor_burger_static_stop.bak:1:collision_monitor:
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/config/collision_monitor_burger_static_stop.bak:7:    cmd_vel_in_topic: "cmd_vel_raw"
+/home/anthony/tb3_auto_mapping_ws/src/tb3_auto_mapping/config/collision_monitor_burger_static_stop.bak:8:    cmd_vel_out_topic: "cmd_vel"
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/setup.py:27:            'cmd_watchdog = tb3_safety.cmd_watchdog:main',
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/cmd_watchdog.py:10:        super().__init__('cmd_watchdog')
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/cmd_watchdog.py:12:        self.declare_parameter('input_topic', '/cmd_vel_nav')
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/cmd_watchdog.py:23:            Bool, '/cmd_watchdog/timeout', 10
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/cmd_watchdog.py:26:            String, '/cmd_watchdog/status', 10
+/home/anthony/tb3_auto_mapping_ws/src/tb3_safety/tb3_safety/watchdog_test_pub.py:10:        self.pub = self.create_publisher(Twist, '/cmd_vel_test', 10)

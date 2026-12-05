@@ -1,0 +1,53 @@
+Đang chờ NavigateToPose server...
+Đang chờ /map...
+Đang chờ Recovery Supervisor service...
+Exploration mode: run_duration=600.0s, target_goals=0, maximum_attempts=100
+Frontier: cells=123, clusters=1, seeds=5, candidates=1, reject_gain=0, reject_unsafe=2, reject_distance=1, reject_blacklist=0, reject_duplicate=1
+
+FRONTIER GOAL 1: x=-2.47, y=-0.50, distance=0.47 m, gain=112, safe_offset=0.08 m, source=cluster_centroid, score=220.558
+FRONTIER GOAL 1: ACCEPTED
+  pose_distance=0.47 m, cmd_vel_nav_age=infs
+  distance_remaining=0.00 m
+  distance_remaining=0.63 m
+  distance_remaining=0.63 m
+FRONTIER GOAL 1: FAILED, status=6
+SUPERVISOR: blacklist=True, escalate=False, failures=1, map_area=0.768 m², message="map growth detected"
+Supervisor đã blacklist frontier lỗi: navigate_to_pose_failed_status_6
+Frontier: cells=123, clusters=1, seeds=5, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=1, reject_blacklist=2, reject_duplicate=0
+NO CANDIDATE RETRY: round=1/3, no_growth=3.4s
+Frontier: cells=123, clusters=1, seeds=5, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=1, reject_blacklist=2, reject_duplicate=0
+NO CANDIDATE RETRY: round=2/3, no_growth=5.4s
+Frontier: cells=123, clusters=1, seeds=5, candidates=0, reject_gain=0, reject_unsafe=3, reject_distance=1, reject_blacklist=1, reject_duplicate=0
+NO CANDIDATE RETRY: round=3/3, no_growth=7.4s
+Frontier: cells=123, clusters=1, seeds=5, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=1, reject_duplicate=0
+NO CANDIDATE RETRY: round=4/3, no_growth=9.5s
+Frontier: cells=123, clusters=1, seeds=5, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=1, reject_duplicate=0
+NO CANDIDATE RETRY: round=5/3, no_growth=11.5s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=6/3, no_growth=13.5s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=7/3, no_growth=15.5s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=8/3, no_growth=17.6s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=9/3, no_growth=19.6s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=10/3, no_growth=21.6s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=11/3, no_growth=23.6s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=12/3, no_growth=25.7s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=13/3, no_growth=27.7s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO CANDIDATE RETRY: round=14/3, no_growth=29.7s
+Frontier: cells=123, clusters=1, seeds=4, candidates=0, reject_gain=0, reject_unsafe=2, reject_distance=2, reject_blacklist=0, reject_duplicate=0
+NO_REACHABLE_FRONTIERS: Nhiều vòng liên tiếp không có candidate và map không tăng.
+
+=== LIVE FRONTIER EXPLORATION SUMMARY ===
+runtime_sec=31.8
+attempts=1
+terminal_state=NO_REACHABLE_FRONTIERS
+supervisor_escalated=False
+frontier_goals_succeeded=0
+STOP GUARD: Exploration dừng an toàn vì không còn frontier có thể tiếp cận.

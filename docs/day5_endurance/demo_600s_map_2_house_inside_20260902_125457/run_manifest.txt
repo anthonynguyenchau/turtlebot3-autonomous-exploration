@@ -1,0 +1,12 @@
+run_id=demo_600s_map_2_house_inside_20260902_125457
+start_time=2026-09-02T12:54:58+07:00
+workspace=/home/anthony/tb3_auto_mapping_ws
+map_id=map_2_house_inside
+ros_domain_id=41
+rmw_implementation=rmw_fastrtps_cpp
+ros_localhost_only=1
+gui_demo=true
+performance_authoritative=false
+end_time=2026-09-02T13:07:20+07:00
+launch_return_code=124
+result=FUNCTIONAL_PASS

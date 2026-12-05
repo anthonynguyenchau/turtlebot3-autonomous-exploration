@@ -1,0 +1,3 @@
+  File "<stdin>", line 31
+    cat ~/tb3_auto_mapping_ws/docs/evidence/day04/spin_full_pipeline_probe.txttxt
+IndentationError: expected an indented block after function definition on line 30

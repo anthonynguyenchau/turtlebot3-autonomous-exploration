@@ -1,0 +1,36 @@
+Đang đo map growth.
+Bây giờ chạy Exploration Manager ở Terminal 5.
+Khi manager kết thúc, quay lại đây nhấn Ctrl+C.
+START: time=544.500s, area=2.4000m²
+GROWTH: time=624.400s, area=4.7900m², gap=79.900s
+GROWTH: time=626.600s, area=6.1800m², gap=2.200s
+GROWTH: time=628.900s, area=6.5650m², gap=2.300s
+GROWTH: time=632.200s, area=6.9050m², gap=3.300s
+GROWTH: time=632.900s, area=7.1325m², gap=0.700s
+GROWTH: time=633.700s, area=7.2625m², gap=0.800s
+GROWTH: time=634.400s, area=7.3900m², gap=0.700s
+GROWTH: time=635.200s, area=7.9250m², gap=0.800s
+GROWTH: time=636.000s, area=9.1250m², gap=0.800s
+GROWTH: time=636.500s, area=9.6450m², gap=0.500s
+GROWTH: time=637.300s, area=10.4525m², gap=0.800s
+GROWTH: time=638.100s, area=11.7375m², gap=0.800s
+GROWTH: time=638.900s, area=14.2125m², gap=0.800s
+GROWTH: time=639.700s, area=15.0400m², gap=0.800s
+GROWTH: time=640.400s, area=15.7625m², gap=0.700s
+GROWTH: time=641.300s, area=16.2275m², gap=0.900s
+GROWTH: time=643.700s, area=17.2025m², gap=2.400s
+GROWTH: time=644.300s, area=17.6450m², gap=0.600s
+GROWTH: time=645.000s, area=18.0025m², gap=0.700s
+GROWTH: time=645.800s, area=18.3500m², gap=0.800s
+GROWTH: time=646.600s, area=18.5325m², gap=0.800s
+GROWTH: time=647.300s, area=18.7500m², gap=0.700s
+GROWTH: time=648.100s, area=18.8225m², gap=0.800s
+GROWTH: time=649.000s, area=19.0450m², gap=0.900s
+GROWTH: time=649.800s, area=19.3000m², gap=0.800s
+GROWTH: time=650.500s, area=19.3550m², gap=0.700s
+GROWTH: time=651.300s, area=19.3800m², gap=0.800s
+GROWTH: time=652.100s, area=19.5025m², gap=0.800s
+GROWTH: time=652.900s, area=19.5925m², gap=0.800s
+GROWTH: time=653.600s, area=19.6325m², gap=0.700s
+GROWTH: time=654.400s, area=19.6425m², gap=0.800s
+GROWTH: time=1378.500s, area=19.6575m², gap=724.100s

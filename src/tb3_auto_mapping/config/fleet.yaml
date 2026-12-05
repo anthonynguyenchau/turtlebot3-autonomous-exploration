@@ -1,0 +1,10 @@
+# Add a unique entry here to spawn another Burger; no model copies required.
+robots:
+  - {name: robot1, x: -1.5, y: -1.25, yaw: 0.0}
+  - {name: robot2, x: 1.5, y: -1.25, yaw: 3.141592653589793}
+
+# The whole small room is one exclusive traffic zone in this first version.
+traffic:
+  odom_timeout: 1.0
+  command_timeout: 0.5
+  settle_time: 0.5

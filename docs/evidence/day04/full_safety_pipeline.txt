@@ -1,0 +1,12 @@
+
+=== /cmd_vel_raw ===
+publishers=0
+subscribers=0
+
+=== /cmd_vel_collision_checked ===
+publishers=0
+subscribers=0
+
+=== /cmd_vel ===
+publishers=0
+subscribers=0

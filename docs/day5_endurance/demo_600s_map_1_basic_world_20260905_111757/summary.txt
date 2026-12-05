@@ -1,0 +1,19 @@
+===== DAY 5 EXPLORATION 600S SUMMARY =====
+run_dir=/home/anthony/tb3_auto_mapping_ws/docs/day5_endurance/demo_600s_map_1_basic_world_20260905_111757
+launch_return_code=124
+runtime_sec=489.5
+attempts=22
+frontier_goals_succeeded=18
+terminal_state=SUPERVISOR_ESCALATED
+supervisor_escalated=True
+warn_error_in_launch_output=0
+bt_tick_rate_warnings_in_launch_output=0
+result=REVIEW_REQUIRED
+map_id=map_1_basic_world
+test_mode=FIXED_RUNTIME
+configured_runtime_sec=600.0
+expected_terminal_state=RUNTIME_REACHED
+map_save_result=PASS
+map_save_return_code=0
+map_prefix=/home/anthony/tb3_auto_mapping_ws/docs/day5_endurance/demo_600s_map_1_basic_world_20260905_111757/map/final_map
+note=GUI demo; CPU data is reference only

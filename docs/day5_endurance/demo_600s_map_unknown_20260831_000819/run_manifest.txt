@@ -1,0 +1,12 @@
+run_id=demo_600s_map_unknown_20260831_000819
+start_time=2026-08-31T00:08:19+07:00
+workspace=/home/anthony/tb3_auto_mapping_ws
+map_id=map_unknown
+ros_domain_id=41
+rmw_implementation=rmw_fastrtps_cpp
+ros_localhost_only=1
+gui_demo=true
+performance_authoritative=false
+end_time=2026-08-31T00:20:27+07:00
+launch_return_code=124
+result=REVIEW_REQUIRED

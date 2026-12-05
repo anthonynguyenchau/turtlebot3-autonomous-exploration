@@ -1,0 +1,524 @@
+
+================== src/tb3_auto_mapping/config/collision_monitor_burger.yaml ==================
+   1: collision_monitor:
+   2:   ros__parameters:
+   3:     use_sim_time: true
+   4:     base_frame_id: "base_footprint"
+   5:     odom_frame_id: "odom"
+   6: 
+   7:     cmd_vel_in_topic: "cmd_vel_raw"
+   8:     cmd_vel_out_topic: "cmd_vel_collision_checked"
+   9: 
+  10:     transform_tolerance: 0.5
+  11:     source_timeout: 1.0
+  12:     base_shift_correction: true
+  13:     stop_pub_timeout: 1.0
+  14: 
+  15:     polygons: ["SlowZone", "ApproachZone"]
+  16: 
+  17:     SlowZone:
+  18:       type: "polygon"
+  19:       points: [0.40, 0.22, 0.40, -0.22, -0.18, -0.22, -0.18, 0.22]
+  20:       action_type: "slowdown"
+  21:       max_points: 3
+  22:       slowdown_ratio: 0.5
+  23:       visualize: true
+  24:       polygon_pub_topic: "slow_zone"
+  25:       enabled: true
+  26: 
+  27:     ApproachZone:
+  28:       type: "polygon"
+  29:       action_type: "approach"
+  30:       footprint_topic: "/local_costmap/published_footprint"
+  31:       time_before_collision: 0.50
+  32:       simulation_time_step: 0.05
+  33:       max_points: 5
+  34:       visualize: true
+  35:       enabled: true
+  36: 
+  37:     observation_sources: ["scan"]
+  38: 
+  39:     scan:
+  40:       type: "scan"
+  41:       topic: "/scan"
+  42:       enabled: true
+
+================== src/tb3_safety/tb3_safety/cmd_vel_safety_filter.py ==================
+   1: #!/usr/bin/env python3
+   2: 
+   3: import time
+   4: 
+   5: import rclpy
+   6: from geometry_msgs.msg import Twist
+   7: from rclpy.node import Node
+   8: 
+   9: 
+  10: class CmdVelSafetyFilter(Node):
+  11:     def __init__(self):
+  12:         super().__init__('cmd_vel_safety_filter')
+  13: 
+  14:         self.declare_parameter(
+  15:             'input_topic',
+  16:             '/cmd_vel_collision_checked'
+  17:         )
+  18:         self.declare_parameter(
+  19:             'output_topic',
+  20:             '/cmd_vel'
+  21:         )
+  22:         self.declare_parameter(
+  23:             'timeout_sec',
+  24:             1.0
+  25:         )
+  26: 
+  27:         input_topic = self.get_parameter(
+  28:             'input_topic'
+  29:         ).value
+  30: 
+  31:         output_topic = self.get_parameter(
+  32:             'output_topic'
+  33:         ).value
+  34: 
+  35:         self.timeout_sec = float(
+  36:             self.get_parameter('timeout_sec').value
+  37:         )
+  38: 
+  39:         self.last_command_time = None
+  40:         self.timeout_active = False
+  41: 
+  42:         self.publisher = self.create_publisher(
+  43:             Twist,
+  44:             output_topic,
+  45:             10
+  46:         )
+  47: 
+  48:         self.subscription = self.create_subscription(
+  49:             Twist,
+  50:             input_topic,
+  51:             self.command_callback,
+  52:             20
+  53:         )
+  54: 
+  55:         self.timer = self.create_timer(
+  56:             0.1,
+  57:             self.timeout_callback
+  58:         )
+  59: 
+  60:         self.get_logger().info(
+  61:             f'Safety pipeline: {input_topic} → {output_topic}, '
+  62:             f'timeout={self.timeout_sec:.2f}s'
+  63:         )
+  64: 
+  65:     def command_callback(self, message):
+  66:         self.last_command_time = time.monotonic()
+  67: 
+  68:         if self.timeout_active:
+  69:             self.get_logger().info('Command stream recovered')
+  70: 
+  71:         self.timeout_active = False
+  72:         self.publisher.publish(message)
+  73: 
+  74:     def timeout_callback(self):
+  75:         if self.last_command_time is None:
+  76:             return
+  77: 
+  78:         gap = time.monotonic() - self.last_command_time
+  79: 
+  80:         if gap < self.timeout_sec:
+  81:             return
+  82: 
+  83:         stop = Twist()
+  84:         self.publisher.publish(stop)
+  85: 
+  86:         if not self.timeout_active:
+  87:             self.timeout_active = True
+  88:             self.get_logger().warning(
+  89:                 f'COMMAND TIMEOUT: gap={gap:.3f}s, publishing stop'
+  90:             )
+  91: 
+  92:     def publish_stop(self):
+  93:         stop = Twist()
+  94: 
+  95:         for _ in range(5):
+  96:             self.publisher.publish(stop)
+  97:             time.sleep(0.02)
+  98: 
+  99: 
+ 100: def main():
+ 101:     rclpy.init()
+ 102:     node = CmdVelSafetyFilter()
+ 103: 
+ 104:     try:
+ 105:         rclpy.spin(node)
+ 106:     except KeyboardInterrupt:
+ 107:         pass
+ 108:     finally:
+ 109:         node.publish_stop()
+ 110:         node.destroy_node()
+ 111: 
+ 112:         if rclpy.ok():
+ 113:             rclpy.shutdown()
+ 114: 
+ 115: 
+ 116: if __name__ == '__main__':
+ 117:     main()
+
+================== src/tb3_safety/tb3_safety/cmd_watchdog.py ==================
+   1: import time
+   2: import rclpy
+   3: from geometry_msgs.msg import Twist
+   4: from std_msgs.msg import Bool, String
+   5: from rclpy.node import Node
+   6: 
+   7: 
+   8: class CmdWatchdog(Node):
+   9:     def __init__(self):
+  10:         super().__init__('cmd_watchdog')
+  11: 
+  12:         self.declare_parameter('input_topic', '/cmd_vel_nav')
+  13:         self.declare_parameter('timeout', 0.4)
+  14: 
+  15:         topic = self.get_parameter('input_topic').value
+  16:         self.timeout = float(self.get_parameter('timeout').value)
+  17: 
+  18:         self.last_rx = time.monotonic()
+  19:         self.active = False
+  20:         self.timed_out = False
+  21: 
+  22:         self.timeout_pub = self.create_publisher(
+  23:             Bool, '/cmd_watchdog/timeout', 10
+  24:         )
+  25:         self.status_pub = self.create_publisher(
+  26:             String, '/cmd_watchdog/status', 10
+  27:         )
+  28:         self.create_subscription(Twist, topic, self.cmd_callback, 20)
+  29:         self.create_timer(0.05, self.check_timeout)
+  30: 
+  31:         self.publish_state('IDLE', False)
+  32:         self.get_logger().info(
+  33:             f'Watching {topic}, timeout={self.timeout:.3f}s'
+  34:         )
+  35: 
+  36:     def publish_state(self, status, timeout):
+  37:         self.timeout_pub.publish(Bool(data=timeout))
+  38:         self.status_pub.publish(String(data=status))
+  39: 
+  40:     def cmd_callback(self, msg):
+  41:         self.last_rx = time.monotonic()
+  42:         moving = (
+  43:             abs(msg.linear.x) > 0.001
+  44:             or abs(msg.linear.y) > 0.001
+  45:             or abs(msg.angular.z) > 0.001
+  46:         )
+  47: 
+  48:         if moving:
+  49:             if self.timed_out:
+  50:                 self.get_logger().info('RECOVERED')
+  51:             elif not self.active:
+  52:                 self.get_logger().info('ACTIVE')
+  53: 
+  54:             self.active = True
+  55:             self.timed_out = False
+  56:             self.publish_state('ACTIVE', False)
+  57:         else:
+  58:             if self.active or self.timed_out:
+  59:                 self.get_logger().info('IDLE')
+  60: 
+  61:             self.active = False
+  62:             self.timed_out = False
+  63:             self.publish_state('IDLE', False)
+  64: 
+  65:     def check_timeout(self):
+  66:         gap = time.monotonic() - self.last_rx
+  67: 
+  68:         if self.active and not self.timed_out and gap > self.timeout:
+  69:             self.timed_out = True
+  70:             self.publish_state('TIMEOUT', True)
+  71:             self.get_logger().error(f'TIMEOUT: command gap={gap:.3f}s')
+  72: 
+  73: 
+  74: def main(args=None):
+  75:     rclpy.init(args=args)
+  76:     node = CmdWatchdog()
+  77: 
+  78:     try:
+  79:         rclpy.spin(node)
+  80:     except KeyboardInterrupt:
+  81:         pass
+  82: 
+  83:     node.destroy_node()
+  84:     if rclpy.ok():
+  85:         rclpy.shutdown()
+
+================== src/tb3_auto_mapping/launch/safe_navigation.launch.py ==================
+   1: # Copyright (c) 2018 Intel Corporation
+   2: #
+   3: # Licensed under the Apache License, Version 2.0 (the "License");
+   4: # you may not use this file except in compliance with the License.
+   5: # You may obtain a copy of the License at
+   6: #
+   7: #     http://www.apache.org/licenses/LICENSE-2.0
+   8: #
+   9: # Unless required by applicable law or agreed to in writing, software
+  10: # distributed under the License is distributed on an "AS IS" BASIS,
+  11: # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  12: # See the License for the specific language governing permissions and
+  13: # limitations under the License.
+  14: 
+  15: import os
+  16: 
+  17: from ament_index_python.packages import get_package_share_directory
+  18: 
+  19: from launch import LaunchDescription
+  20: from launch.actions import DeclareLaunchArgument, GroupAction, SetEnvironmentVariable
+  21: from launch.conditions import IfCondition
+  22: from launch.substitutions import LaunchConfiguration, PythonExpression
+  23: from launch_ros.actions import LoadComposableNodes
+  24: from launch_ros.actions import Node
+  25: from launch_ros.descriptions import ComposableNode, ParameterFile
+  26: from nav2_common.launch import RewrittenYaml
+  27: 
+  28: 
+  29: def generate_launch_description():
+  30:     # Get the launch directory
+  31:     bringup_dir = get_package_share_directory('nav2_bringup')
+  32: 
+  33:     namespace = LaunchConfiguration('namespace')
+  34:     use_sim_time = LaunchConfiguration('use_sim_time')
+  35:     autostart = LaunchConfiguration('autostart')
+  36:     params_file = LaunchConfiguration('params_file')
+  37:     use_composition = LaunchConfiguration('use_composition')
+  38:     container_name = LaunchConfiguration('container_name')
+  39:     container_name_full = (namespace, '/', container_name)
+  40:     use_respawn = LaunchConfiguration('use_respawn')
+  41:     log_level = LaunchConfiguration('log_level')
+  42: 
+  43:     lifecycle_nodes = ['controller_server',
+  44:                        'smoother_server',
+  45:                        'planner_server',
+  46:                        'behavior_server',
+  47:                        'bt_navigator',
+  48:                        'waypoint_follower',
+  49:                        'velocity_smoother']
+  50: 
+  51:     # Map fully qualified names to relative ones so the node's namespace can be prepended.
+  52:     # In case of the transforms (tf), currently, there doesn't seem to be a better alternative
+  53:     # https://github.com/ros/geometry2/issues/32
+  54:     # https://github.com/ros/robot_state_publisher/pull/30
+  55:     # TODO(orduno) Substitute with `PushNodeRemapping`
+  56:     #              https://github.com/ros2/launch_ros/issues/56
+  57:     remappings = [('/tf', 'tf'),
+  58:                   ('/tf_static', 'tf_static')]
+  59: 
+  60:     # Create our own temporary YAML files that include substitutions
+  61:     param_substitutions = {
+  62:         'use_sim_time': use_sim_time,
+  63:         'autostart': autostart}
+  64: 
+  65:     configured_params = ParameterFile(
+  66:         RewrittenYaml(
+  67:             source_file=params_file,
+  68:             root_key=namespace,
+  69:             param_rewrites=param_substitutions,
+  70:             convert_types=True),
+  71:         allow_substs=True)
+  72: 
+  73:     stdout_linebuf_envvar = SetEnvironmentVariable(
+  74:         'RCUTILS_LOGGING_BUFFERED_STREAM', '1')
+  75: 
+  76:     declare_namespace_cmd = DeclareLaunchArgument(
+  77:         'namespace',
+  78:         default_value='',
+  79:         description='Top-level namespace')
+  80: 
+  81:     declare_use_sim_time_cmd = DeclareLaunchArgument(
+  82:         'use_sim_time',
+  83:         default_value='false',
+  84:         description='Use simulation (Gazebo) clock if true')
+  85: 
+  86:     declare_params_file_cmd = DeclareLaunchArgument(
+  87:         'params_file',
+  88:         default_value=os.path.join(bringup_dir, 'params', 'nav2_params.yaml'),
+  89:         description='Full path to the ROS2 parameters file to use for all launched nodes')
+  90: 
+  91:     declare_autostart_cmd = DeclareLaunchArgument(
+  92:         'autostart', default_value='true',
+  93:         description='Automatically startup the nav2 stack')
+  94: 
+  95:     declare_use_composition_cmd = DeclareLaunchArgument(
+  96:         'use_composition', default_value='False',
+  97:         description='Use composed bringup if True')
+  98: 
+  99:     declare_container_name_cmd = DeclareLaunchArgument(
+ 100:         'container_name', default_value='nav2_container',
+ 101:         description='the name of conatiner that nodes will load in if use composition')
+ 102: 
+ 103:     declare_use_respawn_cmd = DeclareLaunchArgument(
+ 104:         'use_respawn', default_value='False',
+ 105:         description='Whether to respawn if a node crashes. Applied when composition is disabled.')
+ 106: 
+ 107:     declare_log_level_cmd = DeclareLaunchArgument(
+ 108:         'log_level', default_value='info',
+ 109:         description='log level')
+ 110: 
+ 111:     load_nodes = GroupAction(
+ 112:         condition=IfCondition(PythonExpression(['not ', use_composition])),
+ 113:         actions=[
+ 114:             Node(
+ 115:                 package='nav2_controller',
+ 116:                 executable='controller_server',
+ 117:                 output='screen',
+ 118:                 respawn=use_respawn,
+ 119:                 respawn_delay=2.0,
+ 120:                 parameters=[configured_params],
+ 121:                 arguments=['--ros-args', '--log-level', log_level],
+ 122:                 remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+ 123:             Node(
+ 124:                 package='nav2_smoother',
+ 125:                 executable='smoother_server',
+ 126:                 name='smoother_server',
+ 127:                 output='screen',
+ 128:                 respawn=use_respawn,
+ 129:                 respawn_delay=2.0,
+ 130:                 parameters=[configured_params],
+ 131:                 arguments=['--ros-args', '--log-level', log_level],
+ 132:                 remappings=remappings),
+ 133:             Node(
+ 134:                 package='nav2_planner',
+ 135:                 executable='planner_server',
+ 136:                 name='planner_server',
+ 137:                 output='screen',
+ 138:                 respawn=use_respawn,
+ 139:                 respawn_delay=2.0,
+ 140:                 parameters=[configured_params],
+ 141:                 arguments=['--ros-args', '--log-level', log_level],
+ 142:                 remappings=remappings),
+ 143:             Node(
+ 144:                 package='nav2_behaviors',
+ 145:                 executable='behavior_server',
+ 146:                 name='behavior_server',
+ 147:                 output='screen',
+ 148:                 respawn=use_respawn,
+ 149:                 respawn_delay=2.0,
+ 150:                 parameters=[configured_params],
+ 151:                 arguments=['--ros-args', '--log-level', log_level],
+ 152:                 remappings=remappings + [('cmd_vel', 'cmd_vel_raw')]),
+ 153:             Node(
+ 154:                 package='nav2_bt_navigator',
+ 155:                 executable='bt_navigator',
+ 156:                 name='bt_navigator',
+ 157:                 output='screen',
+ 158:                 respawn=use_respawn,
+ 159:                 respawn_delay=2.0,
+ 160:                 parameters=[configured_params],
+ 161:                 arguments=['--ros-args', '--log-level', log_level],
+ 162:                 remappings=remappings),
+ 163:             Node(
+ 164:                 package='nav2_waypoint_follower',
+ 165:                 executable='waypoint_follower',
+ 166:                 name='waypoint_follower',
+ 167:                 output='screen',
+ 168:                 respawn=use_respawn,
+ 169:                 respawn_delay=2.0,
+ 170:                 parameters=[configured_params],
+ 171:                 arguments=['--ros-args', '--log-level', log_level],
+ 172:                 remappings=remappings),
+ 173:             Node(
+ 174:                 package='nav2_velocity_smoother',
+ 175:                 executable='velocity_smoother',
+ 176:                 name='velocity_smoother',
+ 177:                 output='screen',
+ 178:                 respawn=use_respawn,
+ 179:                 respawn_delay=2.0,
+ 180:                 parameters=[configured_params],
+ 181:                 arguments=['--ros-args', '--log-level', log_level],
+ 182:                 remappings=remappings +
+ 183:                         [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_raw')]),
+ 184:             Node(
+ 185:                 package='nav2_lifecycle_manager',
+ 186:                 executable='lifecycle_manager',
+ 187:                 name='lifecycle_manager_navigation',
+ 188:                 output='screen',
+ 189:                 arguments=['--ros-args', '--log-level', log_level],
+ 190:                 parameters=[{'use_sim_time': use_sim_time},
+ 191:                             {'autostart': autostart},
+ 192:                             {'node_names': lifecycle_nodes}]),
+ 193:         ]
+ 194:     )
+ 195: 
+ 196:     load_composable_nodes = LoadComposableNodes(
+ 197:         condition=IfCondition(use_composition),
+ 198:         target_container=container_name_full,
+ 199:         composable_node_descriptions=[
+ 200:             ComposableNode(
+ 201:                 package='nav2_controller',
+ 202:                 plugin='nav2_controller::ControllerServer',
+ 203:                 name='controller_server',
+ 204:                 parameters=[configured_params],
+ 205:                 remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+ 206:             ComposableNode(
+ 207:                 package='nav2_smoother',
+ 208:                 plugin='nav2_smoother::SmootherServer',
+ 209:                 name='smoother_server',
+ 210:                 parameters=[configured_params],
+ 211:                 remappings=remappings),
+ 212:             ComposableNode(
+ 213:                 package='nav2_planner',
+ 214:                 plugin='nav2_planner::PlannerServer',
+ 215:                 name='planner_server',
+ 216:                 parameters=[configured_params],
+ 217:                 remappings=remappings),
+ 218:             ComposableNode(
+ 219:                 package='nav2_behaviors',
+ 220:                 plugin='behavior_server::BehaviorServer',
+ 221:                 name='behavior_server',
+ 222:                 parameters=[configured_params],
+ 223:                 remappings=remappings + [('cmd_vel', 'cmd_vel_raw')]),
+ 224:             ComposableNode(
+ 225:                 package='nav2_bt_navigator',
+ 226:                 plugin='nav2_bt_navigator::BtNavigator',
+ 227:                 name='bt_navigator',
+ 228:                 parameters=[configured_params],
+ 229:                 remappings=remappings),
+ 230:             ComposableNode(
+ 231:                 package='nav2_waypoint_follower',
+ 232:                 plugin='nav2_waypoint_follower::WaypointFollower',
+ 233:                 name='waypoint_follower',
+ 234:                 parameters=[configured_params],
+ 235:                 remappings=remappings),
+ 236:             ComposableNode(
+ 237:                 package='nav2_velocity_smoother',
+ 238:                 plugin='nav2_velocity_smoother::VelocitySmoother',
+ 239:                 name='velocity_smoother',
+ 240:                 parameters=[configured_params],
+ 241:                 remappings=remappings +
+ 242:                            [('cmd_vel', 'cmd_vel_nav'), ('cmd_vel_smoothed', 'cmd_vel_raw')]),
+ 243:             ComposableNode(
+ 244:                 package='nav2_lifecycle_manager',
+ 245:                 plugin='nav2_lifecycle_manager::LifecycleManager',
+ 246:                 name='lifecycle_manager_navigation',
+ 247:                 parameters=[{'use_sim_time': use_sim_time,
+ 248:                              'autostart': autostart,
+ 249:                              'node_names': lifecycle_nodes}]),
+ 250:         ],
+ 251:     )
+ 252: 
+ 253:     # Create the launch description and populate
+ 254:     ld = LaunchDescription()
+ 255: 
+ 256:     # Set environment variables
+ 257:     ld.add_action(stdout_linebuf_envvar)
+ 258: 
+ 259:     # Declare the launch options
+ 260:     ld.add_action(declare_namespace_cmd)
+ 261:     ld.add_action(declare_use_sim_time_cmd)
+ 262:     ld.add_action(declare_params_file_cmd)
+ 263:     ld.add_action(declare_autostart_cmd)
+ 264:     ld.add_action(declare_use_composition_cmd)
+ 265:     ld.add_action(declare_container_name_cmd)
+ 266:     ld.add_action(declare_use_respawn_cmd)
+ 267:     ld.add_action(declare_log_level_cmd)
+ 268:     # Add the actions to launch all of the navigation nodes
+ 269:     ld.add_action(load_nodes)
+ 270:     ld.add_action(load_composable_nodes)
+ 271: 
+ 272:     return ld

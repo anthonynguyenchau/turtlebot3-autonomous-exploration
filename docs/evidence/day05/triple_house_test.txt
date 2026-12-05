@@ -1,0 +1,150 @@
+Đang chờ NavigateToPose server...
+Đang chờ /map...
+Đang chờ Recovery Supervisor service...
+Frontier: cells=691, clusters=14, candidates=3, reject_gain=6, reject_unsafe=3, reject_distance=2, reject_blacklist=0
+
+FRONTIER GOAL 1: x=-6.02, y=1.90, distance=1.90 m, gain=48, safe_offset=0.20 m, score=88.932
+FRONTIER GOAL 1: ACCEPTED
+  distance_remaining=0.03 m
+  distance_remaining=2.06 m
+  distance_remaining=2.06 m
+  distance_remaining=2.06 m
+  distance_remaining=2.07 m
+  distance_remaining=2.04 m
+  distance_remaining=1.96 m
+  distance_remaining=1.84 m
+  distance_remaining=1.70 m
+  distance_remaining=1.60 m
+  distance_remaining=1.48 m
+  distance_remaining=1.37 m
+  distance_remaining=1.25 m
+  distance_remaining=1.20 m
+  distance_remaining=1.05 m
+  distance_remaining=0.90 m
+  distance_remaining=0.75 m
+  distance_remaining=0.62 m
+  distance_remaining=0.50 m
+  distance_remaining=0.45 m
+  distance_remaining=0.37 m
+  distance_remaining=0.22 m
+  distance_remaining=0.15 m
+  distance_remaining=0.10 m
+  distance_remaining=0.10 m
+  distance_remaining=0.03 m
+  distance_remaining=0.03 m
+FRONTIER GOAL 1: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=44.038 m², message="map growth detected"
+Đã hoàn thành 1/3 frontier.
+Frontier: cells=464, clusters=10, candidates=1, reject_gain=5, reject_unsafe=2, reject_distance=2, reject_blacklist=0
+
+FRONTIER GOAL 2: x=-3.48, y=2.15, distance=2.52 m, gain=12, safe_offset=0.22 m, score=18.389
+FRONTIER GOAL 2: ACCEPTED
+  distance_remaining=0.03 m
+  distance_remaining=3.13 m
+  distance_remaining=3.13 m
+  distance_remaining=3.10 m
+  distance_remaining=3.06 m
+  distance_remaining=3.03 m
+  distance_remaining=2.91 m
+  distance_remaining=2.83 m
+  distance_remaining=2.81 m
+  distance_remaining=2.71 m
+  distance_remaining=2.61 m
+  distance_remaining=2.50 m
+  distance_remaining=2.39 m
+  distance_remaining=2.28 m
+  distance_remaining=2.20 m
+  distance_remaining=2.03 m
+  distance_remaining=1.93 m
+  distance_remaining=1.83 m
+  distance_remaining=1.68 m
+  distance_remaining=1.56 m
+  distance_remaining=1.51 m
+  distance_remaining=1.41 m
+  distance_remaining=1.28 m
+  distance_remaining=1.19 m
+  distance_remaining=1.08 m
+  distance_remaining=0.93 m
+  distance_remaining=0.81 m
+  distance_remaining=0.71 m
+  distance_remaining=0.58 m
+  distance_remaining=0.46 m
+  distance_remaining=0.36 m
+  distance_remaining=0.31 m
+  distance_remaining=0.28 m
+  distance_remaining=0.26 m
+  distance_remaining=0.23 m
+  distance_remaining=0.21 m
+  distance_remaining=0.21 m
+  distance_remaining=0.21 m
+  distance_remaining=0.21 m
+  distance_remaining=0.18 m
+  distance_remaining=0.18 m
+  distance_remaining=0.18 m
+  distance_remaining=0.18 m
+  distance_remaining=0.18 m
+  distance_remaining=0.16 m
+  distance_remaining=0.16 m
+  distance_remaining=0.13 m
+  distance_remaining=0.13 m
+  distance_remaining=0.11 m
+  distance_remaining=0.11 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+  distance_remaining=0.04 m
+FRONTIER GOAL 2: SUCCEEDED
+SUPERVISOR: blacklist=False, escalate=False, failures=0, map_area=44.495 m², message="map growth detected"
+Đã hoàn thành 2/3 frontier.
+Frontier: cells=428, clusters=8, candidates=1, reject_gain=3, reject_unsafe=2, reject_distance=2, reject_blacklist=0
+
+FRONTIER GOAL 3: x=-2.88, y=3.30, distance=1.27 m, gain=31, safe_offset=0.29 m, score=59.921
+FRONTIER GOAL 3: ACCEPTED
+  distance_remaining=0.04 m
+  distance_remaining=2.36 m
+  distance_remaining=2.33 m
+  distance_remaining=2.33 m
+  distance_remaining=2.33 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.39 m
+  distance_remaining=2.37 m
+  distance_remaining=2.37 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.33 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.36 m
+  distance_remaining=2.31 m
+  distance_remaining=2.31 m
+  distance_remaining=2.31 m
+  distance_remaining=2.31 m
+  distance_remaining=2.31 m
+  distance_remaining=2.31 m
+  distance_remaining=2.31 m
+  distance_remaining=2.31 m
+  distance_remaining=2.31 m
+FRONTIER GOAL 3: CANCEL reason=goal_stagnation_timeout, last_distance=2.31 m
+SUPERVISOR: blacklist=True, escalate=False, failures=1, map_area=44.495 m², message="continue exploration"
+Supervisor đã blacklist frontier lỗi: goal_stagnation_timeout
+Frontier: cells=428, clusters=8, candidates=0, reject_gain=3, reject_unsafe=2, reject_distance=2, reject_blacklist=1
+NO_REACHABLE_FRONTIERS: Không còn frontier đủ lớn, an toàn và chưa bị blacklist.
+
+=== LIVE FRONTIER EXPLORATION SUMMARY ===
+attempts=3
+terminal_state=NO_REACHABLE_FRONTIERS
+supervisor_escalated=False
+frontier_goals_succeeded=2/3
+STOP GUARD: Exploration đã dừng an toàn thay vì gửi frontier nhỏ hoặc không thể tiếp cận.

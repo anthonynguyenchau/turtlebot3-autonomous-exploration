@@ -26,7 +26,7 @@ class FrontierExplorer(Node):
 
         map_qos = QoSProfile(depth=1)
         map_qos.reliability = ReliabilityPolicy.RELIABLE
-        map_qos.durability = DurabilityPolicy.TRANSIENT_LOCAL
+        map_qos.durability = DurabilityPolicy.VOLATILE
 
         self.map_msg = None
         self.goal_active = False
@@ -36,6 +36,9 @@ class FrontierExplorer(Node):
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
+        self.declare_parameter('map_topic', '/adaptive_map')
+        map_topic = self.get_parameter('map_topic').value
+
         self.nav_client = ActionClient(
             self,
             NavigateToPose,
@@ -44,14 +47,16 @@ class FrontierExplorer(Node):
 
         self.create_subscription(
             OccupancyGrid,
-            '/map',
+            map_topic,
             self.map_callback,
             map_qos
         )
 
         self.create_timer(3.0, self.exploration_cycle)
 
-        self.get_logger().info('Frontier Explorer started')
+        self.get_logger().info(
+            f'Frontier Explorer started: map_topic={map_topic}'
+        )
 
     def map_callback(self, msg):
         self.map_msg = msg

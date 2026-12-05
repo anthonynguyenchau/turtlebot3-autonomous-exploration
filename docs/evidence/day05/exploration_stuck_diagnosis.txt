@@ -1,0 +1,451 @@
+=== EXPLORATION MANAGER ===
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.96 m
+  distance_remaining=2.97 m
+  distance_remaining=2.96 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.96 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.96 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.96 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.96 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.96 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.97 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+  distance_remaining=2.95 m
+FRONTIER GOAL 3: FAILED, status=6
+SUPERVISOR: blacklist=True, escalate=True, failures=2, map_area=19.640 m², message="map growth timeout reached"
+Supervisor đã blacklist frontier thất bại; scorer sẽ chọn frontier khác.
+ESCALATE: Recovery Supervisor yêu cầu dừng vòng exploration hiện tại.
+supervisor_escalated=True
+frontier_goals_succeeded=2/3
+FAIL: Chưa hoàn thành đủ 3 frontier goal.
+
+=== bt_navigator ===
+[WARN] [1784362334.233085566] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[WARN] [1784362343.460020481] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[ERROR] [1784362343.583207959] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[WARN] [1784362363.449148633] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[WARN] [1784362363.504304361] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[WARN] [1784362371.662468072] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[INFO] [1784362372.215386654] [bt_navigator]: Goal succeeded
+
+=== controller_server ===
+[INFO] [1784361708.037784832] [controller_server]: Passing new path to controller.
+[INFO] [1784361709.105178080] [controller_server]: Passing new path to controller.
+[INFO] [1784361710.100970104] [controller_server]: Passing new path to controller.
+[INFO] [1784361711.208789257] [controller_server]: Passing new path to controller.
+[INFO] [1784361712.207485101] [controller_server]: Passing new path to controller.
+[INFO] [1784361713.200988663] [controller_server]: Passing new path to controller.
+[INFO] [1784361715.015302246] [controller_server]: Passing new path to controller.
+[INFO] [1784361716.114911206] [controller_server]: Passing new path to controller.
+[INFO] [1784361717.114929785] [controller_server]: Passing new path to controller.
+[INFO] [1784361718.141256111] [controller_server]: Passing new path to controller.
+[INFO] [1784361719.220786094] [controller_server]: Passing new path to controller.
+[INFO] [1784361720.215743981] [controller_server]: Passing new path to controller.
+[INFO] [1784361721.234370203] [controller_server]: Passing new path to controller.
+[INFO] [1784361722.366836784] [controller_server]: Passing new path to controller.
+[INFO] [1784361723.322365013] [controller_server]: Passing new path to controller.
+[INFO] [1784361724.453800434] [controller_server]: Passing new path to controller.
+[INFO] [1784361725.418339420] [controller_server]: Passing new path to controller.
+[INFO] [1784361726.417329927] [controller_server]: Passing new path to controller.
+[INFO] [1784361727.517310154] [controller_server]: Passing new path to controller.
+[INFO] [1784361728.521936188] [controller_server]: Passing new path to controller.
+[INFO] [1784361729.516567591] [controller_server]: Passing new path to controller.
+[INFO] [1784361730.620435970] [controller_server]: Passing new path to controller.
+[INFO] [1784361731.615511702] [controller_server]: Passing new path to controller.
+[INFO] [1784361732.614998979] [controller_server]: Passing new path to controller.
+[INFO] [1784361733.619494989] [controller_server]: Passing new path to controller.
+[INFO] [1784361734.715501365] [controller_server]: Passing new path to controller.
+[INFO] [1784361735.715511221] [controller_server]: Passing new path to controller.
+[ERROR] [1784361736.518545088] [controller_server]: Failed to make progress
+[WARN] [1784361736.518754749] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784361750.767292048] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1784361751.824139632] [controller_server]: Passing new path to controller.
+[ERROR] [1784361792.859924063] [controller_server]: Failed to make progress
+[WARN] [1784361792.860614308] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784362218.808730471] [local_costmap.local_costmap]: Message Filter dropping message: frame 'base_scan' at time 1322.677 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1784362220.076793070] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1784362221.116027906] [controller_server]: Passing new path to controller.
+[INFO] [1784362223.014587272] [controller_server]: Passing new path to controller.
+[INFO] [1784362224.113956098] [controller_server]: Passing new path to controller.
+[INFO] [1784362225.114206527] [controller_server]: Passing new path to controller.
+[INFO] [1784362227.013969496] [controller_server]: Passing new path to controller.
+[INFO] [1784362228.113884071] [controller_server]: Passing new path to controller.
+[INFO] [1784362229.113868722] [controller_server]: Passing new path to controller.
+[INFO] [1784362231.014602327] [controller_server]: Passing new path to controller.
+[INFO] [1784362232.118057987] [controller_server]: Passing new path to controller.
+[INFO] [1784362233.116150054] [controller_server]: Passing new path to controller.
+[INFO] [1784362234.215108384] [controller_server]: Passing new path to controller.
+[INFO] [1784362235.157121312] [controller_server]: Passing new path to controller.
+[INFO] [1784362236.230812305] [controller_server]: Passing new path to controller.
+[INFO] [1784362237.214161497] [controller_server]: Passing new path to controller.
+[INFO] [1784362238.313872569] [controller_server]: Passing new path to controller.
+[INFO] [1784362239.290745603] [controller_server]: Passing new path to controller.
+[INFO] [1784362240.352011632] [controller_server]: Passing new path to controller.
+[INFO] [1784362241.352264560] [controller_server]: Passing new path to controller.
+[INFO] [1784362242.452277554] [controller_server]: Passing new path to controller.
+[INFO] [1784362243.473091975] [controller_server]: Passing new path to controller.
+[INFO] [1784362244.456273520] [controller_server]: Passing new path to controller.
+[INFO] [1784362245.557181607] [controller_server]: Passing new path to controller.
+[INFO] [1784362247.067515243] [controller_server]: Passing new path to controller.
+[INFO] [1784362248.052485595] [controller_server]: Passing new path to controller.
+[INFO] [1784362249.084488398] [controller_server]: Passing new path to controller.
+[INFO] [1784362250.181414457] [controller_server]: Passing new path to controller.
+[INFO] [1784362251.180850213] [controller_server]: Passing new path to controller.
+[INFO] [1784362252.181512927] [controller_server]: Passing new path to controller.
+[INFO] [1784362253.223346515] [controller_server]: Passing new path to controller.
+[ERROR] [1784362260.882336403] [controller_server]: Failed to make progress
+[WARN] [1784362260.884951081] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784362263.988128485] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1784362265.091839051] [controller_server]: Passing new path to controller.
+[INFO] [1784362266.089339290] [controller_server]: Passing new path to controller.
+[INFO] [1784362267.089059552] [controller_server]: Passing new path to controller.
+[INFO] [1784362268.189073655] [controller_server]: Passing new path to controller.
+[INFO] [1784362269.188935593] [controller_server]: Passing new path to controller.
+[INFO] [1784362270.188967565] [controller_server]: Passing new path to controller.
+[INFO] [1784362271.288911936] [controller_server]: Passing new path to controller.
+[INFO] [1784362272.292129946] [controller_server]: Passing new path to controller.
+[INFO] [1784362273.291438279] [controller_server]: Passing new path to controller.
+[INFO] [1784362274.289379346] [controller_server]: Passing new path to controller.
+[INFO] [1784362275.399624656] [controller_server]: Passing new path to controller.
+[INFO] [1784362276.391482354] [controller_server]: Passing new path to controller.
+[INFO] [1784362277.389273297] [controller_server]: Passing new path to controller.
+[INFO] [1784362278.489216168] [controller_server]: Passing new path to controller.
+[INFO] [1784362279.489404667] [controller_server]: Passing new path to controller.
+[INFO] [1784362280.488993269] [controller_server]: Passing new path to controller.
+[INFO] [1784362281.490744613] [controller_server]: Passing new path to controller.
+[INFO] [1784362282.591598313] [controller_server]: Passing new path to controller.
+[INFO] [1784362283.589021482] [controller_server]: Passing new path to controller.
+[INFO] [1784362285.427091906] [controller_server]: Goal was canceled. Stopping the robot.
+[INFO] [1784362285.427178382] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1784362291.582910996] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1784362292.683968777] [controller_server]: Passing new path to controller.
+[INFO] [1784362293.686354085] [controller_server]: Passing new path to controller.
+[INFO] [1784362294.783651685] [controller_server]: Passing new path to controller.
+[INFO] [1784362295.784612941] [controller_server]: Passing new path to controller.
+[INFO] [1784362296.783215811] [controller_server]: Passing new path to controller.
+[INFO] [1784362297.924872656] [controller_server]: Passing new path to controller.
+[INFO] [1784362298.900929858] [controller_server]: Passing new path to controller.
+[INFO] [1784362299.883792582] [controller_server]: Passing new path to controller.
+[INFO] [1784362301.032797460] [controller_server]: Passing new path to controller.
+[INFO] [1784362302.082495006] [controller_server]: Passing new path to controller.
+[INFO] [1784362303.440495272] [controller_server]: Passing new path to controller.
+[INFO] [1784362322.970221312] [controller_server]: Passing new path to controller.
+[INFO] [1784362323.973117947] [controller_server]: Passing new path to controller.
+[INFO] [1784362325.069481729] [controller_server]: Passing new path to controller.
+[INFO] [1784362326.075202415] [controller_server]: Passing new path to controller.
+[INFO] [1784362327.070624800] [controller_server]: Passing new path to controller.
+[INFO] [1784362328.076011592] [controller_server]: Passing new path to controller.
+[INFO] [1784362329.170063532] [controller_server]: Passing new path to controller.
+[INFO] [1784362330.169202586] [controller_server]: Passing new path to controller.
+[INFO] [1784362331.172954664] [controller_server]: Passing new path to controller.
+[INFO] [1784362332.169122409] [controller_server]: Passing new path to controller.
+[INFO] [1784362333.170047465] [controller_server]: Passing new path to controller.
+[WARN] [1784362334.237747123] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[INFO] [1784362334.430927418] [controller_server]: Passing new path to controller.
+[INFO] [1784362335.282655004] [controller_server]: Passing new path to controller.
+[INFO] [1784362336.286203153] [controller_server]: Passing new path to controller.
+[INFO] [1784362337.282688741] [controller_server]: Passing new path to controller.
+[INFO] [1784362338.390251173] [controller_server]: Passing new path to controller.
+[INFO] [1784362339.384583392] [controller_server]: Passing new path to controller.
+[INFO] [1784362340.499458780] [controller_server]: Passing new path to controller.
+[INFO] [1784362341.412132786] [controller_server]: Passing new path to controller.
+[INFO] [1784362342.406286239] [controller_server]: Passing new path to controller.
+[INFO] [1784362343.841956693] [controller_server]: Goal was canceled. Stopping the robot.
+[INFO] [1784362343.842726171] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1784362368.586392432] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1784362369.687934707] [controller_server]: Passing new path to controller.
+[INFO] [1784362370.687984217] [controller_server]: Passing new path to controller.
+[INFO] [1784362372.088012811] [controller_server]: Passing new path to controller.
+[INFO] [1784362372.153077806] [controller_server]: Reached the goal!
+
+=== planner_server ===
+[INFO] [1784360285.961548648] [global_costmap.global_costmap]: Checking transform
+
+=== behavior_server ===
+[WARN] [1784361126.612470101] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784361126.612520044] [behavior_server]: spin failed
+[WARN] [1784361126.612536973] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784361126.647565801] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784361126.647624131] [behavior_server]: backup failed
+[WARN] [1784361126.647641640] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784361240.389455299] [behavior_server]: spin failed
+[WARN] [1784361240.389476156] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784361298.625861416] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784361298.625942883] [behavior_server]: backup failed
+[WARN] [1784361298.625958049] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784361337.837732085] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784361337.837802822] [behavior_server]: spin failed
+[WARN] [1784361337.837819225] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784361389.316779129] [behavior_server]: backup failed
+[WARN] [1784361389.316804908] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784361435.038913398] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784361435.038998415] [behavior_server]: spin failed
+[WARN] [1784361435.039017006] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784361435.130300125] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784361435.130380528] [behavior_server]: backup failed
+[WARN] [1784361435.130393815] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784361512.732813147] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784361512.734197544] [behavior_server]: spin failed
+[WARN] [1784361512.736169786] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784361512.787409784] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784361512.787477271] [behavior_server]: backup failed
+[WARN] [1784361512.787489206] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784361569.613429474] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784361569.613532286] [behavior_server]: spin failed
+[WARN] [1784361569.613548778] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784361639.342479388] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784361639.342584011] [behavior_server]: backup failed
+[WARN] [1784361639.342608106] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784361649.398125943] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784361649.398224225] [behavior_server]: spin failed
+[WARN] [1784361649.398240841] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784361672.078033082] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784361672.078160857] [behavior_server]: backup failed
+[WARN] [1784361672.078188937] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784361745.689068759] [behavior_server]: Exceeded time allowance before reaching the Spin goal - Exiting Spin
+[WARN] [1784361745.689137694] [behavior_server]: spin failed
+[WARN] [1784361745.689159045] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784362263.290093074] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784362263.290795685] [behavior_server]: backup failed
+[WARN] [1784362263.291048113] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784362292.877526616] [behavior_server]: spin failed
+[WARN] [1784362292.877540550] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784362294.010309686] [behavior_server]: backup failed
+[WARN] [1784362294.010834898] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784362303.333909527] [behavior_server]: spin failed
+[WARN] [1784362303.333950599] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784362317.849630522] [behavior_server]: spin failed
+[WARN] [1784362317.849652509] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[WARN] [1784362317.871787553] [behavior_server]: backup failed
+[WARN] [1784362317.871809732] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[WARN] [1784362353.609929737] [behavior_server]: Exceeded time allowance before reaching the DriveOnHeading goal - Exiting DriveOnHeading
+[WARN] [1784362353.610040740] [behavior_server]: backup failed
+[WARN] [1784362353.610065973] [behavior_server]: [backup] [ActionServer] Aborting handle.

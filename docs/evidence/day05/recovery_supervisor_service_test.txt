@@ -1,0 +1,7 @@
+TEST 1: success=False, blacklist=True, escalate=False, failures=1, message="map growth detected"
+TEST 2: success=False, blacklist=True, escalate=False, failures=2, message="continue exploration"
+TEST 3: success=False, blacklist=True, escalate=True, failures=3, message="consecutive failure threshold reached"
+TEST 4: success=True, blacklist=False, escalate=False, failures=0, message="map growth detected"
+
+=== RESULT ===
+PASS: blacklist, escalation and success reset work correctly.

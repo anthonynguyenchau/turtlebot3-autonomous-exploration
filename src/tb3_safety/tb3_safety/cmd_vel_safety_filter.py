@@ -73,6 +73,8 @@ class CmdVelSafetyFilter(Node):
 
     def timeout_callback(self):
         if self.last_command_time is None:
+            # Hold a deterministic zero command throughout hardware preflight.
+            self.publisher.publish(Twist())
             return
 
         gap = time.monotonic() - self.last_command_time
@@ -106,7 +108,8 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
-        node.publish_stop()
+        if rclpy.ok():
+            node.publish_stop()
         node.destroy_node()
 
         if rclpy.ok():

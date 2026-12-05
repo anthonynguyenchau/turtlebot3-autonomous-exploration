@@ -1,0 +1,19 @@
+===== DAY 5 EXPLORATION 600S SUMMARY =====
+run_dir=/home/anthony/tb3_auto_mapping_ws/docs/day5_endurance/demo_600s_map1_house_inside_20260726_111116
+launch_return_code=124
+runtime_sec=619.5
+attempts=36
+frontier_goals_succeeded=35
+terminal_state=RUNTIME_REACHED
+supervisor_escalated=False
+warn_error_in_launch_output=0
+bt_tick_rate_warnings_in_launch_output=0
+result=FUNCTIONAL_PASS
+map_id=map1_house_inside
+test_mode=FIXED_RUNTIME
+configured_runtime_sec=600.0
+expected_terminal_state=RUNTIME_REACHED
+map_save_result=PASS
+map_save_return_code=0
+map_prefix=/home/anthony/tb3_auto_mapping_ws/docs/day5_endurance/demo_600s_map1_house_inside_20260726_111116/map/final_map
+note=GUI demo; CPU data is reference only

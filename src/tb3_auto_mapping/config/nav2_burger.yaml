@@ -135,12 +135,12 @@ controller_server:
       min_lookahead_dist: 0.20
       max_lookahead_dist: 0.45
       lookahead_time: 1.5
-      use_velocity_scaled_lookahead_dist: true
+      use_velocity_scaled_lookahead_dist: false
       use_interpolation: true
 
       rotate_to_heading_angular_vel: 0.80
       use_rotate_to_heading: false
-      allow_reversing: true
+      allow_reversing: false
       rotate_to_heading_min_angle: 0.45
       max_angular_accel: 3.0
 
@@ -192,6 +192,7 @@ local_costmap:
           clearing: True
           marking: True
           data_type: "LaserScan"
+          inf_is_valid: true
       static_layer:
         map_subscribe_transient_local: True
       always_send_full_costmap: True
@@ -224,6 +225,7 @@ global_costmap:
           clearing: True
           marking: True
           data_type: "LaserScan"
+          inf_is_valid: true
           raytrace_max_range: 3.0
           raytrace_min_range: 0.0
           obstacle_max_range: 2.5
@@ -306,22 +308,28 @@ planner_server_rclcpp_node:
   ros__parameters:
     use_sim_time: False
 
-recoveries_server:
+behavior_server:
   ros__parameters:
     costmap_topic: local_costmap/costmap_raw
     footprint_topic: local_costmap/published_footprint
     cycle_frequency: 10.0
-    recovery_plugins: ["spin", "backup", "wait"]
+
+    behavior_plugins: ["spin", "backup", "wait"]
+
     spin:
-      plugin: "nav2_recoveries/Spin"
+      plugin: "nav2_behaviors/Spin"
+
     backup:
-      plugin: "nav2_recoveries/BackUp"
+      plugin: "nav2_behaviors/BackUp"
+
     wait:
-      plugin: "nav2_recoveries/Wait"
+      plugin: "nav2_behaviors/Wait"
+
     global_frame: odom
     robot_base_frame: base_link
     transform_timeout: 0.1
     use_sim_time: true
+
     simulate_ahead_time: 1.0
     max_rotational_vel: 1.0
     min_rotational_vel: 0.4

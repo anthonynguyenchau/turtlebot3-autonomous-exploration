@@ -1,0 +1,114 @@
+Waiting for an action server to become available...
+Sending goal:
+     target_yaw: 1.5708
+time_allowance:
+  sec: 8
+  nanosec: 0
+
+Goal accepted with ID: b901a05e08dc454aab9e34de521d1f74
+
+Feedback:
+    angular_distance_traveled: 0.0
+
+Feedback:
+    angular_distance_traveled: 0.0
+
+Feedback:
+    angular_distance_traveled: 5.544128489631817e-10
+
+Feedback:
+    angular_distance_traveled: 6.020932197259299e-09
+
+Feedback:
+    angular_distance_traveled: 6.020932197259299e-09
+
+Feedback:
+    angular_distance_traveled: 0.007839815691113472
+
+Feedback:
+    angular_distance_traveled: 0.03743622079491615
+
+Feedback:
+    angular_distance_traveled: 0.11224693804979324
+
+Feedback:
+    angular_distance_traveled: 0.21321672201156616
+
+Feedback:
+    angular_distance_traveled: 0.27936112880706787
+
+Feedback:
+    angular_distance_traveled: 0.3140992224216461
+
+Feedback:
+    angular_distance_traveled: 0.3483136296272278
+
+Feedback:
+    angular_distance_traveled: 0.41575077176094055
+
+Feedback:
+    angular_distance_traveled: 0.4839048981666565
+
+Feedback:
+    angular_distance_traveled: 0.5177360773086548
+
+Feedback:
+    angular_distance_traveled: 0.5517760515213013
+
+Feedback:
+    angular_distance_traveled: 0.585807204246521
+
+Feedback:
+    angular_distance_traveled: 0.6536882519721985
+
+Feedback:
+    angular_distance_traveled: 0.7216713428497314
+
+Feedback:
+    angular_distance_traveled: 0.7556261420249939
+
+Feedback:
+    angular_distance_traveled: 0.823587954044342
+
+Feedback:
+    angular_distance_traveled: 0.8915250897407532
+
+Feedback:
+    angular_distance_traveled: 0.9594767093658447
+
+Feedback:
+    angular_distance_traveled: 1.0274211168289185
+
+Feedback:
+    angular_distance_traveled: 1.0953681468963623
+
+Feedback:
+    angular_distance_traveled: 1.163313627243042
+
+Feedback:
+    angular_distance_traveled: 1.2312582731246948
+
+Feedback:
+    angular_distance_traveled: 1.2992018461227417
+
+Feedback:
+    angular_distance_traveled: 1.3331732749938965
+
+Feedback:
+    angular_distance_traveled: 1.4011150598526
+
+Feedback:
+    angular_distance_traveled: 1.469056487083435
+
+Feedback:
+    angular_distance_traveled: 1.5336602926254272
+
+Feedback:
+    angular_distance_traveled: 1.5845880508422852
+
+Result:
+    total_elapsed_time:
+  sec: 3
+  nanosec: 201058172
+
+Goal finished with status: SUCCEEDED

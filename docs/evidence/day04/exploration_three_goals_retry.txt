@@ -1,0 +1,33 @@
+Đang chờ NavigateToPose server...
+Đang lấy vị trí robot trong map...
+START: x=-2.00, y=-0.50, yaw=0.00
+
+GOAL 1: x=-1.50, y=-0.50, yaw=0.00
+GOAL 1: ACCEPTED
+  distance_remaining=0.00 m
+  distance_remaining=0.56 m
+  distance_remaining=0.41 m
+GOAL 1: SUCCEEDED
+
+GOAL 2: x=-1.50, y=-0.00, yaw=1.57
+GOAL 2: ACCEPTED
+  distance_remaining=0.71 m
+  distance_remaining=0.75 m
+  distance_remaining=0.75 m
+  distance_remaining=0.42 m
+  distance_remaining=0.36 m
+  distance_remaining=0.31 m
+GOAL 2: SUCCEEDED
+
+GOAL 3: x=-2.00, y=-0.00, yaw=3.14
+GOAL 3: ACCEPTED
+  distance_remaining=0.63 m
+  distance_remaining=0.58 m
+  distance_remaining=0.56 m
+  distance_remaining=0.43 m
+  distance_remaining=0.29 m
+GOAL 3: SUCCEEDED
+
+=== EXPLORATION MANAGER SUMMARY ===
+goals_succeeded=3/3
+PASS: Exploration Manager hoàn thành 3 goal.

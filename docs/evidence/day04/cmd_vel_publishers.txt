@@ -1,0 +1,26 @@
+
+=== /cmd_vel_nav ===
+publishers=1
+  PUB: /controller_server
+subscribers=1
+  SUB: /velocity_smoother
+
+=== /cmd_vel_raw ===
+publishers=5
+  PUB: /behavior_server
+  PUB: /behavior_server
+  PUB: /behavior_server
+  PUB: /behavior_server
+  PUB: /velocity_smoother
+subscribers=1
+  SUB: /collision_monitor
+
+=== /cmd_vel_collision_checked ===
+publishers=0
+subscribers=0
+
+=== /cmd_vel ===
+publishers=1
+  PUB: /collision_monitor
+subscribers=1
+  SUB: /turtlebot3_diff_drive

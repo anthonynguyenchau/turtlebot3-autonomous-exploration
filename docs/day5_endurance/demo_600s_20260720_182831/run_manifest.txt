@@ -1,0 +1,11 @@
+run_id=demo_600s_20260720_182831
+start_time=2026-07-20T18:28:31+07:00
+workspace=/home/anthony/tb3_auto_mapping_ws
+ros_domain_id=41
+rmw_implementation=rmw_fastrtps_cpp
+ros_localhost_only=1
+gui_demo=true
+performance_authoritative=false
+end_time=2026-07-20T18:43:09+07:00
+launch_return_code=124
+result=FUNCTIONAL_PASS

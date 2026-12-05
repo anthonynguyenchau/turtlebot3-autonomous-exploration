@@ -60,6 +60,7 @@ def generate_launch_description():
         executable='exploration_manager',
         name='exploration_manager',
         output='screen',
+        remappings=[('/map', LaunchConfiguration('map_topic'))],
         parameters=[{
             'use_sim_time': ParameterValue(
                 use_sim_time,
@@ -85,6 +86,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        DeclareLaunchArgument('map_topic', default_value='/map'),
         DeclareLaunchArgument(
             'use_sim_time',
             default_value='true',

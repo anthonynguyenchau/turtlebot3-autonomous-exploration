@@ -1,0 +1,19 @@
+===== DAY 5 EXPLORATION 600S SUMMARY =====
+run_dir=/home/anthony/tb3_auto_mapping_ws/docs/day5_endurance/demo_600s_map_1_basic_20260725_223126
+launch_return_code=0
+runtime_sec=287.5
+attempts=15
+frontier_goals_succeeded=12
+terminal_state=NO_REACHABLE_FRONTIERS
+supervisor_escalated=False
+warn_error_in_launch_output=1
+bt_tick_rate_warnings_in_launch_output=0
+result=FUNCTIONAL_PASS
+map_id=map_1_basic
+test_mode=FRONTIER_COMPLETION
+configured_runtime_sec=0.0
+expected_terminal_state=NO_REACHABLE_FRONTIERS
+map_save_result=PASS
+map_save_return_code=0
+map_prefix=/home/anthony/tb3_auto_mapping_ws/docs/day5_endurance/demo_600s_map_1_basic_20260725_223126/map/final_map
+note=GUI demo; CPU data is reference only
