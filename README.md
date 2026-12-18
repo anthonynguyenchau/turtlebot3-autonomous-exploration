@@ -8,6 +8,27 @@ This project develops an autonomous exploration system for a TurtleBot3 mobile r
 
 The project was developed as part of a university robotics project and is designed for both simulation and future real-robot deployment.
 
+> **All results below are from Gazebo simulation** (TurtleBot3 Burger, ROS 2 Humble). A hardware
+> procedure for the real robot is in `src/tb3_auto_mapping/REAL_PROJECT.md`, but it has not been
+> validated on a physical robot yet.
+
+## Results
+
+<p align="center">
+  <img src="docs/images/house_map_600s.png" width="720" alt="Map of the simulated house built autonomously in a 10-minute run">
+</p>
+<p align="center"><em>Map built fully autonomously in one ~10-minute run of the house world (27 of 28 frontier goals reached).</em></p>
+
+| Measurement | Result |
+|---|---|
+| Six ~10-minute autonomous runs in the house world | **122 / 130 frontier goals reached (94%)**, every run finished by its own timer, maps saved automatically |
+| Recovery Supervisor escalations in those runs | 0 |
+| Frontier pipeline unit tests (detection, clustering, scoring, full pipeline) | 6 / 6 passing |
+| Nav2 command rate during active navigation | ~10 Hz, largest normal gap 0.133 s (used to size the command watchdog) |
+
+Each run's summary, CPU samples, config hashes and git commit are recorded in
+[`docs/day5_endurance/`](docs/day5_endurance/).
+
 ## Key Features
 
 * Autonomous frontier-based exploration
@@ -26,7 +47,7 @@ The project was developed as part of a university robotics project and is design
 
 ## System Architecture
 
-The system is organized into five main ROS 2 packages:
+The system is organized into five core ROS 2 packages (two more, `factory_sim` and `tb3_change_map`, are listed under Repository Structure):
 
 ```text
 tb3_auto_mapping_ws/
@@ -206,11 +227,13 @@ Test evidence and engineering results are available in the `docs/` directory.
 ├── maps/
 ├── scripts/
 ├── src/
-│   ├── tb3_auto_mapping/
-│   ├── tb3_exploration/
-│   ├── tb3_interfaces/
-│   ├── tb3_mission/
-│   └── tb3_safety/
+│   ├── factory_sim/        # Gazebo factory world generator
+│   ├── tb3_auto_mapping/   # launch, Nav2/SLAM config, behavior trees, worlds
+│   ├── tb3_change_map/     # detects layout changes against a saved map
+│   ├── tb3_exploration/    # frontier pipeline, exploration manager, recovery supervisor
+│   ├── tb3_interfaces/     # custom messages
+│   ├── tb3_mission/        # mission state machine, fault injection
+│   └── tb3_safety/         # cmd_vel safety filter, command watchdog
 ├── tools/
 ├── .gitignore
 └── README.md
@@ -226,7 +249,7 @@ Further development includes validation on the physical TurtleBot3 platform and 
 
 **Anthony Nguyen**
 
-Mechatronics / Robotics Engineering Student
+Automation Engineering student, Eastern International University (Vietnam)
 
 Focus areas:
 
